@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Business Games</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f3f5fa; color: #1c2333; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+  h1 { color: #2a4a9b; }
+  .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  button { font-size: 1.1rem; padding: 10px 20px; border: 0; border-radius: 8px; background: #2a4a9b; color: #fff; cursor: pointer; }
+  #result { margin-top: 16px; font-size: 1.2rem; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Intro to Business Games</h1>
+  <p>Games are coming soon. If you can see this page, the site is working!</p>
+  <div class="card">
+    <p>Quick test: You sell 50 lemonades at $2 each. Supplies cost $40. What's your profit?</p>
+    <button onclick="document.getElementById('result').textContent = '$' + (50 * 2 - 40) + ' profit (revenue $100 - costs $40)'">Show me</button>
+    <div id="result"></div>
+  </div>
+</main>
+</body>
+</html>
