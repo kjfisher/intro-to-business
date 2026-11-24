@@ -4,24 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intro to Business Games</title>
+<link rel="stylesheet" href="/assets/style.css">
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f3f5fa; color: #1c2333; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; text-align: center; }
-  h1 { color: #2a4a9b; }
-  .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  button { font-size: 1.1rem; padding: 10px 20px; border: 0; border-radius: 8px; background: #2a4a9b; color: #fff; cursor: pointer; }
+  .hero { text-align: center; }
   #result { margin-top: 16px; font-size: 1.2rem; min-height: 1.5em; }
 </style>
 </head>
 <body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/" aria-current="page">Home</a><a href="/economics/">Economics</a></nav>
+</div></header>
 <main>
-  <h1>Intro to Business Games</h1>
-  <p>Games are coming soon. If you can see this page, the site is working!</p>
-  <div class="card">
+  <div class="hero">
+    <h1>Intro to Business Games</h1>
+    <p class="lead">Practice games and class materials for each unit.</p>
+  </div>
+
+  <h2>Units</h2>
+  <div class="grid">
+    <a class="card" href="/economics/" style="text-decoration:none;color:inherit">
+      <span class="tag">Unit</span>
+      <h3>Economics: Supply &amp; Demand</h3>
+      <p class="muted">Scarcity, demand, supply, equilibrium, and shifts. Slides, notes, practice, and 3 games.</p>
+      <span class="btn">Open the unit</span>
+    </a>
+  </div>
+
+  <h2>Warm-up</h2>
+  <div class="card narrow" style="margin:0 auto;text-align:center">
     <p>Quick test: You sell 50 lemonades at $2 each. Supplies cost $40. What's your profit?</p>
     <button onclick="document.getElementById('result').textContent = '$' + (50 * 2 - 40) + ' profit (revenue $100 - costs $40)'">Show me</button>
-    <div id="result"></div>
+    <div id="result" aria-live="polite"></div>
   </div>
 </main>
+<footer>Intro to Business</footer>
 </body>
 </html>

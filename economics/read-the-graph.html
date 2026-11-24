@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the Graph | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .lbl { font: 700 15px system-ui, sans-serif; }
+  .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .tick { font: 12px system-ui, sans-serif; fill: #5a6476; }
+  .axis { font: 14px system-ui, sans-serif; fill: #1c2333; }
+  table.sched { border-collapse: collapse; margin: 8px 0; }
+  table.sched th, table.sched td { border: 1px solid var(--line); padding: 4px 12px; text-align: center; }
+  table.sched th { background: var(--soft); }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/economics/">Economics</a><a href="/economics/shift-it.html">Shift It!</a>
+    <a href="/economics/read-the-graph.html" aria-current="page">Read the Graph</a><a href="/economics/vocab.html">Vocabulary</a></nav>
+</div></header>
+<main>
+  <span class="tag">Game</span>
+  <h1>Read the Graph</h1>
+  <p class="lead">A new market every round. Find equilibrium and spot a surplus or a shortage.</p>
+
+  <div class="card" id="game">
+    <div class="scorebar"><span id="round">Question 1 of 10</span><div class="progress"><div id="bar"></div></div><span id="score">Score: 0</span></div>
+    <div class="play">
+      <div>
+        <div class="muted small" id="market"></div>
+        <div class="scenario" id="question"></div>
+        <div class="choices" id="choices"></div>
+        <button id="hintBtn" class="ghost">Hint</button>
+        <button id="tableBtn" class="ghost">Show the table</button>
+        <button id="next" style="display:none">Next</button>
+        <p class="hint" id="hint" hidden></p>
+        <div id="tableBox" hidden></div>
+        <div id="feedback" aria-live="polite"></div>
+      </div>
+      <div>
+        <svg class="graph" id="graph" viewBox="0 0 440 360" role="img" aria-label="Supply and demand graph with numbers"></svg>
+        <p class="small muted" style="margin-top:6px">Blue = demand (D). Red = supply (S).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Round complete!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/economics/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script>
+const PRODUCTS = [["Smoothies", "smoothies"], ["Cookies", "cookies"], ["Slices of pizza", "slices"], ["Hot chocolate", "cups"],
+  ["Tacos", "tacos"], ["Cupcakes", "cupcakes"], ["Bottled water", "bottles"], ["Phone cases", "cases"]];
+const ROUNDS = 10, TYPES = ["eqP", "eqQ", "which", "amount", "qd", "which", "amount", "eqP", "qs", "which"];
+const $ = (id) => document.getElementById(id);
+const svg = $("graph"), NS = "http://www.w3.org/2000/svg";
+let mk, i = 0, score = 0, order = [];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function newMarket() {
+  const k = pickOne([5, 10]);
+  const Pe = rnd(3, 7);
+  const Qe = k === 10 ? pickOne([40, 50, 60]) : pickOne([20, 30, 40, 50]);
+  const prices = [Pe - 2, Pe - 1, Pe, Pe + 1, Pe + 2];
+  const rows = prices.map((p) => ({ p, qd: Qe - k * (p - Pe), qs: Qe + k * (p - Pe) }));
+  const prod = pickOne(PRODUCTS);
+  return { k, Pe, Qe, rows, name: prod[0], unit: prod[1], maxP: Pe + 3, maxQ: Math.ceil((Qe + 3 * k) / 10) * 10 };
+}
+function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+function txt(t, a) { const e = el("text", a); e.textContent = t; return e; }
+let X, Y;
+function draw(highlight) {
+  svg.innerHTML = "";
+  const x0 = 60, x1 = 420, y0 = 310, y1 = 20;
+  X = (q) => x0 + (q / mk.maxQ) * (x1 - x0); Y = (p) => y0 - (p / mk.maxP) * (y0 - y1);
+  const qStep = mk.maxQ <= 60 ? 10 : 20;
+  for (let p = 0; p <= mk.maxP; p++) {
+    el("line", { x1: x0, y1: Y(p), x2: x1, y2: Y(p), stroke: "#e3e8f0" });
+    txt("$" + p, { x: x0 - 8, y: Y(p) + 4, "text-anchor": "end", class: "tick" });
+  }
+  for (let q = 0; q <= mk.maxQ; q += qStep) {
+    el("line", { x1: X(q), y1: y0, x2: X(q), y2: y1, stroke: "#e3e8f0" });
+    txt(q, { x: X(q), y: y0 + 18, "text-anchor": "middle", class: "tick" });
+  }
+  el("line", { x1: x0, y1: y0, x2: x0, y2: y1, stroke: "#1c2333", "stroke-width": 2.5 });
+  el("line", { x1: x0, y1: y0, x2: x1, y2: y0, stroke: "#1c2333", "stroke-width": 2.5 });
+  txt("Price", { x: 16, y: (y0 + y1) / 2, class: "axis", "text-anchor": "middle", transform: `rotate(-90 16 ${(y0 + y1) / 2})` });
+  txt("Quantity (" + mk.unit + ")", { x: (x0 + x1) / 2, y: 352, class: "axis", "text-anchor": "middle" });
+  const r = mk.rows, first = r[0], last = r[r.length - 1];
+  el("polyline", { points: r.map((o) => `${X(o.qd)},${Y(o.p)}`).join(" "), fill: "none", stroke: "#1f5f99", "stroke-width": 4 });
+  el("polyline", { points: r.map((o) => `${X(o.qs)},${Y(o.p)}`).join(" "), fill: "none", stroke: "#c8553d", "stroke-width": 4 });
+  r.forEach((o) => { el("circle", { cx: X(o.qd), cy: Y(o.p), r: 4.5, fill: "#1f5f99" }); el("circle", { cx: X(o.qs), cy: Y(o.p), r: 4.5, fill: "#c8553d" }); });
+  txt("D", { x: X(first.qd) + 8, y: Y(first.p) + 5, fill: "#1f5f99", class: "lbl halo" });
+  txt("S", { x: X(last.qs) + 8, y: Y(last.p) + 5, fill: "#c8553d", class: "lbl halo" });
+  if (!highlight) return;
+  if (highlight.eq) {
+    el("line", { x1: x0, y1: Y(mk.Pe), x2: X(mk.Qe), y2: Y(mk.Pe), stroke: "#1c2333", "stroke-dasharray": "5 4", "stroke-width": 2 });
+    el("line", { x1: X(mk.Qe), y1: y0, x2: X(mk.Qe), y2: Y(mk.Pe), stroke: "#1c2333", "stroke-dasharray": "5 4", "stroke-width": 2 });
+    el("circle", { cx: X(mk.Qe), cy: Y(mk.Pe), r: 8, fill: "#1c2333" });
+    txt("Equilibrium", { x: X(mk.Qe) + 14, y: Y(mk.Pe) + 5, class: "lbl halo", fill: "#1c2333" });
+  }
+  if (highlight.price !== undefined) {
+    const o = mk.rows.find((z) => z.p === highlight.price);
+    el("line", { x1: x0, y1: Y(o.p), x2: x1, y2: Y(o.p), stroke: "#1c2333", "stroke-dasharray": "6 4", "stroke-width": 2 });
+    const lo = Math.min(o.qd, o.qs), hi = Math.max(o.qd, o.qs);
+    el("rect", { x: X(lo), y: Y(o.p) - 7, width: X(hi) - X(lo), height: 14, fill: o.qs > o.qd ? "#c8553d" : "#1f5f99", opacity: 0.25 });
+    el("circle", { cx: X(o.qd), cy: Y(o.p), r: 7, fill: "#1f5f99" }); el("circle", { cx: X(o.qs), cy: Y(o.p), r: 7, fill: "#c8553d" });
+    txt("Qd = " + o.qd, { x: X(o.qd), y: Y(o.p) - 14, "text-anchor": "middle", class: "lbl halo", fill: "#1f5f99" });
+    txt("Qs = " + o.qs, { x: X(o.qs), y: Y(o.p) + 26, "text-anchor": "middle", class: "lbl halo", fill: "#c8553d" });
+  }
+}
+function tableHTML() {
+  return '<table class="sched"><tr><th>Price</th><th>Qd</th><th>Qs</th></tr>' + mk.rows.map((o) => `<tr><td>$${o.p}</td><td>${o.qd}</td><td>${o.qs}</td></tr>`).join("") + "</table>";
+}
+function makeQ(type) {
+  const offs = mk.rows.filter((o) => o.p !== mk.Pe);
+  const o = pickOne(offs);
+  const gap = Math.abs(o.qs - o.qd), kind = o.qs > o.qd ? "surplus" : "shortage";
+  switch (type) {
+    case "eqP": return { q: "What is the equilibrium price?", choices: shuffle(["$" + mk.Pe, ...shuffle(mk.rows.filter((z) => z.p !== mk.Pe).map((z) => "$" + z.p)).slice(0, 3)]), ans: "$" + mk.Pe,
+      hint: "Equilibrium is where the two curves cross. Go straight across to the price on the side.", show: { eq: true },
+      why: `The curves cross at $${mk.Pe}. There, quantity demanded = quantity supplied = ${mk.Qe}.` };
+    case "eqQ": return { q: "What is the equilibrium quantity?", choices: shuffle([...new Set([mk.Qe, mk.Qe - mk.k, mk.Qe + mk.k, mk.Qe + 2 * mk.k])]), ans: mk.Qe,
+      hint: "Find where the curves cross. Go straight down to the quantity on the bottom.", show: { eq: true },
+      why: `The curves cross at ${mk.Qe} ${mk.unit}.` };
+    case "which": return { q: `At a price of $${o.p}, is there a surplus or a shortage?`, choices: ["Surplus", "Shortage", "Equilibrium"], ans: kind[0].toUpperCase() + kind.slice(1),
+      hint: "Is this price above or below where the curves cross? Above = surplus (extra). Below = shortage (not enough).", show: { price: o.p },
+      why: `At $${o.p}, Qd = ${o.qd} and Qs = ${o.qs}. ${o.qs > o.qd ? "Sellers make more than buyers want: a surplus. Price will fall." : "Buyers want more than sellers make: a shortage. Price will rise."}` };
+    case "amount": return { q: `At $${o.p} there is a ${kind}. How many ${mk.unit}?`, choices: shuffle([...new Set([gap, o.qd, o.qs, gap + mk.k * 2].filter((v) => v > 0))]).slice(0, 4), ans: gap,
+      hint: kind === "surplus" ? "Surplus = quantity supplied minus quantity demanded (Qs - Qd)." : "Shortage = quantity demanded minus quantity supplied (Qd - Qs).", show: { price: o.p },
+      why: kind === "surplus" ? `Qs - Qd = ${o.qs} - ${o.qd} = ${gap}.` : `Qd - Qs = ${o.qd} - ${o.qs} = ${gap}.` };
+    case "qd": return { q: `At $${o.p}, what is the quantity demanded?`, choices: shuffle([...new Set([o.qd, o.qs, mk.Qe, o.qd + mk.k])]), ans: o.qd,
+      hint: "Find the price on the side. Go across to the BLUE demand curve, then straight down.", show: { price: o.p },
+      why: `At $${o.p}, the demand curve is at ${o.qd} ${mk.unit}.` };
+    case "qs": return { q: `At $${o.p}, what is the quantity supplied?`, choices: shuffle([...new Set([o.qs, o.qd, mk.Qe, o.qs + mk.k])]), ans: o.qs,
+      hint: "Find the price on the side. Go across to the RED supply curve, then straight down.", show: { price: o.p },
+      why: `At $${o.p}, the supply curve is at ${o.qs} ${mk.unit}.` };
+  }
+}
+let cur;
+function start() { order = shuffle(TYPES.slice()); i = 0; score = 0; $("game").hidden = false; $("done").hidden = true; show(); }
+function show() {
+  mk = newMarket(); cur = makeQ(order[i]);
+  $("market").textContent = "Market: " + mk.name;
+  $("question").textContent = cur.q;
+  $("round").textContent = `Question ${i + 1} of ${ROUNDS}`;
+  $("score").textContent = `Score: ${score}`;
+  $("bar").style.width = (i / ROUNDS) * 100 + "%";
+  $("hint").hidden = true; $("hint").textContent = cur.hint;
+  $("tableBox").hidden = true; $("tableBox").innerHTML = tableHTML(); $("tableBtn").textContent = "Show the table";
+  $("feedback").innerHTML = ""; $("next").style.display = "none"; $("hintBtn").style.display = ""; $("tableBtn").style.display = "";
+  $("choices").innerHTML = "";
+  cur.choices.forEach((c) => {
+    const b = document.createElement("button"); b.textContent = c; b.dataset.v = c;
+    b.onclick = () => answer(b); $("choices").appendChild(b);
+  });
+  draw();
+}
+function answer(b) {
+  const ok = String(b.dataset.v) === String(cur.ans);
+  $("choices").querySelectorAll("button").forEach((x) => {
+    x.disabled = true;
+    if (String(x.dataset.v) === String(cur.ans)) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
+  });
+  if (ok) score++;
+  $("score").textContent = `Score: ${score}`;
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${cur.why}</div>`;
+  $("hintBtn").style.display = "none";
+  $("next").style.display = ""; $("next").textContent = i + 1 < ROUNDS ? "Next" : "See my score"; $("next").focus();
+  draw(cur.show);
+}
+$("hintBtn").onclick = () => { $("hint").hidden = false; };
+$("tableBtn").onclick = () => { const h = $("tableBox").hidden; $("tableBox").hidden = !h; $("tableBtn").textContent = h ? "Hide the table" : "Show the table"; };
+$("next").onclick = () => {
+  i++;
+  if (i < ROUNDS) return show();
+  $("bar").style.width = "100%"; $("game").hidden = true; $("done").hidden = false;
+  $("final").textContent = `${score} / ${ROUNDS}`;
+  $("finalMsg").textContent = score >= 8 ? "Great graph reading! Try Shift It! next." : score >= 5 ? "Getting there. Use Hint and the table, then play again." : "Keep practicing. Price on the side, quantity on the bottom. Play again!";
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>
