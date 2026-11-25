@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Maker | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  main { max-width: 1060px; }
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .step { margin: 0 0 18px; }
+  .step h3 { margin: 0 0 8px; font-size: 1rem; }
+  .step h3 .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; font-size: .8rem; margin-right: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts button { background: #fff; color: var(--ink); border: 2px solid var(--line); padding: 7px 12px; font-size: .92rem; }
+  .opts button.on { border-color: var(--brand); background: var(--soft); color: var(--brand); font-weight: 700; }
+  .opts button small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+  .brief { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin-top: 8px; font-size: .92rem; }
+  input.head { width: 100%; font: inherit; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .sticky { position: sticky; top: 12px; }
+  .ad { border-radius: 16px; padding: 26px 24px; color: #fff; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .ad::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .ad .chan { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+  .ad .hl { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.1; margin: 14px 0 8px; position: relative; z-index: 1; }
+  .ad .prod { font-size: 1.05rem; opacity: .95; }
+  .ad .pricebox { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 12px; padding: 10px 14px; margin-top: 18px; display: inline-block; align-self: flex-start; font-weight: 700; }
+  .ad .pricebox s { color: var(--muted); font-weight: 400; margin-right: 6px; }
+  .ad .pricebox .big2 { font-size: 1.5rem; }
+  .ad .who { font-size: .85rem; opacity: .9; margin-top: 10px; }
+  .meter { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; margin: 6px 0 4px; } .meter div { height: 100%; border-radius: 7px; transition: width .4s; }
+  ul.fb { list-style: none; padding: 0; margin: 10px 0 0; } ul.fb li { padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: .93rem; }
+  ul.fb li.ok { background: var(--good-bg); } ul.fb li.no { background: var(--bad-bg); } ul.fb li.mid { background: #fbf1d9; }
+  ul.fb b { display: inline-block; min-width: 92px; }
+  @media print { header.site, footer, .noprint { display: none !important; } body { background: #fff; } .layout { grid-template-columns: 1fr; } .ad { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/" aria-current="page">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <div class="noprint">
+    <span class="tag">Tool</span>
+    <h1>Ad Maker</h1>
+    <p class="lead">Pick a product, then make the 4 Ps work together: who it's for, how it makes people feel, how it's priced, and where people see it. Your ad builds as you go. Then check how well it all fits.</p>
+  </div>
+  <div class="layout">
+    <div class="card noprint">
+      <div class="step"><h3><span class="num">1</span>Pick a product</h3><div class="opts" id="o-prod"></div><div class="brief" id="brief"></div></div>
+      <div class="step"><h3><span class="num">2</span>Target market: who is it for?</h3><div class="opts" id="o-tgt"></div></div>
+      <div class="step"><h3><span class="num">3</span>Emotional appeal: how should they feel?</h3><div class="opts" id="o-app"></div></div>
+      <div class="step"><h3><span class="num">4</span>Price: which strategy?</h3><div class="opts" id="o-price"></div></div>
+      <div class="step"><h3><span class="num">5</span>Place and promotion: where will they see it?</h3><div class="opts" id="o-chan"></div></div>
+      <div class="step"><h3><span class="num">6</span>Write a headline or slogan</h3><input class="head" id="head" maxlength="60" placeholder="Short and catchy, 3 to 10 words"></div>
+      <button id="check">Check my ad</button> <button class="ghost" id="rand">Surprise me with a product</button>
+    </div>
+    <div class="sticky">
+      <div class="ad" id="ad"></div>
+      <div class="card noprint" id="score" hidden style="margin-top:14px"></div>
+      <div class="noprint" style="margin-top:10px"><button class="ghost" onclick="window.print()">Print my ad</button></div>
+    </div>
+  </div>
+</main>
+<footer>Intro to Business | Unit 3: Consumer Behavior</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const T = { teen: "Teens (13-18)", college: "College students", parents: "Busy parents", pros: "Young professionals", older: "Adults 65+" };
+const A = { happiness: "Happiness", belonging: "Belonging", fear: "Fear", excitement: "Excitement", nostalgia: "Nostalgia", status: "Status" };
+const PR = { charm: "Charm (.99)", prestige: "Prestige (round, high)", bundle: "Bundle", anchor: "Anchor (was/now)", decoy: "Decoy (3 sizes)" };
+const C = { tiktok: "TikTok", insta: "Instagram", youtube: "YouTube", tv: "TV during the evening news", podcast: "Podcast ad", billboard: "Highway billboard", grocery: "Flyer at the grocery store", email: "Email newsletter", campus: "Posters on campus" };
+const CHFIT = { teen: ["tiktok", "insta", "youtube"], college: ["tiktok", "insta", "campus", "youtube", "podcast"], parents: ["grocery", "insta", "tv", "email", "youtube"], pros: ["podcast", "insta", "billboard", "email", "youtube"], older: ["tv", "email", "grocery"] };
+const COLORS = { happiness: "linear-gradient(135deg,#e0a526,#c8553d)", belonging: "linear-gradient(135deg,#4f7f5a,#1f5f99)", fear: "linear-gradient(135deg,#222831,#5a1e1a)", excitement: "linear-gradient(135deg,#c8553d,#7a1f9b)", nostalgia: "linear-gradient(135deg,#8a6d3b,#b07d10)", status: "linear-gradient(135deg,#1c2333,#3a4750)" };
+const P = [
+  { id: "earbuds", name: "Pulse wireless earbuds", base: 40, brief: "Cheap wireless earbuds with long battery life and fun colors.", tgt: ["teen", "college"], app: ["excitement", "belonging", "happiness"], price: ["charm", "anchor", "bundle"],
+    why: { tgt: "Budget earbuds with fun colors fit students who want good sound without spending much.", app: "Music is about fun and fitting in with friends.", price: "A deal-seeking audience likes .99 prices, a 'was/now' sale, or a 2-pack." } },
+  { id: "watch", name: "Meridian luxury watch", base: 4000, brief: "A handmade Swiss-style watch in a gift box.", tgt: ["pros", "older"], app: ["status", "nostalgia"], price: ["prestige"],
+    why: { tgt: "People with steady income buy luxury watches.", app: "Luxury sells status (and sometimes tradition and memories).", price: "Luxury uses prestige pricing: a round, high price signals quality. $3,999.99 would look cheap." } },
+  { id: "van", name: "Haven family minivan", base: 38000, brief: "A minivan with 8 seats, top safety ratings, and lots of cup holders.", tgt: ["parents"], app: ["fear", "happiness", "belonging"], price: ["charm", "bundle", "anchor"],
+    why: { tgt: "Minivans are made for families with kids.", app: "Parents respond to safety (fear of what could happen) and happy family moments.", price: "Cars use charm prices ($37,995), packages (bundles), and 'was/now' deals." } },
+  { id: "camera", name: "WatchDog home security camera", base: 100, brief: "A doorbell camera that sends alerts to your phone.", tgt: ["parents", "older"], app: ["fear"], price: ["bundle", "charm", "anchor"],
+    why: { tgt: "Homeowners worried about safety: families and older adults.", app: "Security products use fear: what could happen without protection.", price: "Camera + 1 year of service as a bundle, or a .99 price, works well." } },
+  { id: "cereal", name: "Choco Crunch (back from the '90s!)", base: 5, brief: "A cereal from the 1990s that's coming back for a limited time.", tgt: ["pros", "parents"], app: ["nostalgia", "happiness"], price: ["charm", "bundle"],
+    why: { tgt: "Adults who grew up with it (and now buy for their kids) are the market.", app: "A comeback product is pure nostalgia.", price: "Groceries use charm prices ($4.99) and BOGO bundles." } },
+  { id: "gym", name: "CoreFit gym membership", base: 40, brief: "A 24-hour gym with classes, a smoothie bar, and a student rate.", tgt: ["college", "pros"], app: ["belonging", "excitement", "status"], price: ["decoy", "anchor", "charm"],
+    why: { tgt: "Gyms target young adults who are building routines.", app: "Join the crew, feel the energy, look your best.", price: "Gyms love decoy tiers (basic / plus / premium) and sign-up specials." } },
+  { id: "energy", name: "Volt energy drink", base: 3, brief: "A sugar-free energy drink for long study nights and early shifts.", tgt: ["college", "pros"], app: ["excitement", "belonging"], price: ["bundle", "charm"],
+    why: { tgt: "Energy drinks are marketed to adults with long days, not kids or teens (they're high in caffeine).", app: "Energy, adventure, and being part of the crowd.", price: "4-packs (bundles) and $2.99 prices." } },
+];
+const S = { prod: null, tgt: null, app: null, price: null, chan: null };
+function opts(id, list, key, fmt) {
+  $(id).innerHTML = Object.entries(list).map(([k, v]) => `<button data-k="${k}">${fmt ? fmt(k, v) : v}</button>`).join("");
+  $(id).querySelectorAll("button").forEach((b) => (b.onclick = () => { S[key] = b.dataset.k; render(); }));
+}
+opts("o-prod", Object.fromEntries(P.map((p) => [p.id, p.name])), "prod");
+opts("o-tgt", T, "tgt"); opts("o-app", A, "app"); opts("o-price", PR, "price"); opts("o-chan", C, "chan");
+$("head").oninput = render;
+const prod = () => P.find((p) => p.id === S.prod);
+function priceHTML(p, s) {
+  const b = p.base, f = (n) => "$" + n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  if (!s) return `<span class="big2">${f(b)}</span>`;
+  return { charm: `<span class="big2">${f(b - 0.01)}</span>`, prestige: `<span class="big2">${f(Math.round(b * 1.25 / 100) * 100 || Math.round(b * 1.25))}</span>`,
+    bundle: `<span class="big2">2 for ${f(Math.round(b * 1.7))}</span>`, anchor: `<s>${f(Math.round(b * 1.5))}</s><span class="big2">${f(b)}</span> today only`,
+    decoy: `S ${f(Math.round(b * 0.7))} &middot; M ${f(Math.round(b * 0.95))} &middot; <span class="big2">L ${f(b)}</span>` }[s];
+}
+function render() {
+  document.querySelectorAll(".opts").forEach((o) => { const key = { "o-prod": "prod", "o-tgt": "tgt", "o-app": "app", "o-price": "price", "o-chan": "chan" }[o.id]; o.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === S[key])); });
+  const p = prod();
+  $("brief").innerHTML = p ? `<b>Product brief:</b> ${p.brief} Normal price: about $${p.base.toLocaleString()}.` : "Choose a product to see its brief.";
+  const hl = $("head").value.trim() || (p ? "Your headline goes here" : "Make an ad");
+  $("ad").style.background = S.app ? COLORS[S.app] : "linear-gradient(135deg,#2a4a9b,#1e3a80)";
+  $("ad").innerHTML = `<div><div class="chan">${S.chan ? "Seen on: " + C[S.chan] : "Pick where people see it"}</div><div class="hl"></div><div class="prod">${p ? p.name : "Pick a product"}</div></div>
+    <div>${p ? `<div class="pricebox">${priceHTML(p, S.price)}</div>` : ""}<div class="who">${S.tgt ? "Made for: " + T[S.tgt] : ""}${S.app ? " &middot; Feeling: " + A[S.app] : ""}</div></div>`;
+  $("ad").querySelector(".hl").textContent = hl;
+}
+$("rand").onclick = () => { const others = P.filter((p) => p.id !== S.prod); S.prod = others[Math.floor(Math.random() * others.length)].id; Object.assign(S, { tgt: null, app: null, price: null, chan: null }); $("head").value = ""; $("score").hidden = true; render(); };
+$("check").onclick = () => {
+  const p = prod(), miss = ["prod", "tgt", "app", "price", "chan"].filter((k) => !S[k]);
+  const box = $("score"); box.hidden = false;
+  if (miss.length || !$("head").value.trim()) { box.innerHTML = `<div class="feedback bad"><strong>Almost!</strong> Finish every step first${miss.length ? "" : ": write a headline"}.</div>`; return; }
+  const fb = []; let pts = 0;
+  const tOk = p.tgt.includes(S.tgt);
+  if (tOk) { pts += 25; fb.push(["ok", "Target", `${T[S.tgt]} is a great fit. ${p.why.tgt}`]); } else fb.push(["no", "Target", `${T[S.tgt]} isn't the best match. ${p.why.tgt} Try: ${p.tgt.map((x) => T[x]).join(" or ")}.`]);
+  const aOk = p.app.includes(S.app), aBest = p.app[0] === S.app;
+  if (aOk) { pts += aBest ? 25 : 20; fb.push(["ok", "Appeal", `${A[S.app]} works. ${p.why.app}`]); } else fb.push(["no", "Appeal", `${A[S.app]} doesn't match this product. ${p.why.app} Try: ${p.app.map((x) => A[x]).join(", ")}.`]);
+  const pOk = p.price.includes(S.price);
+  if (pOk) { pts += 20; fb.push(["ok", "Price", `${PR[S.price]} fits. ${p.why.price}`]); } else fb.push(["no", "Price", `${PR[S.price]} is a weak fit. ${p.why.price}`]);
+  const cOk = CHFIT[S.tgt].includes(S.chan);
+  if (cOk) { pts += 20; fb.push(["ok", "Place", `${C[S.chan]} reaches ${T[S.tgt].toLowerCase()}.`]); } else fb.push(["no", "Place", `${T[S.tgt]} probably won't see a ${C[S.chan].toLowerCase()} ad. Try: ${CHFIT[S.tgt].map((x) => C[x]).join(", ")}.`]);
+  const words = $("head").value.trim().split(/\s+/).length;
+  if (words >= 2 && words <= 10) { pts += 10; fb.push(["ok", "Headline", `${words} words: short enough to remember.`]); } else fb.push(["mid", "Headline", words < 2 ? "Add a few more words so it says something." : `${words} words is long. Great ads say it in 10 or fewer.`]);
+  const color = pts >= 85 ? "var(--good)" : pts >= 60 ? "#e0a526" : "var(--bad)";
+  box.innerHTML = `<h2 style="margin:0">Fit score: ${pts} / 100</h2><div class="meter"><div style="width:${pts}%;background:${color}"></div></div>
+    <p class="muted small" style="margin:0">${pts >= 85 ? "Your 4 Ps all point at the same customer. That's a strong marketing mix!" : pts >= 60 ? "Good start. Fix the red parts so every choice fits the same target market." : "Your choices are pulling in different directions. Start with the target market, then match the rest to them."}</p>
+    <ul class="fb">${fb.map(([c, l, t]) => `<li class="${c}"><b>${l}</b> ${t}</li>`).join("")}</ul>
+    <p class="small" style="margin-bottom:0"><b>Explain it:</b> My ad targets ____ with a(n) ____ appeal, uses ____ pricing, and runs on ____ because ____.</p>`;
+};
+render();
+</script>
+</body>
+</html>

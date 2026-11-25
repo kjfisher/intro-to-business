@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Spotlight | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .tabs button { background: #fff; color: var(--brand); border: 2px solid var(--line); padding: 7px 14px; }
+  .tabs button.on { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .job { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; }
+  .job h3 { margin: 6px 0 4px; font-size: 1.2rem; }
+  .job .does { margin: 0 0 10px; }
+  .job .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+  .job .fact { background: var(--soft); border-radius: 10px; padding: 8px 10px; font-size: .85rem; color: var(--muted); }
+  .job .fact b { display: block; color: var(--ink); font-size: 1.05rem; }
+  .job ul { margin: 0 0 10px; padding-left: 20px; font-size: .93rem; } .job li { margin-bottom: 3px; }
+  .job .q { border-left: 4px solid var(--brand); background: var(--soft); border-radius: 0 8px 8px 0; padding: 8px 10px; font-size: .92rem; margin: auto 0 10px; }
+  .job .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .job .links a { font-size: .9rem; }
+  .u1 { border-top: 5px solid #2a4a9b; } .u2 { border-top: 5px solid #c8553d; } .u3 { border-top: 5px solid #b07d10; } .u4 { border-top: 5px solid #1f5f99; } .u5 { border-top: 5px solid #4f7f5a; }
+  .spot { border: 2px solid var(--brand); }
+  .weekly { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Careers</span>
+  <h1>Career Spotlight</h1>
+  <p class="lead">Every unit connects to real jobs. See what people in business actually do all day, what they earn, and what you'd need to get there.</p>
+  <div class="card weekly" id="weekly"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Filter by unit"></div>
+  <div class="jobs" id="jobs"></div>
+  <p class="small muted" style="margin-top:20px">Pay is the U.S. median hourly wage from the Bureau of Labor Statistics, May 2025, with a yearly estimate for full-time work (2,080 hours). Half of workers earn more and half earn less. Pay varies a lot by city, company, and experience. Source: <a href="https://www.bls.gov/news.release/ocwage.t01.htm" target="_blank" rel="noopener">BLS Occupational Employment and Wage Statistics</a>. Education is the usual path; many people get there other ways.</p>
+</main>
+<footer>Intro to Business | Career Spotlight</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const UN = { 1: "Unit 1: Intro to Business", 2: "Unit 2: Entrepreneurship", 3: "Unit 3: Consumer Behavior", 4: "Unit 4: Economics", 5: "Unit 5: Accounting" };
+const J = [
+  { u: 1, t: "Operations Manager", hr: 50.85, ed: "Bachelor's degree + work experience", does: "Keeps a business running every day: people, schedules, supplies, and quality.",
+    day: ["Check yesterday's sales and today's schedule", "Fix a problem with a late supplier", "Meet with managers about a new store opening"], skills: "All 4 functions of business, especially management", q: "Would you rather run the whole show or be an expert in one area? Why?", link: ["/unit-1/who-owns-it.html", "Who Owns It?"] },
+  { u: 1, t: "Human Resources Specialist", hr: 36.51, ed: "Bachelor's degree", does: "Hires, trains, and supports a company's workers.",
+    day: ["Interview 3 people for a cashier job", "Run a new-employee training", "Answer questions about pay and benefits"], skills: "Management (people and plans)", q: "What's one question you'd ask in a job interview? Why?", link: ["/unit-1/vocab.html", "Unit 1 Vocabulary"] },
+  { u: 2, t: "Entrepreneur / Small Business Owner", hr: null, ed: "No degree required: skills, grit, and a good idea", does: "Starts and runs their own business and takes the risk to earn the profit.",
+    day: ["Post a TikTok for the business", "Order supplies and pay bills", "Talk with customers to improve the product"], skills: "Spotting opportunities, the Business Model Canvas, SWOT", q: "What business could you start this year with less than $100?", link: ["/unit-2/canvas-builder.html", "Canvas Builder"],
+    payNote: "Varies the most of any job: some lose money, some earn millions." },
+  { u: 2, t: "Sales Manager", hr: 71.28, ed: "Bachelor's degree + sales experience", does: "Leads a team of salespeople and sets goals for how much the company sells.",
+    day: ["Review the team's sales numbers", "Coach a new salesperson on a pitch", "Meet a big customer to close a deal"], skills: "Pitching, customer relationships, revenue streams", q: "What makes a pitch convincing? Think of an ad or person who convinced you.", link: ["/unit-2/pitch-or-pass.html", "Pitch or Pass?"] },
+  { u: 3, t: "Marketing Manager", hr: 80.19, ed: "Bachelor's degree + marketing experience", does: "Decides how to sell a product: who it's for, how it's priced, and where it's advertised.",
+    day: ["Choose the target market for a new product", "Approve a social media campaign", "Check which ads brought in the most sales"], skills: "The 4 Ps, target markets, branding", q: "Name an ad that really worked on you. What made it work?", link: ["/unit-3/ad-maker.html", "Ad Maker"] },
+  { u: 3, t: "Market Research Analyst", hr: 37.87, ed: "Bachelor's degree", does: "Studies customers with surveys and data to find out what they want and will pay.",
+    day: ["Write a customer survey", "Turn survey results into charts", "Present findings to the marketing team"], skills: "Surveys, observation, data, buyer behavior", q: "What's one thing a store near school should survey students about?", link: ["/unit-3/buyer-brain.html", "Buyer Brain"] },
+  { u: 4, t: "Economist", hr: 59.96, ed: "Master's degree (often a PhD)", does: "Studies how people and businesses use scarce resources and predicts prices and trends.",
+    day: ["Analyze why gas prices are rising", "Build a model of next year's demand", "Write a report for a bank or the government"], skills: "Supply and demand, scarcity, economic systems", q: "What price would you most like to predict? Why?", link: ["/economics/shift-it.html", "Shift It!"] },
+  { u: 4, t: "Buyer / Purchasing Agent", hr: 37.36, ed: "Bachelor's degree (some start with a high school diploma)", does: "Buys the products a store will sell or the supplies a company needs, at the best price.",
+    day: ["Compare prices from 3 suppliers", "Decide how many winter coats to order", "Negotiate a better deal on cheese"], skills: "Supply and demand, pricing, opportunity cost", q: "If you were the buyer for the school store, what would you stock more of?", link: ["/economics/best-price.html", "Find the Best Price"] },
+  { u: 5, t: "Accountant", hr: 40.23, ed: "Bachelor's degree (CPA license for many jobs)", does: "Prepares and checks financial statements and taxes so a business knows where its money goes.",
+    day: ["Build a monthly income statement", "Check that the balance sheet balances", "Help a client plan for taxes"], skills: "The accounting equation, income statements, balance sheets", q: "Why might a business owner hire an accountant instead of doing the books alone?", link: ["/accounting/balance-it.html", "Balance It!"] },
+  { u: 5, t: "Bookkeeper", hr: 24.36, ed: "Some college or training (no degree needed for many jobs)", does: "Records every transaction: money in, money out, bills, and payments.",
+    day: ["Enter yesterday's sales and receipts", "Pay suppliers' bills", "Match the records to the bank statement"], skills: "Transactions, ledgers, budgets", q: "This job doesn't need a degree. What are the pros and cons of starting work right after high school?", link: ["/run-corner-slice/", "Run Corner Slice"] },
+];
+const yr = (h) => "$" + (Math.round((h * 2080) / 100) * 100).toLocaleString();
+function card(j, spot) {
+  const pay = j.hr ? `<b>$${j.hr.toFixed(2)}/hr</b>about ${yr(j.hr)} a year` : `<b>It depends</b>${j.payNote}`;
+  return `<article class="job u${j.u}${spot ? " spot" : ""}"><span class="tag">${UN[j.u]}</span><h3>${j.t}</h3><p class="does">${j.does}</p>
+    <div class="facts"><div class="fact">Median pay${pay}</div><div class="fact">Education usually needed<b style="font-size:.92rem">${j.ed}</b></div></div>
+    <div class="small muted" style="font-weight:700">A day might include</div><ul>${j.day.map((d) => `<li>${d}</li>`).join("")}</ul>
+    <p class="small" style="margin:0 0 10px"><b>From our class:</b> ${j.skills}</p>
+    <div class="q"><b>Think about it:</b> ${j.q}</div>
+    <div class="links"><a class="btn ghost" href="${j.link[0]}">Try: ${j.link[1]}</a></div></article>`;
+}
+// spotlight of the week: rotates every week of the year
+const wk = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 1)) / 6048e5);
+const sp = J[wk % J.length];
+$("weekly").innerHTML = `<div style="flex:1;min-width:240px"><span class="tag">This week's spotlight</span><h2 style="margin:6px 0 4px">${sp.t}</h2><p style="margin:0">${sp.does}</p><p class="small muted" style="margin:6px 0 0"><b>Warm-up:</b> ${sp.q}</p></div><a class="btn" href="#job-spot" onclick="show('all')">See the full card</a>`;
+let cur = "all";
+function show(u) {
+  cur = u;
+  $("tabs").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.u === u); b.setAttribute("aria-selected", b.dataset.u === u); });
+  $("jobs").innerHTML = J.filter((j) => u === "all" || String(j.u) === u).map((j) => (j === sp ? card(j, true).replace("<article", '<article id="job-spot"') : card(j))).join("");
+}
+$("tabs").innerHTML = [["all", "All careers"], ["1", "Unit 1"], ["2", "Unit 2"], ["3", "Unit 3"], ["4", "Unit 4"], ["5", "Unit 5"]].map(([k, l]) => `<button role="tab" data-u="${k}">${l}</button>`).join("");
+$("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { show(b.dataset.u); history.replaceState(null, "", b.dataset.u === "all" ? "#" : "#unit-" + b.dataset.u); }));
+function fromHash() { const m = location.hash.match(/unit-([1-5])/); if (m) show(m[1]); else if (!location.hash.includes("job-spot")) show("all"); }
+window.addEventListener("hashchange", fromHash);
+show("all"); fromHash();
+</script>
+</body>
+</html>

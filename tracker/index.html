@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Progress | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .top { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .top input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 220px; }
+  .units { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 760px) { .units { grid-template-columns: repeat(2, 1fr); } }
+  .ubtn { text-align: left; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; display: block; width: 100%; }
+  .ubtn.on { border-color: var(--brand); background: var(--soft); }
+  .ubtn .n { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .ubtn .t { font-weight: 700; display: block; margin: 2px 0 6px; font-size: .95rem; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; } .bar div { height: 100%; background: var(--good); transition: width .3s; }
+  .ubtn .pct { font-size: .8rem; color: var(--muted); margin-top: 4px; display: block; }
+  .day { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .day h3 { margin: 0 0 8px; font-size: 1rem; } .day h3 span { color: var(--muted); font-weight: 400; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .row:first-of-type { border-top: none; }
+  .row .ican { flex: 1; min-width: 220px; } .row .ican b { color: var(--brand); }
+  .rate { display: flex; gap: 6px; }
+  .rate button { background: #fff; color: var(--ink); border: 2px solid var(--line); padding: 6px 10px; font-size: .85rem; min-width: 44px; }
+  .rate button[data-v="1"].on { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 700; }
+  .rate button[data-v="2"].on { background: #fbf1d9; border-color: #b07d10; color: #7a5a0a; font-weight: 700; }
+  .rate button[data-v="3"].on { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 700; }
+  .key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; color: var(--muted); margin: 6px 0 14px; }
+  .plan li { margin-bottom: 6px; }
+  .printonly { display: none; }
+  @media print { header.site, footer, .noprint { display: none !important; } body { background: #fff; } .printonly { display: block; } .day { break-inside: avoid; } .rate button:not(.on) { display: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/" aria-current="page">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag noprint">Tracker</span>
+  <div class="top"><h1 style="margin:6px 0">My Progress</h1><label class="noprint">Name <input id="name" placeholder="Your name (optional)"></label></div>
+  <p class="printonly" id="printName"></p>
+  <p class="lead noprint">After each lesson, rate yourself on the day's "I can" statements, just like the exit ticket. Your study plan updates as you go. Your ratings save on this device only.</p>
+  <div class="key noprint"><span><b style="color:var(--bad)">1</b> = Not yet</span><span><b style="color:#7a5a0a">2</b> = Getting there</span><span><b style="color:var(--good)">3</b> = I've got it</span></div>
+  <div class="units noprint" id="units"></div>
+  <div id="list"></div>
+  <div class="card" id="plan"></div>
+  <div class="noprint" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="window.print()">Print this unit to turn in</button><button class="ghost" id="reset">Clear this unit</button><span class="small muted" id="msg" aria-live="polite" style="align-self:center"></span></div>
+</main>
+<footer>Intro to Business | My Progress</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
+const U = [
+  { n: 1, t: "Intro to Business", games: [["/unit-1/who-owns-it.html", "Who Owns It?"], ["/unit-1/vocab.html", "Unit 1 Vocabulary"]], days: [
+    ["Day 1", "The four functions", ["name the four functions of business", "explain what each function does", "sort business tasks into the right function"]],
+    ["Day 2", "Goods, services, types", ["tell goods from services", "name the four types of businesses by what they do", "tell a for-profit business from a nonprofit"]],
+    ["Day 3", "Sole proprietorships and partnerships", ["describe a sole proprietorship and a partnership", "list advantages and disadvantages of each", "explain what a partnership agreement is for"]],
+    ["Day 4", "Corporations and LLCs", ["describe a corporation and an LLC", "explain stock, shareholders, and a board of directors", "compare all four forms of ownership"]],
+    ["Day 5", "Liability and taxes", ["explain unlimited vs. limited liability", "explain how each form of ownership is taxed", "explain double taxation with numbers"]],
+    ["Day 6", "Business trends", ["explain what a business trend is", "describe 5 trends changing business today", "analyze how a business adapts to trends"]]] },
+  { n: 2, t: "Entrepreneurship", games: [["/unit-2/pitch-or-pass.html", "Pitch or Pass?"], ["/unit-2/canvas-builder.html", "Canvas Builder"], ["/unit-2/vocab.html", "Unit 2 Vocabulary"]], days: [
+    ["Day 1", "What is an entrepreneur?", ["define entrepreneur and entrepreneurship", "describe traits of successful entrepreneurs", "weigh the risks and rewards of starting a business"]],
+    ["Day 2", "Spotting business ideas", ["name 4 sources of business ideas", "tell an idea from an opportunity", "test an idea with the 4 opportunity questions"]],
+    ["Day 3", "Changes that create opportunities", ["name 6 kinds of change that create opportunities", "connect a change to a new business idea"]],
+    ["Day 4", "Business Model Canvas, part 1", ["explain what the Business Model Canvas is", "fill in customer segments, value proposition, channels, and customer relationships"]],
+    ["Day 5", "Business Model Canvas, part 2", ["fill in revenue streams, cost structure, key resources, key activities, and key partners", "complete a full canvas"]],
+    ["Day 6", "SWOT analysis", ["explain each part of a SWOT analysis", "tell internal factors from external factors", "use SWOT to make a recommendation"]],
+    ["Day 7", "Pitch day", ["pitch a business idea in 2 minutes"]]] },
+  { n: 3, t: "Consumer Behavior", games: [["/unit-3/buyer-brain.html", "Buyer Brain"], ["/unit-3/ad-maker.html", "Ad Maker"], ["/unit-3/vocab.html", "Unit 3 Vocabulary"]], days: [
+    ["Day 1", "How and why people buy", ["explain consumer behavior", "tell needs from wants", "describe the 5 steps of the buying process"]],
+    ["Day 2", "Influences on buying", ["name the 3 groups of buying influences", "explain how each one changes what people buy"]],
+    ["Day 3", "Analyzing buyer behavior", ["describe 3 ways businesses study buyers", "write good survey questions", "read buyer data to make a decision"]],
+    ["Day 4", "Branding and advertising", ["explain what a brand is and why it matters", "name the parts of a brand", "identify emotional appeals in ads"]],
+    ["Day 5", "Psychological pricing", ["explain psychological pricing", "identify 6 pricing strategies", "pick a pricing strategy for a product"]],
+    ["Day 6", "Target marketing", ["explain target market and market segmentation", "name the 4 ways to segment a market", "build a buyer persona"]],
+    ["Day 7", "The 4 Ps", ["name and explain the 4 Ps of marketing", "describe the 4 Ps for a real product", "plan the 4 Ps for my Sell It! project"]]] },
+  { n: 4, t: "Economics", games: [["/economics/shift-it.html", "Shift It!"], ["/economics/read-the-graph.html", "Read the Graph"], ["/economics/best-price.html", "Find the Best Price"], ["/economics/vocab.html", "Unit 4 Vocabulary"]], days: [
+    ["Day 1", "Producers, consumers, factors", ["explain what economics is", "tell producers from consumers", "describe a market", "name the 4 factors of production"]],
+    ["Day 2", "Economic systems", ["name the 3 economic questions", "describe 4 economic systems", "explain why the U.S. has a mixed economy"]],
+    ["Day 3", "Scarcity and demand", ["explain scarcity and opportunity cost", "explain the law of demand", "graph a demand curve from a table"]],
+    ["Day 4", "Supply and equilibrium", ["explain the law of supply", "find equilibrium price and quantity", "identify a surplus or shortage, and how much"]],
+    ["Day 5", "Shifts", ["tell a movement along a curve from a shift", "name what shifts demand and supply", "predict the new price and quantity"]],
+    ["Day 6", "Price Detective", ["use supply and demand to explain a real price change"]]] },
+  { n: 5, t: "Accounting", games: [["/accounting/balance-it.html", "Balance It!"], ["/run-corner-slice/", "Run Corner Slice"], ["/accounting/vocab.html", "Unit 5 Vocabulary"]], days: [
+    ["Day 1", "Owns and owes", ["explain what accounting is and who uses it", "sort items into assets, liabilities, and owner's equity", "use the accounting equation to find a missing amount"]],
+    ["Day 2", "Revenue, expenses, profit", ["tell revenue from expenses", "calculate net income or net loss", "read and build an income statement"]],
+    ["Day 3", "The balance sheet", ["read and build a balance sheet", "tell an income statement from a balance sheet", "decide which statement answers a question"]],
+    ["Day 4", "Budgeting", ["explain what a budget is and why businesses use one", "tell fixed expenses from variable expenses", "compare a budget to actual results", "use statements to make a decision"]],
+    ["Day 5", "Keep the books", ["record transactions in a ledger", "build an income statement and balance sheet from a ledger"]]] },
+];
+const KEY = "ican-v1";
+let R = {}; try { R = JSON.parse(store.get(KEY) || "{}"); } catch (e) { R = {}; }
+let cur = +(store.get("ican-unit") || 1);
+$("name").value = store.get("ican-name") || "";
+$("name").oninput = () => { store.set("ican-name", $("name").value); };
+const id = (u, d, i) => `${u}-${d}-${i}`;
+function stats(u) {
+  const ids = []; u.days.forEach((d, di) => d[2].forEach((_, i) => ids.push(id(u.n, di, i))));
+  const rated = ids.filter((k) => R[k]), got = ids.filter((k) => R[k] === 3).length;
+  return { total: ids.length, rated: rated.length, got, pct: ids.length ? Math.round((rated.reduce((a, k) => a + R[k], 0) / (ids.length * 3)) * 100) : 0 };
+}
+function save() { if (!store.set(KEY, JSON.stringify(R))) $("msg").textContent = "Couldn't save on this device. Print your tracker to keep it."; }
+function render() {
+  $("units").innerHTML = U.map((u) => { const s = stats(u); return `<button class="ubtn ${u.n === cur ? "on" : ""}" data-u="${u.n}"><span class="n">Unit ${u.n}</span><span class="t">${u.t}</span><div class="bar"><div style="width:${s.pct}%"></div></div><span class="pct">${s.got} of ${s.total} "got it"</span></button>`; }).join("");
+  $("units").querySelectorAll("button").forEach((b) => (b.onclick = () => { cur = +b.dataset.u; store.set("ican-unit", cur); render(); }));
+  const u = U.find((x) => x.n === cur);
+  $("printName").textContent = `Unit ${u.n}: ${u.t}${$("name").value ? " · " + $("name").value : ""} · ${new Date().toLocaleDateString()}`;
+  $("list").innerHTML = `<h2 class="noprint" style="margin:8px 0 10px">Unit ${u.n}: ${u.t}</h2>` + u.days.map((d, di) => `<div class="day"><h3>${d[0]} <span>&middot; ${d[1]}</span></h3>` +
+    d[2].map((t, i) => { const k = id(u.n, di, i), v = R[k] || 0; return `<div class="row"><div class="ican"><b>I can</b> ${t}.</div><div class="rate" role="group" aria-label="Rate: I can ${t}">${[1, 2, 3].map((n) => `<button data-k="${k}" data-v="${n}" class="${v === n ? "on" : ""}" aria-pressed="${v === n}" title="${["Not yet", "Getting there", "I've got it"][n - 1]}">${n}</button>`).join("")}</div></div>`; }).join("") + `</div>`).join("");
+  $("list").querySelectorAll(".rate button").forEach((b) => (b.onclick = () => { const k = b.dataset.k, v = +b.dataset.v; R[k] = R[k] === v ? 0 : v; if (!R[k]) delete R[k]; save(); render(); }));
+  const weak = []; u.days.forEach((d, di) => d[2].forEach((t, i) => { const v = R[id(u.n, di, i)]; if (v === 1 || v === 2) weak.push([v, d[0], t]); }));
+  weak.sort((a, b) => a[0] - b[0]);
+  const s = stats(u);
+  $("plan").innerHTML = `<h2 style="margin-top:0">My study plan</h2>` + (s.rated === 0 ? `<p class="muted" style="margin:0">Rate yourself above and your study plan shows up here.</p>` :
+    weak.length ? `<p style="margin-top:0">Work on these first (the 1s are at the top):</p><ol class="plan">${weak.map(([v, d, t]) => `<li><b style="color:${v === 1 ? "var(--bad)" : "#7a5a0a"}">${v}</b> ${d}: I can ${t}.</li>`).join("")}</ol>
+      <p class="noprint" style="margin-bottom:0"><b>Practice:</b> ${u.games.map(([h, l]) => `<a href="${h}">${l}</a>`).join(" &middot; ")} &middot; your guided notes &middot; ask your teacher or a partner</p>` :
+      `<p class="pos" style="margin:0"><b>Everything you've rated is a 3. Nice work!</b> ${s.rated < s.total ? `You still have ${s.total - s.rated} to rate.` : "You're ready for the unit test."}</p>`);
+}
+let confirmReset = false;
+$("reset").onclick = () => {
+  if (!confirmReset) { confirmReset = true; $("msg").textContent = "Click again to clear every rating in this unit."; setTimeout(() => { confirmReset = false; $("msg").textContent = ""; }, 4000); return; }
+  confirmReset = false; Object.keys(R).forEach((k) => { if (k.startsWith(cur + "-")) delete R[k]; }); save(); $("msg").textContent = "Cleared."; render();
+};
+render();
+</script>
+</body>
+</html>
