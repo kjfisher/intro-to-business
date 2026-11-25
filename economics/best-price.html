@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the Best Price | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .price { font-size: 2.2rem; font-weight: 800; color: var(--brand); }
+  input[type=range] { width: 100%; accent-color: var(--brand); height: 30px; }
+  table.log { border-collapse: collapse; width: 100%; background: #fff; font-variant-numeric: tabular-nums; margin: 10px 0; }
+  table.log th, table.log td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; }
+  table.log th:first-child, table.log td:first-child { text-align: left; }
+  table.log th { background: var(--soft); font-size: .85rem; }
+  table.log tr.best td { background: var(--good-bg); font-weight: 700; }
+  .neg { color: var(--bad); } .pos { color: var(--good); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 14px; }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+  .fact { background: var(--soft); border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+  .fact b { display: block; font-size: 1.05rem; }
+  .tries { display: flex; gap: 6px; } .tries span { width: 16px; height: 16px; border-radius: 50%; background: var(--line); } .tries span.used { background: var(--brand); }
+  svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a></nav>
+</div></header>
+<main class="narrow" style="max-width:820px">
+  <span class="tag">Game</span>
+  <h1>Find the Best Price</h1>
+  <p class="lead">Charge too little and you barely earn anything. Charge too much and nobody buys. You get 5 test prices to find the price that earns the most <b>profit</b>. 3 products.</p>
+
+  <div class="card" id="game">
+    <div class="scorebar"><span id="round"></span><div class="progress"><div id="bar"></div></div><span id="score"></span></div>
+    <h2 id="pname" style="margin:6px 0 2px"></h2>
+    <p class="muted" id="pdesc" style="margin:0 0 8px"></p>
+    <div class="facts" id="facts"></div>
+    <label for="price"><b>Test a price</b></label>
+    <div class="price" id="priceOut"></div>
+    <input type="range" id="price">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="tries" id="tries" aria-label="Tests used"></div>
+      <div class="btnrow" style="margin:0"><button id="test">Test this price</button><button id="lock" class="ghost">Lock in my best price</button></div>
+    </div>
+    <table class="log" id="log" hidden><thead><tr><th>Price</th><th>Sold</th><th>Revenue</th><th>Total costs</th><th>Profit</th></tr></thead><tbody></tbody></table>
+    <p class="hint" id="hint" hidden></p>
+    <div id="reveal" hidden>
+      <div id="verdict"></div>
+      <h3>Profit at every price</h3>
+      <div id="chart"></div>
+      <p class="small muted">Green dots = your tests. Gold line = the best price.</p>
+      <button id="next"></button>
+    </div>
+  </div>
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Pricing pro?</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <div class="feedback good" style="text-align:left"><strong>The big idea:</strong> A higher price earns more on each item, but the law of demand means you sell fewer. The best price is in the middle, where profit (revenue minus costs) is highest. The highest revenue is not always the highest profit, because every extra item sold has its own cost.</div>
+    <div class="btnrow" style="justify-content:center"><button id="again">Play again</button> <a class="btn ghost" href="/economics/">Back to the unit</a></div>
+  </div>
+</main>
+<footer>Intro to Business | Unit 4: Economics</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString();
+const P = [
+  { name: "Smoothies at a school game", desc: "You run the smoothie stand at Friday's football game.", a: 400, b: 50, c: 1.5, F: 200, min: 2, max: 10, step: 0.25, unit: "smoothies",
+    facts: [["Each smoothie costs", "$1.50 to make"], ["Stand rental", "$200 for the night"], ["Most stands charge", "$3 to $8"]] },
+  { name: "School spirit hoodies", desc: "The student store is selling a new hoodie design.", a: 300, b: 6, c: 12, F: 500, min: 15, max: 60, step: 1, unit: "hoodies",
+    facts: [["Each hoodie costs", "$12 to print"], ["Design + screen setup", "$500"], ["Hoodies usually sell for", "$20 to $55"]] },
+  { name: "Concert tickets", desc: "A local band is playing a 2,000-seat theater. You set the ticket price.", a: 2000, b: 20, c: 15, F: 8000, min: 20, max: 150, step: 2.5, unit: "tickets",
+    facts: [["Each ticket costs", "$15 (staff, security, fees)"], ["Theater rental", "$8,000"], ["Seats", "2,000"]] },
+];
+const qty = (p, x) => Math.max(0, Math.round(p.a - p.b * x));
+const profit = (p, x) => (x - p.c) * qty(p, x) - p.F;
+const bestPrice = (p) => { let bx = p.min, bv = -Infinity; for (let x = p.min; x <= p.max + 1e-9; x += p.step) { const v = profit(p, +x.toFixed(2)); if (v > bv) { bv = v; bx = +x.toFixed(2); } } return [bx, bv]; };
+const money = (p, x) => (p.step < 1 ? "$" + x.toFixed(2) : "$" + (x % 1 ? x.toFixed(2) : x));
+let r, tests, total;
+function start() { r = 0; total = 0; $("game").hidden = false; $("done").hidden = true; round(); }
+function round() {
+  const p = P[r]; tests = [];
+  $("round").textContent = `Product ${r + 1} of 3`; $("score").textContent = `Score: ${total}`; $("bar").style.width = (r / 3) * 100 + "%";
+  $("pname").textContent = p.name; $("pdesc").textContent = p.desc;
+  $("facts").innerHTML = p.facts.map(([l, v]) => `<div class="fact">${l}<b>${v}</b></div>`).join("");
+  Object.assign($("price"), { min: p.min, max: p.max, step: p.step }); $("price").value = p.min + Math.round((p.max - p.min) / 2 / p.step) * p.step;
+  $("log").hidden = true; $("log").querySelector("tbody").innerHTML = ""; $("hint").hidden = true; $("reveal").hidden = true;
+  $("test").disabled = false; $("lock").disabled = true; $("price").disabled = false; sync(); dots();
+}
+function sync() { $("priceOut").textContent = money(P[r], +$("price").value); }
+function dots() { $("tries").innerHTML = [0, 1, 2, 3, 4].map((i) => `<span class="${i < tests.length ? "used" : ""}"></span>`).join(""); }
+$("price").oninput = sync;
+$("test").onclick = () => {
+  const p = P[r], x = +$("price").value;
+  if (tests.some((t) => t.x === x)) { $("hint").hidden = false; $("hint").textContent = "You already tested that price. Try a different one."; return; }
+  const q = qty(p, x), rev = q * x, cost = q * p.c + p.F, pr = rev - cost;
+  tests.push({ x, q, rev, cost, pr });
+  const bi = tests.reduce((bi, t, i) => (t.pr > tests[bi].pr ? i : bi), 0);
+  $("log").hidden = false;
+  $("log").querySelector("tbody").innerHTML = tests.map((t, i) => `<tr class="${i === bi ? "best" : ""}"><td>${money(p, t.x)}</td><td>${t.q.toLocaleString()}</td><td>${fmt(t.rev)}</td><td>${fmt(t.cost)}</td><td class="${t.pr < 0 ? "neg" : "pos"}">${fmt(t.pr)}</td></tr>`).join("");
+  dots(); $("lock").disabled = false;
+  const n = tests.length; $("hint").hidden = false;
+  if (n >= 2) {
+    const a = tests[n - 2], b = tests[n - 1];
+    $("hint").textContent = (b.x > a.x) === (b.pr > a.pr) ? `Profit went ${b.pr > a.pr ? "up" : "down"} when you ${b.x > a.x ? "raised" : "lowered"} the price. ${b.pr > a.pr ? "Keep going that way?" : "Maybe you went too far."}` : `Profit went ${b.pr > a.pr ? "up" : "down"} when you ${b.x > a.x ? "raised" : "lowered"} the price. ${b.pr > a.pr ? "Good direction!" : "Try the other direction."}`;
+  } else $("hint").textContent = "Look at the profit column, not just revenue. Try a higher or lower price next.";
+  if (n >= 5) { $("test").disabled = true; $("hint").textContent = "That's 5 tests. Lock in your best price."; }
+};
+$("lock").onclick = () => {
+  const p = P[r], best = tests.reduce((a, t) => (t.pr > a.pr ? t : a)), [bx, bv] = bestPrice(p);
+  const pts = Math.max(0, Math.round((best.pr / bv) * 100)); total += pts;
+  $("test").disabled = true; $("lock").disabled = true; $("price").disabled = true; $("score").textContent = `Score: ${total}`;
+  const maxRevX = tests.reduce((a, t) => (t.rev > a.rev ? t : a));
+  $("verdict").innerHTML = `<div class="feedback ${pts >= 90 ? "good" : "bad"}"><strong>${pts >= 97 ? "Perfect pricing!" : pts >= 90 ? "Very close!" : "Not quite the best."}</strong> Your best test was ${money(p, best.x)} for ${fmt(best.pr)} profit. The best price was <b>${money(p, bx)}</b>, selling ${qty(p, bx).toLocaleString()} ${p.unit} for <b>${fmt(bv)}</b> profit. You earned <b>${pts} points</b>.` +
+    (maxRevX.x !== best.x ? `<br>Notice: your highest <i>revenue</i> (${money(p, maxRevX.x)}) was not your highest <i>profit</i>. More sales also means more costs.` : "") + `</div>`;
+  $("chart").innerHTML = chart(p, bx);
+  $("reveal").hidden = false; $("next").textContent = r < 2 ? "Next product" : "See my score"; $("next").focus();
+};
+function chart(p, bx) {
+  const W = 640, H = 260, L = 64, R = 16, T = 14, Bm = 40;
+  const xs = []; for (let x = p.min; x <= p.max + 1e-9; x += p.step / 2) xs.push(+x.toFixed(3));
+  const ys = xs.map((x) => profit(p, x)); const yMin = Math.min(0, ...ys), yMax = Math.max(...ys) * 1.1;
+  const X = (x) => L + ((x - p.min) / (p.max - p.min)) * (W - L - R), Y = (y) => T + (1 - (y - yMin) / (yMax - yMin)) * (H - T - Bm);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profit at each price. The best price is ${money(p, bx)}.">`;
+  s += `<line x1="${L}" y1="${Y(0)}" x2="${W - R}" y2="${Y(0)}" stroke="#9aa4ae"/>`;
+  for (let i = 0; i <= 4; i++) { const x = p.min + (i * (p.max - p.min)) / 4; s += `<text x="${X(x)}" y="${H - 18}" font-size="12" text-anchor="middle" fill="#5a6476">${money(p, x)}</text>`; }
+  s += `<text x="${(L + W - R) / 2}" y="${H - 2}" font-size="12" text-anchor="middle" fill="#5a6476">Price</text>`;
+  [yMin, 0, Math.max(...ys)].forEach((y) => (s += `<text x="${L - 6}" y="${Y(y) + 4}" font-size="11" text-anchor="end" fill="#5a6476">${fmt(y)}</text>`));
+  s += `<line x1="${X(bx)}" y1="${T}" x2="${X(bx)}" y2="${H - Bm}" stroke="#e0a526" stroke-width="3" stroke-dasharray="6 4"/>`;
+  s += `<polyline fill="none" stroke="#2a4a9b" stroke-width="3" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(" ")}"/>`;
+  tests.forEach((t) => (s += `<circle cx="${X(t.x)}" cy="${Y(t.pr)}" r="6" fill="#1e7a46" stroke="#fff" stroke-width="2"/>`));
+  return s + `</svg>`;
+}
+$("next").onclick = () => {
+  r++; if (r < 3) return round();
+  $("bar").style.width = "100%"; $("game").hidden = true; $("done").hidden = false; $("final").textContent = `${total} / 300`;
+  $("finalMsg").textContent = total >= 270 ? "You priced like a pro." : total >= 200 ? "Solid. Use your early tests to find the direction, then zero in." : "Tip: test one low, one high, and one in the middle first, then move toward the best one.";
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>
