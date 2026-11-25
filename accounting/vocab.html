@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .tabs { display: flex; gap: 8px; margin: 16px 0; }
+  .tabs button { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+  .tabs button.on { background: var(--brand); color: #fff; }
+  .flash { min-height: 230px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    cursor: pointer; border: 2px dashed var(--line); border-radius: 12px; padding: 24px; background: #fff; }
+  .flash .term { font-size: 2rem; font-weight: 800; color: var(--brand); }
+  .flash .es { font-style: italic; color: var(--muted); margin-top: 4px; }
+  .flash .def { font-size: 1.25rem; }
+  .flash .ex { color: var(--muted); margin-top: 10px; }
+  .row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  label.toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/" aria-current="page">Unit 5</a><a href="/review/">Final Review</a></nav>
+</div></header>
+<main class="narrow">
+  <span class="tag">Game</span>
+  <h1>Vocabulary</h1>
+  <p class="lead">Study with flashcards, then test yourself with the matching game.</p>
+  <div class="tabs"><button id="tFlash" class="on">Flashcards</button><button id="tMatch">Match game</button></div>
+  <label class="toggle"><input type="checkbox" id="spanish" checked> Show Spanish</label>
+
+  <section id="flashView" class="card" style="margin-top:12px">
+    <div class="flash" id="card" tabindex="0" role="button" aria-label="Flip card"></div>
+    <div class="row">
+      <button class="ghost" id="prev">&larr; Back</button>
+      <span class="muted" id="count"></span>
+      <button class="ghost" id="next">Next &rarr;</button>
+    </div>
+    <p class="small muted" style="text-align:center">Tap the card to flip it.</p>
+  </section>
+
+  <section id="matchView" class="card" style="margin-top:12px" hidden>
+    <div class="scorebar"><span id="mRound"></span><div class="progress"><div id="mBar"></div></div><span id="mScore"></span></div>
+    <p class="muted small" style="margin:0">Which word matches this meaning?</p>
+    <div class="scenario" id="mDef"></div>
+    <div class="choices" id="mChoices"></div>
+    <div id="mFeedback" aria-live="polite"></div>
+    <button id="mNext" style="display:none">Next</button>
+    <div id="mDone" hidden style="text-align:center"><div class="big" id="mFinal"></div><button id="mAgain">Play again</button></div>
+  </section>
+</main>
+<footer>Intro to Business | Accounting unit</footer>
+<script>
+const V = [["Accounting", "contabilidad", "Recording, organizing, and reporting a business's money.", "Corner Slice's monthly reports."], ["Asset", "activo", "Something a business OWNS that has value.", "Cash, ovens, a delivery van."], ["Liability", "pasivo", "Something a business OWES to someone else.", "A bank loan, an unpaid bill."], ["Owner's equity", "capital del propietario", "The owner's share: assets minus liabilities.", "$20,000 - $8,000 = $12,000."], ["Accounting equation", "ecuación contable", "Assets = Liabilities + Owner's Equity.", "$20,000 = $8,000 + $12,000."], ["Revenue", "ingresos", "Money earned from selling goods or services.", "Pizza sales."], ["Expense", "gasto", "A cost of running the business.", "Rent, wages, cheese."], ["Net income", "ganancia neta", "Revenue minus expenses, when it's positive.", "$3,000 - $2,100 = $900."], ["Net loss", "pérdida neta", "When expenses are bigger than revenue.", "Written like ($500)."], ["Income statement", "estado de resultados", "Shows revenue, expenses, and net income over a period. A movie.", "October's results."], ["Balance sheet", "balance general", "Shows assets, liabilities, and owner's equity on one date. A photo.", "As of Dec. 31."], ["Budget", "presupuesto", "A plan for money coming in and going out in the future.", "Next month's plan."], ["Fixed expense", "gasto fijo", "A cost that stays the same each month.", "Rent."], ["Variable expense", "gasto variable", "A cost that changes each month.", "Ingredients."], ["Transaction", "transacción", "Any time money comes in or goes out.", "Selling a pizza."]];
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const es = () => $("spanish").checked;
+// flashcards
+let f = 0, flipped = false;
+function renderCard() {
+  const [t, s, d, ex] = V[f];
+  $("card").innerHTML = flipped
+    ? `<div class="def">${d}</div><div class="ex">Example: ${ex}</div>`
+    : `<div class="term">${t}</div>${es() ? `<div class="es">${s}</div>` : ""}`;
+  $("count").textContent = `${f + 1} / ${V.length}`;
+}
+$("card").onclick = () => { flipped = !flipped; renderCard(); };
+$("card").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipped = !flipped; renderCard(); } };
+$("next").onclick = () => { f = (f + 1) % V.length; flipped = false; renderCard(); };
+$("prev").onclick = () => { f = (f - 1 + V.length) % V.length; flipped = false; renderCard(); };
+$("spanish").onchange = () => { renderCard(); if (!$("matchView").hidden && !answered) renderMatch(); };
+// match game
+const R = 10; let order = [], m = 0, ms = 0, answered = false;
+function startMatch() { order = shuffle(V.map((_, k) => k)).slice(0, R); m = 0; ms = 0; $("mDone").hidden = true; renderMatch(); }
+function renderMatch() {
+  answered = false;
+  const right = order[m];
+  if (!renderMatch.opts || renderMatch.for !== m) {
+    renderMatch.opts = shuffle([right, ...shuffle(V.map((_, k) => k).filter((k) => k !== right)).slice(0, 3)]); renderMatch.for = m;
+  }
+  $("mRound").textContent = `Question ${m + 1} of ${R}`; $("mScore").textContent = `Score: ${ms}`;
+  $("mBar").style.width = (m / R) * 100 + "%";
+  $("mDef").textContent = V[right][2];
+  $("mFeedback").innerHTML = ""; $("mNext").style.display = "none"; $("mChoices").innerHTML = "";
+  renderMatch.opts.forEach((k) => {
+    const b = document.createElement("button");
+    b.innerHTML = V[k][0] + (es() ? `<br><span style="font-size:.85em;opacity:.75"><i>${V[k][1]}</i></span>` : "");
+    b.onclick = () => {
+      if (answered) return; answered = true;
+      const ok = k === right; if (ok) ms++;
+      $("mChoices").querySelectorAll("button").forEach((x, xi) => { x.disabled = true; const kk = renderMatch.opts[xi]; if (kk === right) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      $("mFeedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${V[right][0]}: ${V[right][3]}</div>`;
+      $("mScore").textContent = `Score: ${ms}`;
+      $("mNext").style.display = ""; $("mNext").textContent = m + 1 < R ? "Next" : "See my score"; $("mNext").focus();
+    };
+    $("mChoices").appendChild(b);
+  });
+}
+$("mNext").onclick = () => {
+  m++;
+  if (m < R) return renderMatch();
+  $("mBar").style.width = "100%"; $("mChoices").innerHTML = ""; $("mDef").textContent = ""; $("mFeedback").innerHTML = ""; $("mNext").style.display = "none";
+  $("mDone").hidden = false; $("mFinal").textContent = `${ms} / ${R}`;
+};
+$("mAgain").onclick = startMatch;
+$("tFlash").onclick = () => { $("tFlash").classList.add("on"); $("tMatch").classList.remove("on"); $("flashView").hidden = false; $("matchView").hidden = true; };
+$("tMatch").onclick = () => { $("tMatch").classList.add("on"); $("tFlash").classList.remove("on"); $("flashView").hidden = true; $("matchView").hidden = false; startMatch(); };
+renderCard();
+</script>
+</body>
+</html>
