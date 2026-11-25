@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Corner Slice | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .row2 { grid-template-columns: 1fr; } }
+  .news { border-left: 6px solid var(--brand); background: var(--soft); border-radius: 10px; padding: 12px 16px; margin: 0 0 16px; }
+  .news.warn { border-color: var(--bad); background: var(--bad-bg); }
+  .news.good { border-color: var(--good); background: var(--good-bg); }
+  .news b { display: block; margin-bottom: 2px; }
+  .ctl { margin: 0 0 18px; }
+  .ctl label { font-weight: 700; display: block; margin-bottom: 6px; }
+  .ctl .help { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  .price { font-size: 2rem; font-weight: 800; color: var(--brand); }
+  input[type=range] { width: 100%; accent-color: var(--brand); height: 28px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { background: #fff; color: var(--ink); border: 2px solid var(--line); padding: 8px 14px; }
+  .seg button.on { border-color: var(--brand); background: var(--soft); color: var(--brand); font-weight: 700; }
+  table.stmt { border-collapse: collapse; width: 100%; background: #fff; font-variant-numeric: tabular-nums; }
+  table.stmt td { border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  table.stmt td:last-child { text-align: right; }
+  table.stmt tr.h td { background: var(--soft); font-weight: 700; }
+  table.stmt tr.t td { font-weight: 800; background: #fbf1d9; }
+  table.stmt td.in { padding-left: 22px; }
+  .neg { color: var(--bad); } .pos { color: var(--good); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat .n { font-size: 1.4rem; font-weight: 800; }
+  .stat .l { color: var(--muted); font-size: .85rem; }
+  ul.lessons { padding-left: 20px; } ul.lessons li { margin-bottom: 8px; }
+  .unit { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--brand); background: var(--soft); border-radius: 6px; padding: 1px 6px; margin-right: 4px; }
+  .bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; border-bottom: 2px solid var(--ink); padding: 0 6px; margin: 10px 0 4px; position: relative; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .bar div { width: 100%; border-radius: 6px 6px 0 0; }
+  .bar span { font-size: .85rem; font-weight: 700; margin-bottom: 2px; }
+  .barlbl { display: flex; gap: 14px; padding: 0 6px; } .barlbl div { flex: 1; text-align: center; color: var(--muted); font-size: .85rem; }
+  .eqn { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; margin: 10px 0; }
+  .eqn span.b { color: #fff; border-radius: 8px; padding: 8px 12px; text-align: center; }
+  .weeks { display: flex; gap: 6px; margin-bottom: 14px; } .weeks div { flex: 1; height: 8px; border-radius: 4px; background: var(--line); } .weeks div.done { background: var(--brand); }
+  @media print { header.site, footer, .noprint { display: none !important; } body { background: #fff; } .card { box-shadow: none; border: 1px solid #ccc; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a></nav>
+</div></header>
+<main>
+  <span class="tag">Simulation</span>
+  <h1>Run Corner Slice</h1>
+  <p class="lead">Maria and Dev are leaving you in charge of Corner Slice for one month. Set the price, schedule workers, and buy ads. Can you make a profit?</p>
+
+  <!-- start -->
+  <section id="start" class="card">
+    <h2 style="margin-top:0">How it works</h2>
+    <ul class="lessons">
+      <li>You run the shop for <b>4 weeks</b>. Each week you read the news, then make 3 choices: <b>price</b>, <b>workers</b>, and <b>ads</b>.</li>
+      <li>Customers follow the <b>law of demand</b>: higher price, fewer customers. Ads bring in more.</li>
+      <li>Each worker can make <b>280 slices</b> a week and costs <b>$360</b>. Not enough workers means a <b>shortage</b>: customers leave hungry.</li>
+      <li>Every slice costs about <b>$0.90</b> in ingredients. Rent ($550) and utilities ($120) are <b>fixed expenses</b> you pay every week.</li>
+      <li>After each week you get an <b>income statement</b>. At the end, a <b>balance sheet</b>.</li>
+    </ul>
+    <p class="muted small">Uses Units 2-5: opportunities and threats, pricing, supply and demand, and accounting.</p>
+    <button id="go">Open the shop</button>
+    <p class="small muted" id="bestLine" style="margin-bottom:0"></p>
+  </section>
+
+  <!-- decide -->
+  <section id="decide" hidden>
+    <div class="weeks" id="weekBar"></div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h2 style="margin-top:0" id="weekTitle"></h2>
+      <div id="news"></div>
+      <div class="row2">
+        <div>
+          <div class="ctl"><label for="price">Price per slice</label><div class="price" id="priceOut"></div>
+            <input type="range" id="price" min="1.5" max="5" step="0.25" aria-describedby="priceHelp">
+            <p class="help" id="priceHelp">Most pizza shops near schools charge $3 to $4.</p></div>
+          <div class="ctl"><label>Workers this week</label><div class="seg" id="workers"></div>
+            <p class="help" id="capHelp"></p></div>
+        </div>
+        <div>
+          <div class="ctl"><label>Advertising</label><div class="seg" id="ads"></div>
+            <p class="help" id="adHelp"></p></div>
+          <div class="ctl"><label>Your plan</label><p class="help" id="plan" style="font-size:1rem;color:var(--ink)"></p></div>
+        </div>
+      </div>
+      <button id="run">Run the week</button>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section id="results" hidden>
+    <div class="weeks" id="weekBar2"></div>
+    <div class="card">
+      <h2 style="margin-top:0" id="resTitle"></h2>
+      <div class="stats" id="resStats"></div>
+      <div class="row2">
+        <div><h3 style="margin-top:0">Income statement</h3><table class="stmt" id="resStmt"></table></div>
+        <div><h3 style="margin-top:0">What happened</h3><ul class="lessons" id="resNotes"></ul></div>
+      </div>
+      <button id="next" style="margin-top:12px"></button>
+    </div>
+  </section>
+
+  <!-- end -->
+  <section id="end" hidden>
+    <div class="card">
+      <span class="tag" id="grade"></span>
+      <h2 style="margin-top:6px" id="endTitle"></h2>
+      <div class="row2">
+        <div>
+          <h3 style="margin-top:0">Profit by week</h3>
+          <div class="bars" id="bars"></div><div class="barlbl"><div>Week 1</div><div>Week 2</div><div>Week 3</div><div>Week 4</div></div>
+          <h3>Income statement: the month</h3><table class="stmt" id="monthStmt"></table>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Balance sheet: end of the month</h3><table class="stmt" id="bal"></table>
+          <div class="eqn" id="eqn"></div>
+          <h3>What you used</h3><ul class="lessons" id="used"></ul>
+        </div>
+      </div>
+      <h3>Reflect (write in your notebook or turn in)</h3>
+      <ol>
+        <li>Which week earned the most profit? What did you do differently that week?</li>
+        <li>Name one news event that shifted <b>demand</b> and one that changed your <b>costs</b>.</li>
+        <li>Did you ever have a shortage or pay workers you didn't need? What would you change?</li>
+        <li>If Maria and Dev asked for one piece of advice, what would it be?</li>
+      </ol>
+      <div class="noprint"><button id="again">Play again</button> <button class="ghost" onclick="window.print()">Print my results</button></div>
+    </div>
+  </section>
+</main>
+<footer>Intro to Business | Run Corner Slice simulation</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString();
+const paren = (n) => (n < 0 ? "($" + Math.abs(Math.round(n)).toLocaleString() + ")" : "$" + Math.round(n).toLocaleString());
+const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+const WAGE = 360, CAP = 280, RENT = 550, UTIL = 120, START_CASH = 3000;
+const ADS = [{ name: "None", cost: 0, boost: 1 }, { name: "Flyers $100", cost: 100, boost: 1.15 }, { name: "TikTok $250", cost: 250, boost: 1.28 }, { name: "Big push $450", cost: 450, boost: 1.36 }];
+const EVENTS = [
+  { title: "School spirit week", text: "Homecoming week! More students will be out and hungry after school.", type: "good", demand: 1.3, unit: "Demand shifts RIGHT (more buyers)." },
+  { title: "Cheese prices jump", text: "A cheese shortage raised prices. Ingredients now cost $1.20 a slice.", type: "warn", cost: 1.2, unit: "Your costs went up. Supply shifts LEFT for pizza sellers." },
+  { title: "A national chain opens nearby", text: "A big pizza chain opened two blocks away with $2 slices. Some customers will try it.", type: "warn", demand: 0.8, unit: "A threat in your SWOT. Demand for your pizza shifts LEFT." },
+  { title: "Snow week", text: "Two snow days are in the forecast. Fewer people will be out.", type: "warn", demand: 0.7, unit: "Demand shifts LEFT." },
+  { title: "Viral review", text: "A student's TikTok review of your pepperoni slice is blowing up.", type: "good", demand: 1.2, unit: "Social influence (Unit 3). Demand shifts RIGHT." },
+  { title: "Flour gets cheaper", text: "Your supplier is running a sale. Ingredients cost $0.70 a slice this week.", type: "good", cost: 0.7, unit: "Lower costs. Supply shifts RIGHT." },
+  { title: "Teams need catering", text: "The basketball and soccer teams want pizza after practice all week.", type: "good", demand: 1.15, unit: "A new customer segment (Unit 2)." },
+  { title: "Road construction", text: "The street in front of the shop is torn up. It's harder for customers to get in.", type: "warn", demand: 0.85, unit: "Demand shifts LEFT." },
+];
+const SURPRISES = [
+  { text: "The oven broke on Wednesday. Repair: $300.", label: "Oven repair", amt: 300 },
+  { text: "The health inspector loved the kitchen. No problems, no cost!", label: null, amt: 0 },
+  { text: "A pipe leaked. Plumber: $150.", label: "Repairs", amt: 150 },
+];
+
+let S;
+function newGame() {
+  const ev = shuffle(EVENTS.slice());
+  S = { week: 0, cash: START_CASH, hist: [], plan: { price: 3, workers: 3, ad: 1 },
+        news: [{ title: "Grand opening month", text: "A normal week. Find a price customers like and enough workers to keep up.", type: "", unit: "" }, ev[0], ev[1], ev[2]] };
+}
+function bars(id) { $(id).innerHTML = [0, 1, 2, 3].map((i) => `<div class="${i < S.week ? "done" : ""}"></div>`).join(""); }
+function stats() {
+  const tot = S.hist.reduce((a, h) => a + h.ni, 0);
+  $("stats").innerHTML = [["Week", `${S.week + 1} of 4`], ["Cash", money(S.cash)], ["Profit so far", `<span class="${tot < 0 ? "neg" : "pos"}">${paren(tot)}</span>`], ["Last week", S.hist.length ? `<span class="${S.hist.at(-1).ni < 0 ? "neg" : "pos"}">${paren(S.hist.at(-1).ni)}</span>` : "-"]]
+    .map(([l, n]) => `<div class="stat"><div class="l">${l}</div><div class="n">${n}</div></div>`).join("");
+}
+function showDecide() {
+  ["start", "results", "end"].forEach((x) => ($(x).hidden = true)); $("decide").hidden = false;
+  const n = S.news[S.week];
+  $("weekTitle").textContent = `Week ${S.week + 1}: make your plan`;
+  $("news").innerHTML = `<div class="news ${n.type}"><b>News: ${n.title}</b>${n.text}</div>`;
+  $("price").value = S.plan.price;
+  $("workers").innerHTML = [1, 2, 3, 4, 5].map((w) => `<button data-w="${w}">${w}</button>`).join("");
+  $("ads").innerHTML = ADS.map((a, i) => `<button data-a="${i}">${a.name}</button>`).join("");
+  $("workers").querySelectorAll("button").forEach((b) => (b.onclick = () => { S.plan.workers = +b.dataset.w; sync(); }));
+  $("ads").querySelectorAll("button").forEach((b) => (b.onclick = () => { S.plan.ad = +b.dataset.a; sync(); }));
+  bars("weekBar"); stats(); sync(); window.scrollTo(0, 0);
+}
+function sync() {
+  const p = S.plan; p.price = +$("price").value;
+  $("priceOut").textContent = "$" + p.price.toFixed(2);
+  $("workers").querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.w === p.workers));
+  $("ads").querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.a === p.ad));
+  $("capHelp").textContent = `${p.workers} worker${p.workers > 1 ? "s" : ""} can make ${(p.workers * CAP).toLocaleString()} slices. Wages: ${money(p.workers * WAGE)}.`;
+  $("adHelp").textContent = ["No ads: you only get walk-in customers.", "Flyers bring in about 15% more customers.", "TikTok ads bring in about 28% more customers.", "A big push brings in about 36% more, but costs the most."][p.ad];
+  $("plan").textContent = `Sell slices at $${p.price.toFixed(2)} with ${p.workers} worker${p.workers > 1 ? "s" : ""} and ${ADS[p.ad].name.toLowerCase()} for ads.`;
+}
+$("price").oninput = sync;
+
+function runWeek() {
+  const p = S.plan, n = S.news[S.week];
+  const ad = ADS[p.ad], dm = n.demand || 1, cost = n.cost || 0.9;
+  const noise = 0.95 + Math.random() * 0.1;
+  const base = Math.max(0, 2700 - 500 * p.price);
+  const demand = Math.round(base * dm * noise * ad.boost);
+  const demandNoAd = Math.round(base * dm * noise);
+  const cap = p.workers * CAP, sold = Math.min(demand, cap);
+  const surprise = Math.random() < 0.35 ? SURPRISES[Math.floor(Math.random() * SURPRISES.length)] : null;
+  const rev = sold * p.price;
+  const exp = [["Ingredients", sold * cost], ["Wages", p.workers * WAGE], ["Rent", RENT], ["Utilities", UTIL]];
+  if (ad.cost) exp.push(["Advertising", ad.cost]);
+  if (surprise && surprise.amt) exp.push([surprise.label, surprise.amt]);
+  const totExp = exp.reduce((a, e) => a + e[1], 0), ni = rev - totExp;
+  S.cash += ni;
+  const h = { week: S.week + 1, price: p.price, workers: p.workers, ad: p.ad, demand, sold, cap, rev, exp, totExp, ni, cost, news: n, surprise };
+  S.hist.push(h);
+  // notes
+  const notes = [];
+  if (n.unit) notes.push(`<span class="unit">News</span>${n.title}: ${n.unit}`);
+  if (demand > cap) notes.push(`<span class="unit">Unit 4</span><b>Shortage!</b> ${(demand - cap).toLocaleString()} customers wanted pizza but you could only make ${cap.toLocaleString()} slices. Add a worker or raise the price.`);
+  else if (cap - sold >= 150) notes.push(`<span class="unit">Unit 5</span>Your workers could have made ${(cap - sold).toLocaleString()} more slices. You paid for capacity you didn't use. Fewer workers or a lower price could help.`);
+  else notes.push(`<span class="unit">Unit 4</span>Nice match: your workers made about as many slices as customers wanted (close to equilibrium).`);
+  if (p.price >= 4.5) notes.push(`<span class="unit">Unit 4</span>Law of demand: at $${p.price.toFixed(2)}, lots of customers decided a slice wasn't worth it.`);
+  if (p.price <= 2.25) notes.push(`<span class="unit">Unit 5</span>Cheap slices bring crowds, but each slice earns only $${(p.price - cost).toFixed(2)} after ingredients. That barely covers wages and rent.`);
+  if (p.ad > 0) {
+    const extra = Math.min(demand, cap) - Math.min(demandNoAd, cap);
+    const earned = extra * (p.price - cost);
+    notes.push(`<span class="unit">Unit 3</span>Ads brought about ${Math.max(0, extra).toLocaleString()} extra sales, earning ${money(earned)} after ingredients for ${money(ad.cost)} of ads. ${earned >= ad.cost ? "Worth it!" : "Not worth it this week."}`);
+  }
+  if (surprise) notes.push(`<span class="unit">Surprise</span>${surprise.text}`);
+  notes.push(`<span class="unit">Unit 5</span>${ni >= 0 ? `Net income of ${paren(ni)}: revenue was bigger than expenses.` : `Net loss of ${paren(ni)}: expenses were bigger than revenue.`}`);
+  showResults(h, notes);
+}
+function stmtRows(rev, exp, totExp, ni, revLabel) {
+  return `<tr class="h"><td>Revenue</td><td></td></tr><tr><td class="in">${revLabel}</td><td>${paren(rev)}</td></tr><tr class="h"><td>Expenses</td><td></td></tr>` +
+    exp.map(([l, v]) => `<tr><td class="in">${l}</td><td>${paren(v)}</td></tr>`).join("") +
+    `<tr><td><b>Total expenses</b></td><td><b>${paren(totExp)}</b></td></tr><tr class="t"><td>${ni >= 0 ? "Net income" : "Net loss"}</td><td class="${ni < 0 ? "neg" : ""}">${paren(ni)}</td></tr>`;
+}
+function showResults(h, notes) {
+  S.week++;
+  ["decide"].forEach((x) => ($(x).hidden = true)); $("results").hidden = false;
+  $("resTitle").textContent = `Week ${h.week} results`;
+  $("resStats").innerHTML = [["Customers who wanted pizza", h.demand.toLocaleString()], ["Slices sold", h.sold.toLocaleString()], ["Revenue", paren(h.rev)], [h.ni >= 0 ? "Net income" : "Net loss", `<span class="${h.ni < 0 ? "neg" : "pos"}">${paren(h.ni)}</span>`]]
+    .map(([l, n]) => `<div class="stat"><div class="l">${l}</div><div class="n">${n}</div></div>`).join("");
+  $("resStmt").innerHTML = stmtRows(h.rev, h.exp, h.totExp, h.ni, `Pizza sales (${h.sold.toLocaleString()} x $${h.price.toFixed(2)})`);
+  $("resNotes").innerHTML = notes.map((x) => `<li>${x}</li>`).join("");
+  $("next").textContent = S.week < 4 ? `Plan week ${S.week + 1}` : "See my month";
+  bars("weekBar2"); window.scrollTo(0, 0); $("next").focus();
+}
+function showEnd() {
+  ["results"].forEach((x) => ($(x).hidden = true)); $("end").hidden = false;
+  const tot = S.hist.reduce((a, h) => a + h.ni, 0), rev = S.hist.reduce((a, h) => a + h.rev, 0);
+  const cats = {}; S.hist.forEach((h) => h.exp.forEach(([l, v]) => (cats[l] = (cats[l] || 0) + v)));
+  const exp = Object.entries(cats), totExp = rev - tot;
+  const [g, msg] = tot >= 2000 ? ["Pizza boss", "Maria and Dev want you back next month."] : tot >= 1000 ? ["Solid manager", "A real profit. A few tweaks could make it even bigger."] : tot >= 0 ? ["Break-even", "You kept the doors open, but barely. Check your shortages and ad spending."] : ["Net loss", "Expenses beat revenue. Try a price near $3.50 to $4 and match workers to customers."];
+  $("grade").textContent = g; $("endTitle").textContent = `Month total: ${tot >= 0 ? "net income" : "net loss"} of ${paren(tot)}. ${msg}`;
+  const max = Math.max(100, ...S.hist.map((h) => Math.abs(h.ni)));
+  $("bars").innerHTML = S.hist.map((h) => `<div class="bar"><span class="${h.ni < 0 ? "neg" : "pos"}">${paren(h.ni)}</span><div style="height:${Math.max(3, (Math.abs(h.ni) / max) * 110)}px;background:${h.ni < 0 ? "var(--bad)" : "var(--good)"}"></div></div>`).join("");
+  $("monthStmt").innerHTML = stmtRows(rev, exp, totExp, tot, "Pizza sales");
+  const equip = 8000, loan = 5000, cash = S.cash, assets = cash + equip, oe = assets - loan;
+  $("bal").innerHTML = `<tr class="h"><td>Assets</td><td></td></tr><tr><td class="in">Cash</td><td class="${cash < 0 ? "neg" : ""}">${paren(cash)}</td></tr><tr><td class="in">Ovens and equipment</td><td>${paren(equip)}</td></tr><tr class="t"><td>Total assets</td><td>${paren(assets)}</td></tr>
+    <tr class="h"><td>Liabilities</td><td></td></tr><tr><td class="in">Oven loan</td><td>${paren(loan)}</td></tr><tr class="h"><td>Owner's equity</td><td></td></tr><tr><td class="in">Maria and Dev's equity</td><td>${paren(oe)}</td></tr><tr class="t"><td>Total liabilities + owner's equity</td><td>${paren(loan + oe)}</td></tr>`;
+  $("eqn").innerHTML = `<span class="b" style="background:#1f5f99">Assets ${paren(assets)}</span> = <span class="b" style="background:#c8553d">Liabilities ${paren(loan)}</span> + <span class="b" style="background:#4f7f5a">Owner's equity ${paren(oe)}</span>`;
+  const short = S.hist.filter((h) => h.demand > h.cap).length, idle = S.hist.filter((h) => h.cap - h.sold >= 150).length;
+  $("used").innerHTML = [`<span class="unit">Unit 2</span>You reacted to ${S.hist.filter((h) => h.news.type).length} opportunities and threats in the news.`,
+    `<span class="unit">Unit 3</span>You bought ads in ${S.hist.filter((h) => h.ad > 0).length} of 4 weeks. Your average price was $${(S.hist.reduce((a, h) => a + h.price, 0) / 4).toFixed(2)}.`,
+    `<span class="unit">Unit 4</span>Shortages in ${short} week${short === 1 ? "" : "s"}; extra workers sat idle in ${idle} week${idle === 1 ? "" : "s"}.`,
+    `<span class="unit">Unit 5</span>Your profit raised cash from ${paren(START_CASH)} to ${paren(cash)}, and the balance sheet still balances.`].map((x) => `<li>${x}</li>`).join("");
+  const best = +store.get("cs-best") || null;
+  if (best === null || tot > best) store.set("cs-best", String(Math.round(tot)));
+  window.scrollTo(0, 0);
+}
+$("go").onclick = () => { newGame(); showDecide(); };
+$("run").onclick = runWeek;
+$("next").onclick = () => (S.week < 4 ? showDecide() : showEnd());
+$("again").onclick = () => { ["end"].forEach((x) => ($(x).hidden = true)); $("start").hidden = false; showBest(); window.scrollTo(0, 0); };
+function showBest() { const b = store.get("cs-best"); $("bestLine").textContent = b !== null ? `Your best month on this device: ${paren(+b)}.` : ""; }
+showBest();
+</script>
+</body>
+</html>
