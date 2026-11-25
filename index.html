@@ -3,10 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intro to Business Games</title>
+<title>Intro to Business</title>
 <link rel="stylesheet" href="/assets/style.css">
 <style>
-  .hero { text-align: center; }
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px 32px 28px; margin: 0 0 32px; }
+  .hero .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -.02em; margin: 0 0 10px; color: var(--ink); }
+  .hero h1 span { color: var(--brand); }
+  .hero .lead { font-size: 1.15rem; margin: 0 0 20px; max-width: 34ch; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .path { list-style: none; margin: 0; padding: 0; position: relative; }
+  .path::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
+  .path li { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+  .path a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); border-radius: 10px; padding: 2px 8px 2px 0; }
+  .path a:hover .t { color: var(--brand); text-decoration: underline; }
+  .path .n { flex: 0 0 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--brand); position: relative; z-index: 1; }
+  .path li:nth-child(2) .n { background: #c8553d; } .path li:nth-child(3) .n { background: #b07d10; } .path li:nth-child(4) .n { background: #1f5f99; } .path li:nth-child(5) .n { background: #4f7f5a; }
+  .path .t { font-weight: 700; line-height: 1.2; } .path .s { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
   #result { margin-top: 16px; font-size: 1.2rem; min-height: 1.5em; }
 </style>
 </head>
@@ -16,10 +30,26 @@
   <nav><a href="/" aria-current="page">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a></nav>
 </div></header>
 <main>
-  <div class="hero">
-    <h1>Intro to Business Games</h1>
-    <p class="lead">Practice games and class materials for each unit.</p>
-  </div>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <p class="eyebrow">Semester 1 &middot; Business Education</p>
+      <h1 id="heroTitle">Intro to <span>Business</span></h1>
+      <p class="lead">Start a business, win customers, read the market, and follow the money. Here's everything for class: slides, notes, games, and a pizza shop to run.</p>
+      <div class="ctas">
+        <a class="btn" href="/calendar/">What are we doing today?</a>
+        <a class="btn ghost" href="/run-corner-slice/">Run Corner Slice</a>
+      </div>
+    </div>
+    <nav aria-label="Units">
+      <ol class="path">
+        <li><a href="/unit-1/"><span class="n">1</span><span class="t">Intro to Business<span class="s">What makes a business a business?</span></span></a></li>
+        <li><a href="/unit-2/"><span class="n">2</span><span class="t">Entrepreneurship<span class="s">Turn an idea into a business</span></span></a></li>
+        <li><a href="/unit-3/"><span class="n">3</span><span class="t">Consumer Behavior<span class="s">Why people buy what they buy</span></span></a></li>
+        <li><a href="/economics/"><span class="n">4</span><span class="t">Economics<span class="s">Who decides what things cost?</span></span></a></li>
+        <li><a href="/accounting/"><span class="n">5</span><span class="t">Accounting<span class="s">Follow the money</span></span></a></li>
+      </ol>
+    </nav>
+  </section>
 
   <h2>Featured: run a business</h2>
   <a class="card" href="/run-corner-slice/" style="text-decoration:none;color:inherit;display:block;border-left:6px solid var(--brand);margin-bottom:24px">
@@ -51,8 +81,8 @@
     </a>
     <a class="card" href="/economics/" style="text-decoration:none;color:inherit">
       <span class="tag">Unit 4</span>
-      <h3>Economics: Supply &amp; Demand</h3>
-      <p class="muted">Scarcity, demand, supply, equilibrium, and shifts. Slides, notes, practice, and 3 games.</p>
+      <h3>Economics</h3>
+      <p class="muted">Factors of production, economic systems, supply and demand, and shifts. Slides, notes, practice, and 4 games.</p>
       <span class="btn">Open the unit</span>
     </a>
     <a class="card" href="/accounting/" style="text-decoration:none;color:inherit">
