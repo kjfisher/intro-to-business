@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Review | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .units { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+  .units label { background: #fff; border: 2px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .choices.col { flex-direction: column; }
+  .choices.col button { text-align: left; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/economics/">Economics</a><a href="/accounting/">Accounting</a><a href="/review/" aria-current="page">Final Review</a></nav>
+</div></header>
+<main style="max-width:760px">
+  <span class="tag">Semester 1</span>
+  <h1>Final Exam Review</h1>
+  <p class="lead">The final is multiple choice and covers all five units.</p>
+  <div class="card">
+    <ul class="files"><li><a href="files/final-exam-study-guide.pdf">Final Exam Study Guide</a> <span>PDF: key words and practice for every unit</span></li></ul>
+  </div>
+
+  <h2>Practice quiz</h2>
+  <div class="card" id="setup">
+    <p style="margin-top:0">Pick the units to practice:</p>
+    <div class="units" id="units"></div>
+    <button id="startBtn">Start (15 questions)</button>
+  </div>
+  <div class="card" id="game" hidden>
+    <div class="scorebar"><span id="round"></span><div class="progress"><div id="bar"></div></div><span id="score"></span></div>
+    <div class="muted small" id="unit"></div>
+    <div class="scenario" id="q"></div>
+    <div class="choices col" id="choices"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <button id="next" style="display:none">Next</button>
+  </div>
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Review complete</h2>
+    <div class="big" id="final"></div>
+    <p id="byUnit"></p>
+    <button id="again">Try again</button>
+  </div>
+</main>
+<footer>Intro to Business | Final review</footer>
+<script>
+const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior", 4: "Economics", 5: "Accounting" };
+// [unit, question, correct, wrong..., explanation]
+const POOL = [
+  [1, "A dog-walking business sells a...", "service", ["good", "factor of production", "liability"], "Walking a dog is an action someone does for you, not a thing you can hold."],
+  [1, "Which form of ownership gives ONE owner unlimited liability?", "Sole proprietorship", ["Corporation", "LLC", "Nonprofit"], "A sole proprietor's personal money can be used to pay business debts."],
+  [1, "Shareholders own a...", "corporation", ["sole proprietorship", "partnership", "budget"], "Corporations are owned by shareholders, who have limited liability."],
+  [1, "Which business function hires and trains workers?", "Management / human resources", ["Marketing", "Finance", "Production"], "Managing people is part of management (often called human resources)."],
+  [1, "A coffee shop starts selling through a delivery app. This is an example of which trend?", "Growth of e-commerce and online ordering", ["Bartering", "Government ownership", "Less technology"], "Selling through apps and websites is e-commerce."],
+  [2, "Why might someone become an entrepreneur?", "To be their own boss and earn the profits", ["To avoid all risk", "To get a guaranteed paycheck", "To never work long hours"], "The rewards are independence and profit, but the risk is real."],
+  [2, "A big storm closes the roads to your shop for a week. In SWOT, this is a...", "threat", ["strength", "weakness", "opportunity"], "Threats are OUTSIDE problems the business can't control."],
+  [2, "Your shop has the lowest prices in town. In SWOT, this is a...", "strength", ["threat", "weakness", "opportunity"], "Strengths are good things INSIDE the business."],
+  [2, "A new park is opening next to your ice cream shop. In SWOT, this is an...", "opportunity", ["weakness", "threat", "expense"], "Opportunities are good things OUTSIDE the business."],
+  [2, "What does a value proposition explain?", "Why customers would choose your product", ["How much rent costs", "Who the suppliers are", "How taxes are paid"], "It is the problem you solve or the value you give customers."],
+  [3, "Selling sunscreen mostly in Florida is which type of segmentation?", "Geographic", ["Demographic", "Psychographic", "Behavioral"], "Geographic = where customers live."],
+  [3, "A sneaker ad aimed at 14-18 year olds uses which type of segmentation?", "Demographic", ["Geographic", "Psychological pricing", "Impulse"], "Demographic = age, gender, income."],
+  [3, "Why price something at $19.99 instead of $20?", "It feels cheaper (psychological pricing)", ["It is required by law", "It lowers the store's expenses", "It creates a shortage"], "Shoppers focus on the first digit, so $19.99 feels like $19."],
+  [3, "A commercial uses a cute puppy to make you feel happy about a car. This is...", "emotional advertising", ["market segmentation", "a balance sheet", "a factor of production"], "Emotional ads connect a feeling to the product."],
+  [3, "Which is a WANT, not a need?", "A new video game", ["Water", "Shelter", "Food"], "Needs keep you alive; wants are extras."],
+  [4, "A tractor is which factor of production?", "Capital", ["Land", "Labor", "Entrepreneurship"], "Capital = tools and equipment used to make goods."],
+  [4, "Oil in the ground is which factor of production?", "Land", ["Labor", "Capital", "Entrepreneurship"], "Land = natural resources."],
+  [4, "In a market economy, prices are mostly set by...", "buyers and sellers (supply and demand)", ["the government", "tradition", "the oldest family members"], "Market economies let supply and demand set prices."],
+  [4, "The price is ABOVE equilibrium. What happens?", "A surplus, and the price falls", ["A shortage, and the price rises", "Nothing", "Demand shifts right"], "Sellers make more than buyers want, so they lower prices."],
+  [4, "Gas prices rise for delivery drivers. What happens to the SUPPLY of deliveries?", "It decreases (shifts left)", ["It increases (shifts right)", "Demand shifts left", "Nothing changes"], "Gas is an input cost for sellers, so supply decreases."],
+  [5, "Assets are $50,000 and owner's equity is $20,000. What are the liabilities?", "$30,000", ["$70,000", "$20,000", "$50,000"], "Liabilities = Assets - Owner's equity = $50,000 - $20,000."],
+  [5, "Revenue is $9,000 and expenses are $9,500. What is the result?", "A net loss of $500", ["A net income of $500", "A net income of $18,500", "Owner's equity of $500"], "$9,000 - $9,500 = ($500), a net loss."],
+  [5, "Is a bank loan revenue?", "No, it is a liability", ["Yes, it is cash coming in", "Yes, it is an asset and revenue", "No, it is an expense"], "Nothing was sold, and the loan must be paid back."],
+  [5, "An income statement is like a ___, and a balance sheet is like a ___.", "movie (over time); photo (one date)", ["photo; movie", "receipt; budget", "map; calendar"], "Income statements cover a period; balance sheets show one day."],
+  [5, "Which belongs on a balance sheet?", "Equipment the business owns", ["Sales for the month", "Wages paid this month", "Advertising costs"], "Balance sheets list assets, liabilities, and owner's equity."],
+];
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+Object.entries(UNITS).forEach(([n, name]) => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" value="${n}" checked> Unit ${n}: ${name}`; $("units").appendChild(l); });
+let deck, i, score, tally;
+$("startBtn").onclick = () => {
+  const units = [...document.querySelectorAll("#units input:checked")].map((x) => +x.value);
+  if (!units.length) return;
+  deck = shuffle(POOL.filter((q) => units.includes(q[0]))).slice(0, 15); i = 0; score = 0; tally = {};
+  $("setup").hidden = true; $("done").hidden = true; $("game").hidden = false; show();
+};
+function show() {
+  const [u, q, c, wrong] = deck[i];
+  $("round").textContent = `Question ${i + 1} of ${deck.length}`; $("score").textContent = `Score: ${score}`; $("bar").style.width = (i / deck.length) * 100 + "%";
+  $("unit").textContent = `Unit ${u}: ${UNITS[u]}`; $("q").textContent = q; $("feedback").innerHTML = ""; $("next").style.display = "none"; $("choices").innerHTML = "";
+  shuffle([c, ...wrong]).forEach((o) => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => answer(b, o); $("choices").appendChild(b); });
+}
+function answer(b, o) {
+  const [u, , c, , why] = deck[i]; const ok = o === c;
+  tally[u] = tally[u] || [0, 0]; tally[u][1]++; if (ok) { score++; tally[u][0]++; }
+  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === c) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${why}</div>`;
+  $("score").textContent = `Score: ${score}`; $("next").style.display = ""; $("next").textContent = i + 1 < deck.length ? "Next" : "See my score"; $("next").focus();
+}
+$("next").onclick = () => {
+  i++; if (i < deck.length) return show();
+  $("game").hidden = true; $("done").hidden = false; $("final").textContent = `${score} / ${deck.length}`;
+  $("byUnit").innerHTML = "By unit: " + Object.keys(tally).sort().map((u) => `Unit ${u}: ${tally[u][0]}/${tally[u][1]}`).join(" &middot; ") + "<br>Study the units with the lowest scores in your study guide.";
+};
+$("again").onclick = () => { $("done").hidden = true; $("setup").hidden = false; };
+</script>
+</body>
+</html>

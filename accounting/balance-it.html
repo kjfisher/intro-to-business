@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance It! | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .stmt { border-collapse: collapse; width: 100%; max-width: 420px; margin: 8px 0 14px; background: #fff; }
+  .stmt td { border: 1px solid var(--line); padding: 6px 10px; }
+  .stmt td:last-child { text-align: right; width: 35%; }
+  .stmt tr.tot td { font-weight: 700; background: #fbf1d9; }
+  .eqbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 1.15rem; margin: 6px 0 14px; }
+  .eqbox span.b { padding: 10px 14px; border-radius: 10px; color: #fff; font-weight: 700; min-width: 120px; text-align: center; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/economics/">Economics</a><a href="/accounting/">Accounting</a><a href="/review/">Final Review</a></nav>
+</div></header>
+<main class="narrow" style="max-width:760px">
+  <span class="tag">Game</span>
+  <h1>Balance It!</h1>
+  <p class="lead">Sort it, balance it, and find the profit. 10 questions.</p>
+
+  <div class="card" id="game">
+    <div class="scorebar"><span id="round"></span><div class="progress"><div id="bar"></div></div><span id="score"></span></div>
+    <div class="muted small" id="kind"></div>
+    <div class="scenario" id="q"></div>
+    <div id="extra"></div>
+    <div class="choices" id="choices"></div>
+    <button id="hintBtn" class="ghost">Hint</button>
+    <button id="next" style="display:none">Next</button>
+    <p class="hint" id="hint" hidden></p>
+    <div id="feedback" aria-live="polite"></div>
+  </div>
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Balanced!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/accounting/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Accounting unit</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const money = (n) => (n < 0 ? "($" + Math.abs(n).toLocaleString() + ")" : "$" + n.toLocaleString());
+const SORT = [
+  ["Cash in the bank", "Asset", "The business owns it."], ["A delivery van the business owns", "Asset", "The business owns it."],
+  ["Ovens and equipment", "Asset", "The business owns them."], ["Ingredients on the shelf", "Asset", "Supplies the business owns."],
+  ["Money a customer still owes the business", "Asset", "It is money coming TO the business, so it is an asset."],
+  ["A bank loan", "Liability", "The business owes it back to the bank."], ["An unpaid electric bill", "Liability", "The business owes it."],
+  ["Money owed to a supplier", "Liability", "The business owes it."], ["A credit card balance", "Liability", "The business owes it."],
+  ["The owner's investment in the business", "Owner's equity", "It is the owner's share of the business."],
+  ["Pizza sales", "Revenue", "Money earned from selling."], ["Fees for a catering job", "Revenue", "Money earned from a service."],
+  ["Money from haircuts at a salon", "Revenue", "Money earned from selling a service."],
+  ["Rent for the shop", "Expense", "A cost of running the business."], ["Workers' wages", "Expense", "A cost of running the business."],
+  ["Social media ads", "Expense", "A cost of running the business."], ["The monthly water bill", "Expense", "A cost of running the business."],
+];
+const STMT = [
+  ["Did the shop make a profit in March?", "Income statement"], ["How much does the shop owe the bank on Dec. 31?", "Balance sheet"],
+  ["What equipment does the business own today?", "Balance sheet"], ["How much was spent on wages this month?", "Income statement"],
+  ["What is the owner's equity on June 30?", "Balance sheet"], ["How much revenue came in this year?", "Income statement"],
+];
+const TYPES = ["sort", "sort", "sort", "eq", "eq", "eq", "profit", "profit", "profit", "stmt"];
+let order, i, score, cur;
+function sortQ() {
+  const [item, ans, why] = pick(SORT);
+  return { kind: "Sort it", q: `${item}: what is it?`, choices: ["Asset", "Liability", "Owner's equity", "Revenue", "Expense"], ans, why,
+    hint: "OWNS = asset. OWES = liability. Owner's share = equity. Money IN from selling = revenue. A cost to run the business = expense." };
+}
+function eqQ() {
+  const L = rnd(2, 40) * 1000, E = rnd(2, 40) * 1000, A = L + E;
+  const hide = pick(["A", "L", "E"]);
+  const val = { A, L, E }[hide];
+  const name = { A: "assets", L: "liabilities", E: "owner's equity" }[hide];
+  const wrong = hide === "A" ? [Math.abs(L - E), L, E] : [A + (hide === "L" ? E : L), A, { L: E, E: L }[hide]];
+  const choices = shuffle([...new Set([val, ...wrong.filter((w) => w > 0 && w !== val)])].slice(0, 4)).map(money);
+  const show = (k) => (k === hide ? "?" : money({ A, L, E }[k]));
+  return { kind: "Balance the equation", q: `Find the ${name}.`, ans: money(val), choices,
+    extra: `<div class="eqbox"><span class="b" style="background:#1f5f99">Assets<br>${show("A")}</span> = <span class="b" style="background:#c8553d">Liabilities<br>${show("L")}</span> + <span class="b" style="background:#4f7f5a">Owner's equity<br>${show("E")}</span></div>`,
+    hint: hide === "A" ? "Assets = Liabilities + Owner's equity. Add." : hide === "L" ? "Liabilities = Assets - Owner's equity." : "Owner's equity = Assets - Liabilities.",
+    why: hide === "A" ? `${money(L)} + ${money(E)} = ${money(A)}` : hide === "L" ? `${money(A)} - ${money(E)} = ${money(L)}` : `${money(A)} - ${money(L)} = ${money(E)}` };
+}
+function profitQ() {
+  const biz = pick([["Taco Truck", ["Ingredients", "Gas", "Wages"]], ["Phone Repair Shop", ["Parts", "Rent", "Wages"]], ["Car Wash", ["Soap and supplies", "Water bill", "Wages"]], ["Bakery", ["Flour and sugar", "Rent", "Wages"]]]);
+  const rev = rnd(30, 120) * 100;
+  const loss = Math.random() < 0.3;
+  const target = loss ? rev + rnd(2, 8) * 100 : rev - rnd(4, Math.floor(rev / 100) - 10) * 100;
+  const e1 = Math.round(target * 0.3 / 100) * 100, e2 = Math.round(target * 0.2 / 100) * 100, e3 = target - e1 - e2;
+  const ni = rev - target;
+  const rows = [["Revenue", rev], [biz[1][0], e1], [biz[1][1], e2], [biz[1][2], e3]];
+  const choices = shuffle([...new Set([ni, rev + target, target, -ni])].filter((v) => v !== 0)).slice(0, 4).map(money);
+  if (!choices.includes(money(ni))) choices[0] = money(ni);
+  return { kind: "Profit or loss?", q: `${biz[0]}: what is the net income (or loss)?`, ans: money(ni), choices: shuffle(choices),
+    extra: `<table class="stmt">${rows.map((r, k) => `<tr${k === 0 ? ' class="tot"' : ""}><td>${k === 0 ? r[0] : "Expense: " + r[0]}</td><td>${money(r[1])}</td></tr>`).join("")}</table>`,
+    hint: "Add up the expenses. Then: Revenue - Expenses = Net income. If the answer is negative, it is a net loss, written in ( ).",
+    why: `Expenses = ${money(e1)} + ${money(e2)} + ${money(e3)} = ${money(target)}. ${money(rev)} - ${money(target)} = ${money(ni)}${ni < 0 ? ", a net loss." : ", a net income."}` };
+}
+function stmtQ() {
+  const [q, ans] = pick(STMT);
+  return { kind: "Which statement?", q, ans, choices: ["Income statement", "Balance sheet"],
+    hint: "Income statement = a movie: revenue and expenses over time. Balance sheet = a photo: what you own and owe on one date.",
+    why: ans === "Income statement" ? "It is about money in and out over a period of time." : "It is about what the business owns or owes on one date." };
+}
+const MAKE = { sort: sortQ, eq: eqQ, profit: profitQ, stmt: stmtQ };
+function start() { order = shuffle(TYPES.slice()); i = 0; score = 0; $("game").hidden = false; $("done").hidden = true; show(); }
+function show() {
+  cur = MAKE[order[i]]();
+  $("round").textContent = `Question ${i + 1} of 10`; $("score").textContent = `Score: ${score}`; $("bar").style.width = i * 10 + "%";
+  $("kind").textContent = cur.kind; $("q").textContent = cur.q; $("extra").innerHTML = cur.extra || "";
+  $("hint").hidden = true; $("hint").textContent = cur.hint; $("feedback").innerHTML = "";
+  $("hintBtn").style.display = ""; $("next").style.display = "none"; $("choices").innerHTML = "";
+  cur.choices.forEach((c) => { const b = document.createElement("button"); b.textContent = c; b.onclick = () => answer(b, c); $("choices").appendChild(b); });
+}
+function answer(b, c) {
+  const ok = c === cur.ans; if (ok) score++;
+  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === cur.ans) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${ok ? "" : "The answer is " + cur.ans + ". "}${cur.why}</div>`;
+  $("score").textContent = `Score: ${score}`; $("hintBtn").style.display = "none";
+  $("next").style.display = ""; $("next").textContent = i < 9 ? "Next" : "See my score"; $("next").focus();
+}
+$("hintBtn").onclick = () => { $("hint").hidden = false; };
+$("next").onclick = () => {
+  i++; if (i < 10) return show();
+  $("bar").style.width = "100%"; $("game").hidden = true; $("done").hidden = false; $("final").textContent = `${score} / 10`;
+  $("finalMsg").textContent = score >= 8 ? "Your books are balanced! Try the Final Review next." : score >= 5 ? "Getting there. Use the hints and play again." : "Keep practicing: OWNS = asset, OWES = liability, Revenue - Expenses = Net income.";
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>
