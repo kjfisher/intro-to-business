@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Sort | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .set { text-align: left; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .set:hover { border-color: var(--brand); }
+  .set .u { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .set .n { display: block; font-weight: 800; font-size: 1.05rem; margin: 2px 0; }
+  .set .b { font-size: .85rem; color: var(--muted); }
+  .hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; flex-wrap: wrap; }
+  .clock { font-size: 1.6rem; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .clock.low { color: var(--bad); }
+  .streak { color: #b07d10; }
+  .item { text-align: center; font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; min-height: 130px; display: grid; place-items: center; padding: 18px; margin: 14px 0; background: var(--soft); border-radius: 14px; transition: background .15s; }
+  .item.ok { background: var(--good-bg); } .item.no { background: var(--bad-bg); }
+  .bins { display: grid; gap: 10px; }
+  .bins button { font-size: 1.1rem; padding: 16px 10px; font-weight: 700; }
+  .flash { min-height: 1.6em; text-align: center; font-weight: 700; }
+  .miss li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/" aria-current="page">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main class="narrow" style="max-width:760px">
+  <span class="tag">Game</span>
+  <h1>Speed Sort</h1>
+  <p class="lead" id="lead">60 seconds. Sort as many as you can. Get 3 in a row for a streak bonus. Pick a set:</p>
+  <section id="pick"><div class="sets" id="sets"></div></section>
+  <section id="play" class="card" hidden>
+    <div class="hud"><span id="setname"></span><span class="streak" id="streak"></span><span>Score: <span id="score">0</span></span><span class="clock" id="clock">60</span></div>
+    <div class="item" id="item" aria-live="polite"></div>
+    <div class="bins" id="bins"></div>
+    <div class="flash" id="flash" aria-live="polite"></div>
+  </section>
+  <section id="end" class="card" hidden>
+    <h2 style="margin-top:0" id="endTitle"></h2>
+    <div class="big" id="endScore"></div>
+    <p id="endMsg"></p>
+    <div id="missWrap"><h3>Review your mistakes</h3><ul class="miss" id="miss"></ul></div>
+    <button id="again">Play this set again</button> <button class="ghost" id="other">Pick another set</button>
+  </section>
+</main>
+<footer>Intro to Business | Final Review</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const SETS = [
+  { id: "fn", u: 1, n: "Four functions", bins: ["Production", "Marketing", "Finance", "Management"], tip: "MAKE it, SELL it, MONEY, PEOPLE and PLANS.", items: [["Baking 200 pizzas", 0], ["Fixing the oven", 0], ["Checking quality", 0], ["Packing orders", 0], ["Posting a TikTok ad", 1], ["Picking a price", 1], ["Designing a coupon", 1], ["Listing on a delivery app", 1], ["Paying rent", 2], ["Getting a bank loan", 2], ["Making a budget", 2], ["Tracking profit", 2], ["Hiring a cashier", 3], ["Making the work schedule", 3], ["Training new workers", 3], ["Setting a goal for next year", 3]] },
+  { id: "gs", u: 1, n: "Goods or services", bins: ["Good", "Service"], tip: "Can you touch it and store it? Good.", items: [["Hoodie", 0], ["Haircut", 1], ["Pizza", 0], ["Phone repair", 1], ["Video game", 0], ["Car wash", 1], ["Skateboard", 0], ["Tutoring", 1], ["Headphones", 0], ["Oil change", 1], ["Box of cereal", 0], ["Dog walking", 1], ["Sneakers", 0], ["Concert", 1], ["Backpack", 0], ["Delivery", 1]] },
+  { id: "own", u: 1, n: "Forms of ownership", bins: ["Sole prop.", "Partnership", "LLC", "Corporation"], tip: "Count owners, then think liability and taxes.", items: [["One owner, no paperwork", 0], ["Owner's car can pay business debts", 0], ["Easiest to start", 0], ["Two friends share profits, no extra paperwork", 1], ["Partners can disagree", 1], ["Partnership agreement", 1], ["Owners are called members", 2], ["Limited liability, taxed once", 2], ["Corner Slice after Maria and Dev filed papers", 2], ["Owned by shareholders", 3], ["Taxed twice", 3], ["Sells stock to raise money", 3], ["Has a board of directors", 3]] },
+  { id: "swot", u: 2, n: "SWOT sort", bins: ["Strength", "Weakness", "Opportunity", "Threat"], tip: "S and W are INSIDE. O and T are OUTSIDE.", items: [["Best coffee in town", 0], ["Friendly, trained staff", 0], ["Loyal customers", 0], ["Only one oven", 1], ["No website", 1], ["Owner has no experience", 1], ["New apartments nearby", 2], ["A health trend is growing", 2], ["School teams want catering", 2], ["A big chain opens down the street", 3], ["Cheese prices rising", 3], ["A storm closes the roads", 3]] },
+  { id: "rr", u: 2, n: "Risk or reward", bins: ["Risk", "Reward"], tip: "Good for the owner, or something that could go wrong?", items: [["Be your own boss", 1], ["Lose your savings", 0], ["Keep the profits", 1], ["Long hours", 0], ["No steady paycheck", 0], ["Create jobs", 1], ["Do work you love", 1], ["Stress", 0], ["The business might close", 0], ["Set your own schedule", 1]] },
+  { id: "nw", u: 3, n: "Needs or wants", bins: ["Need", "Want"], tip: "Could you live without it?", items: [["Water", 0], ["Concert tickets", 1], ["Winter coat in Chicago", 0], ["Third pair of sneakers", 1], ["Medicine", 0], ["Gaming chair", 1], ["Rent", 0], ["Designer sunglasses", 1], ["Groceries", 0], ["Streaming service", 1], ["Electricity", 0], ["Phone case with your name", 1]] },
+  { id: "4p", u: 3, n: "The 4 Ps", bins: ["Product", "Price", "Place", "Promotion"], tip: "What, how much, where, how you tell people.", items: [["New sneaker color", 0], ["New cereal box", 0], ["Bigger size option", 0], ["$19.99 sale", 1], ["Buy one get one", 1], ["Student discount", 1], ["Selling on Amazon", 2], ["Food truck at the stadium", 2], ["Delivery app", 2], ["Influencer post", 3], ["TikTok ad", 3], ["Billboard", 3]] },
+  { id: "seg", u: 3, n: "Segment it", bins: ["Demographic", "Geographic", "Psychographic", "Behavioral"], tip: "Who, where, how they think, what they do.", items: [["Teens 14-18", 0], ["Families with kids", 0], ["Income over $100,000", 0], ["Cold climates", 1], ["Within 1 mile of school", 1], ["City vs. suburb", 1], ["Cares about the environment", 2], ["Loves adventure", 2], ["Values healthy living", 2], ["Buys every week", 3], ["Loyal to one brand", 3], ["Shops only on sales", 3]] },
+  { id: "fac", u: 4, n: "Factors of production", bins: ["Land", "Labor", "Capital", "Entrepreneurship"], tip: "Nature, work, tools made by people, the risk-taker.", items: [["Wheat", 0], ["Oil in the ground", 0], ["Water", 0], ["Trees", 0], ["A cook", 1], ["A cashier", 1], ["A delivery driver", 1], ["A pizza oven", 2], ["A delivery van", 2], ["A computer", 2], ["A tractor", 2], ["Maria opens a shop", 3], ["A teen starts a business", 3]] },
+  { id: "sd", u: 4, n: "Demand or supply shift", bins: ["Demand", "Supply"], tip: "Buyers changed = demand. Sellers changed = supply.", items: [["A viral video makes pizza trendy", 0], ["Cheese prices rise", 1], ["Incomes go up", 0], ["New technology makes phones cheaper to build", 1], ["A substitute gets cheaper", 0], ["A drought hurts the coffee harvest", 1], ["More people move to town", 0], ["The government gives farmers a subsidy", 1], ["Summer starts (ice cream)", 0], ["More factories open", 1]] },
+  { id: "acct", u: 5, n: "Owns, owes, earns, spends", bins: ["Asset", "Liability", "Revenue", "Expense"], tip: "OWNS, OWES, money IN from selling, a COST.", items: [["Cash", 0], ["Delivery van", 0], ["Ovens", 0], ["Supplies on the shelf", 0], ["Bank loan", 1], ["Unpaid electric bill", 1], ["Money owed to a supplier", 1], ["Credit card balance", 1], ["Pizza sales", 2], ["Catering fees", 2], ["Haircut sales", 2], ["Rent", 3], ["Wages", 3], ["Social media ads", 3], ["Water bill", 3]] },
+  { id: "fv", u: 5, n: "Fixed or variable", bins: ["Fixed", "Variable"], tip: "Same every month? Fixed.", items: [["Rent", 0], ["Insurance", 0], ["Loan payment", 0], ["Phone plan", 0], ["Streaming subscription", 0], ["Ingredients", 1], ["Electric bill", 1], ["Gas for the car", 1], ["Hourly wages", 1], ["Eating out", 1]] },
+];
+const LEN = 60; let S, cur, timer;
+$("sets").innerHTML = SETS.map((s) => { const best = store.get("ss-" + s.id); return `<button class="set" data-id="${s.id}"><span class="u">Unit ${s.u}</span><span class="n">${s.n}</span><span class="b">${s.bins.join(" / ")}${best ? ` &middot; Best: ${best}` : ""}</span></button>`; }).join("");
+$("sets").querySelectorAll(".set").forEach((b) => (b.onclick = () => start(SETS.find((s) => s.id === b.dataset.id))));
+function start(set) {
+  cur = set; S = { score: 0, streak: 0, left: LEN, deck: [], miss: [], i: 0, lock: false };
+  ["pick", "end"].forEach((x) => ($(x).hidden = true)); $("play").hidden = false; $("lead").textContent = set.tip;
+  $("setname").textContent = set.n;
+  $("bins").style.gridTemplateColumns = `repeat(${set.bins.length <= 2 ? 2 : 2}, 1fr)`;
+  $("bins").innerHTML = set.bins.map((b, i) => `<button data-i="${i}">${b}</button>`).join("");
+  $("bins").querySelectorAll("button").forEach((b) => (b.onclick = () => answer(+b.dataset.i)));
+  next(); clearInterval(timer);
+  $("clock").textContent = S.left; $("clock").classList.remove("low");
+  timer = setInterval(() => { S.left--; $("clock").textContent = S.left; $("clock").classList.toggle("low", S.left <= 10); if (S.left <= 0) finish(); }, 1000);
+}
+function next() { if (S.i >= S.deck.length) { S.deck = S.deck.concat(shuffle(cur.items)); } S.item = S.deck[S.i++]; $("item").textContent = S.item[0]; $("item").className = "item"; $("flash").textContent = ""; }
+function answer(i) {
+  if (S.lock || S.left <= 0) return;
+  const ok = i === S.item[1];
+  if (ok) { S.streak++; const pts = S.streak >= 3 ? 2 : 1; S.score += pts; $("flash").textContent = S.streak >= 3 ? `Streak x${S.streak}! +2` : "+1"; $("item").classList.add("ok"); }
+  else { S.streak = 0; S.miss.push([S.item[0], cur.bins[i], cur.bins[S.item[1]]]); $("flash").textContent = `It's ${cur.bins[S.item[1]]}.`; $("item").classList.add("no"); }
+  $("score").textContent = S.score; $("streak").textContent = S.streak >= 3 ? `Streak ${S.streak}` : "";
+  S.lock = true; setTimeout(() => { S.lock = false; next(); }, ok ? 250 : 900);
+}
+function finish() {
+  clearInterval(timer); $("play").hidden = true; $("end").hidden = false;
+  const best = +(store.get("ss-" + cur.id) || 0), nb = S.score > best;
+  if (nb) store.set("ss-" + cur.id, String(S.score));
+  $("endTitle").textContent = `${cur.n}: time!`; $("endScore").textContent = `${S.score} points`;
+  $("endMsg").textContent = nb ? "New personal best on this device!" : `Your best on this device: ${best}.`;
+  const uniq = []; S.miss.forEach((m) => { if (!uniq.find((x) => x[0] === m[0])) uniq.push(m); });
+  $("missWrap").hidden = !uniq.length;
+  $("miss").innerHTML = uniq.map(([it, you, right]) => `<li><b>${it}</b>: you said ${you}, it's <b>${right}</b>.</li>`).join("");
+  $("lead").textContent = "60 seconds. Sort as many as you can. Get 3 in a row for a streak bonus. Pick a set:";
+}
+$("again").onclick = () => start(cur);
+$("other").onclick = () => { $("end").hidden = true; $("pick").hidden = false; location.reload(); };
+document.addEventListener("keydown", (e) => { if (!$("play").hidden && /^[1-4]$/.test(e.key) && +e.key <= cur.bins.length) answer(+e.key - 1); });
+</script>
+</body>
+</html>

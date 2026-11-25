@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Jeopardy | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  main { max-width: 1200px; }
+  .setup label { font-weight: 700; display: block; margin: 12px 0 6px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg button { background: #fff; color: var(--ink); border: 2px solid var(--line); padding: 8px 14px; }
+  .seg button.on { border-color: var(--brand); background: var(--soft); color: var(--brand); font-weight: 700; }
+  .teams-in { display: flex; flex-wrap: wrap; gap: 8px; } .teams-in input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; width: 160px; }
+  .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .cat { background: var(--brand-2); color: #fff; font-weight: 800; text-align: center; border-radius: 10px; padding: 12px 6px; min-height: 68px; display: grid; place-items: center; font-size: clamp(.8rem, 1.6vw, 1.05rem); line-height: 1.2; }
+  .tile { background: var(--brand); color: #f4d27a; font-weight: 800; font-size: clamp(1.3rem, 3vw, 2.2rem); border-radius: 10px; min-height: 78px; border: none; }
+  .tile:hover { background: var(--brand-2); }
+  .tile.used { background: var(--line); color: transparent; cursor: default; }
+  .scores { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .team { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-width: 140px; text-align: center; }
+  .team .nm { font-weight: 700; } .team .pt { font-size: 1.8rem; font-weight: 800; color: var(--brand); }
+  .team .adj { display: flex; gap: 6px; justify-content: center; } .team .adj button { padding: 2px 10px; font-size: .9rem; }
+  #clue { position: fixed; inset: 0; background: var(--brand-2); color: #fff; z-index: 10; display: flex; flex-direction: column; padding: 4vh 5vw; overflow: auto; }
+  #clue[hidden] { display: none; }
+  #clue .meta { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; color: #f4d27a; font-size: 1.1rem; flex-wrap: wrap; }
+  #clue .q { font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; margin: 4vh 0 3vh; }
+  #clue .ch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 700px) { #clue .ch { grid-template-columns: 1fr; } }
+  #clue .ch div { background: rgba(255,255,255,.12); border-radius: 12px; padding: 14px 18px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+  #clue .ch div.right { background: #1e7a46; outline: 4px solid #f4d27a; }
+  #clue .why { margin-top: 2vh; font-size: 1.2rem; background: rgba(255,255,255,.12); border-radius: 12px; padding: 12px 16px; }
+  #clue .act { margin-top: auto; padding-top: 3vh; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  #clue button { background: #fff; color: var(--brand-2); border: none; font-weight: 700; }
+  #clue button.ghosty { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+  #clue .award button { background: #f4d27a; color: #1c2333; }
+  #clue .dd { font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; color: #f4d27a; text-align: center; margin-top: 10vh; }
+  .timer { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/" aria-current="page">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Class review game</span>
+  <h1>Business Jeopardy</h1>
+  <section id="setup" class="card setup">
+    <p class="lead" style="margin-top:0">Put this on the projector for review day. Teams pick a category and a value, then everyone sees the question with 4 answer choices. You reveal the answer and award the points.</p>
+    <label>Board</label><div class="seg" id="boards"></div>
+    <label>Teams</label><div class="seg" id="nteams"></div>
+    <div class="teams-in" id="tnames" style="margin-top:8px"></div>
+    <label>Timer per question</label><div class="seg" id="timers"></div>
+    <p><button id="start" style="margin-top:16px">Make the board</button></p>
+    <p class="small muted" style="margin-bottom:0">Questions come from the class games and vocabulary, with one hidden Daily Double. A new board is made each time, so you can play more than once.</p>
+  </section>
+  <section id="game" hidden>
+    <div class="board" id="board"></div>
+    <div class="scores" id="scores"></div>
+    <button class="ghost" id="newgame">New game</button>
+  </section>
+</main>
+<div id="clue" hidden></div>
+<footer>Intro to Business | Final Review</footer>
+<script src="/assets/bank.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior", 4: "Economics", 5: "Accounting" };
+const BOARDS = [["final", "Final review (all units)"], ["1", "Unit 1"], ["2", "Unit 2"], ["3", "Unit 3"], ["4", "Unit 4"], ["5", "Unit 5"]];
+let cfg = { board: "final", teams: 3, timer: 30 }, G;
+{ const u = new URLSearchParams(location.search).get("unit"); if (/^[1-5]$/.test(u || "")) cfg.board = u; }
+function seg(id, list, key) {
+  $(id).innerHTML = list.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("");
+  const sync = () => $(id).querySelectorAll("button").forEach((b) => b.classList.toggle("on", String(cfg[key]) === b.dataset.k));
+  $(id).querySelectorAll("button").forEach((b) => (b.onclick = () => { cfg[key] = isNaN(+b.dataset.k) ? b.dataset.k : +b.dataset.k; if (key === "board") cfg.board = b.dataset.k; sync(); if (key === "teams") names(); }));
+  sync();
+}
+function names() { const cur = [...$("tnames").querySelectorAll("input")].map((i) => i.value); $("tnames").innerHTML = Array.from({ length: cfg.teams }, (_, i) => `<input aria-label="Team ${i + 1} name" value="${(cur[i] || "Team " + (i + 1)).replace(/"/g, "")}">`).join(""); }
+seg("boards", BOARDS, "board"); seg("nteams", [[2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]], "teams"); seg("timers", [[0, "No timer"], [20, "20 sec"], [30, "30 sec"], [45, "45 sec"]], "timer"); names();
+function makeBoard() {
+  const B = window.BANK || [];
+  let cats = [];
+  if (cfg.board === "final") {
+    cats = [1, 2, 3, 4, 5].map((u) => ({ name: `Unit ${u}: ${UNITS[u]}`, qs: shuffle(B.filter((q) => q.u === u && q.t !== "Vocabulary")).slice(0, 5) }));
+  } else {
+    const u = +cfg.board, byT = {};
+    B.filter((q) => q.u === u).forEach((q) => (byT[q.t] = byT[q.t] || []).push(q));
+    let topics = shuffle(Object.keys(byT).filter((t) => byT[t].length >= 5 && t !== "Mixed review"));
+    if (topics.length > 5) topics = topics.filter((t) => t !== "Vocabulary").slice(0, 4).concat(["Vocabulary"]);
+    cats = topics.slice(0, 5).map((t) => ({ name: t, qs: shuffle(byT[t]).slice(0, 5) }));
+    while (cats.length < 5) { const used = new Set(cats.flatMap((c) => c.qs)); cats.push({ name: "Mixed bag", qs: shuffle(B.filter((q) => q.u === u && !used.has(q))).slice(0, 5) }); }
+  }
+  const dd = [Math.floor(Math.random() * 5), 2 + Math.floor(Math.random() * 3)];
+  G = { cats, used: new Set(), dd, teams: [...$("tnames").querySelectorAll("input")].map((i) => ({ name: i.value.trim() || "Team", pts: 0 })) };
+}
+function drawBoard() {
+  $("board").innerHTML = G.cats.map((c) => `<div class="cat">${c.name}</div>`).join("") +
+    [0, 1, 2, 3, 4].map((r) => G.cats.map((c, ci) => { const k = ci + "-" + r, used = G.used.has(k); return `<button class="tile${used ? " used" : ""}" data-c="${ci}" data-r="${r}" ${used ? "disabled aria-label='used'" : `aria-label="${c.name} for ${(r + 1) * 100}"`}>${(r + 1) * 100}</button>`; }).join("")).join("");
+  $("board").querySelectorAll(".tile:not(.used)").forEach((b) => (b.onclick = () => openClue(+b.dataset.c, +b.dataset.r)));
+  drawScores();
+}
+function drawScores() {
+  $("scores").innerHTML = G.teams.map((t, i) => `<div class="team"><div class="nm">${t.name}</div><div class="pt">${t.pts}</div><div class="adj"><button class="ghost" data-i="${i}" data-d="-100" aria-label="Minus 100 for ${t.name}">-100</button><button class="ghost" data-i="${i}" data-d="100" aria-label="Plus 100 for ${t.name}">+100</button></div></div>`).join("");
+  $("scores").querySelectorAll("button").forEach((b) => (b.onclick = () => { G.teams[+b.dataset.i].pts += +b.dataset.d; drawScores(); }));
+}
+let tick;
+function speak(text) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} }
+function openClue(ci, r) {
+  const c = G.cats[ci], q = c.qs[r]; let val = (r + 1) * 100; const isDD = G.dd[0] === ci && G.dd[1] === r;
+  const choices = shuffle([q.a, ...q.w]).slice(0, 4); if (!choices.includes(q.a)) choices[0] = q.a;
+  const el = $("clue"); el.hidden = false;
+  const show = () => {
+    if (isDD) val *= 2;
+    el.innerHTML = `<div class="meta"><span>${c.name} &middot; ${val}${isDD ? " (Daily Double!)" : ""}</span><span class="timer" id="tm"></span></div>
+      <div class="q" id="cq"></div><div class="ch">${choices.map((x, i) => `<div data-a="${x === q.a ? 1 : 0}"><b>${"ABCD"[i]}.</b> <span></span></div>`).join("")}</div>
+      <div class="why" id="why" hidden></div>
+      <div class="act"><button id="rev">Reveal answer</button><button class="ghosty" id="say">Read it aloud</button><button class="ghosty" id="back">Back to the board</button></div>`;
+    $("cq").textContent = q.q; el.querySelectorAll(".ch div span").forEach((s, i) => (s.textContent = choices[i]));
+    $("say").onclick = () => speak(q.q + ". " + choices.map((x, i) => "ABCD"[i] + ". " + x).join(". "));
+    $("back").onclick = () => close(ci, r, false);
+    $("rev").onclick = () => {
+      clearInterval(tick); el.querySelectorAll(".ch div").forEach((d) => d.classList.toggle("right", d.dataset.a === "1"));
+      $("why").hidden = !q.y; $("why").textContent = q.y;
+      el.querySelector(".act").innerHTML = `<span style="font-weight:700">Who got it?</span><span class="award">${G.teams.map((t, i) => `<button data-i="${i}">${t.name} +${val}</button>`).join(" ")}</span><button class="ghosty" id="nobody">Nobody</button>`;
+      el.querySelectorAll(".award button").forEach((b) => (b.onclick = () => { G.teams[+b.dataset.i].pts += val; close(ci, r, true); }));
+      $("nobody").onclick = () => close(ci, r, true);
+    };
+    let left = cfg.timer; clearInterval(tick);
+    if (left) { $("tm").textContent = left + "s"; tick = setInterval(() => { left--; $("tm").textContent = left > 0 ? left + "s" : "Time!"; if (left <= 0) clearInterval(tick); }, 1000); }
+  };
+  if (isDD) { el.innerHTML = `<div class="dd">DAILY DOUBLE!</div><p style="text-align:center;font-size:1.3rem">This one is worth double. </p><div style="text-align:center"><button id="go2">Show the question</button></div>`; $("go2").onclick = show; } else show();
+}
+function close(ci, r, done) { clearInterval(tick); try { speechSynthesis.cancel(); } catch (e) {} if (done) G.used.add(ci + "-" + r); $("clue").hidden = true; drawBoard(); if (G.used.size === 25) setTimeout(winner, 300); }
+function winner() { const top = Math.max(...G.teams.map((t) => t.pts)), w = G.teams.filter((t) => t.pts === top).map((t) => t.name); $("clue").hidden = false; $("clue").innerHTML = `<div class="dd">${w.join(" and ")} win${w.length > 1 ? "" : "s"}!</div><p style="text-align:center;font-size:1.4rem">${G.teams.map((t) => `${t.name}: ${t.pts}`).join(" &middot; ")}</p><div style="text-align:center"><button id="ok">Back to the board</button></div>`; $("ok").onclick = () => ($("clue").hidden = true); }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("clue").hidden) { const back = $("back"); if (back) back.click(); else $("clue").hidden = true; } });
+$("start").onclick = () => { makeBoard(); $("setup").hidden = true; $("game").hidden = false; drawBoard(); };
+$("newgame").onclick = () => { $("game").hidden = true; $("setup").hidden = false; };
+</script>
+</body>
+</html>

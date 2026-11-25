@@ -21,13 +21,12 @@
   .path li:nth-child(2) .n { background: #c8553d; } .path li:nth-child(3) .n { background: #b07d10; } .path li:nth-child(4) .n { background: #1f5f99; } .path li:nth-child(5) .n { background: #4f7f5a; }
   .path .t { font-weight: 700; line-height: 1.2; } .path .s { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; }
   @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
-  #result { margin-top: 16px; font-size: 1.2rem; min-height: 1.5em; }
 </style>
 </head>
 <body>
 <header class="site"><div class="in">
   <a class="brand" href="/">Intro to Business</a>
-  <nav><a href="/" aria-current="page">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a></nav>
+  <nav><a href="/" aria-current="page">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
 </div></header>
 <main>
   <section class="hero" aria-labelledby="heroTitle">
@@ -37,7 +36,7 @@
       <p class="lead">Start a business, win customers, read the market, and follow the money. Here's everything for class: slides, notes, games, and a pizza shop to run.</p>
       <div class="ctas">
         <a class="btn" href="/calendar/">What are we doing today?</a>
-        <a class="btn ghost" href="/run-corner-slice/">Run Corner Slice</a>
+        <a class="btn ghost" href="/tracker/">My Progress</a>
       </div>
     </div>
     <nav aria-label="Units">
@@ -94,27 +93,17 @@
     <a class="card" href="/review/" style="text-decoration:none;color:inherit">
       <span class="tag">Semester 1</span>
       <h3>Final Exam Review</h3>
-      <p class="muted">Study guide and a practice quiz for all five units.</p>
+      <p class="muted">Study guide, practice tests, Business Jeopardy, and Speed Sort for all five units.</p>
       <span class="btn">Start reviewing</span>
     </a>
-  </div>
-
-  <h2>Just for fun</h2>
-  <div class="grid">
-    <a class="card" href="https://neal.fun/logos-from-memory/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
-      <span class="tag">Brain break</span>
-      <h3>Logos from Memory</h3>
-      <p class="muted">How well do you really know famous brands? Draw their logos from memory. Then think: what makes a logo stick in your head?</p>
-      <span class="btn">Play (opens a new tab)</span>
+    <a class="card" href="/careers/" style="text-decoration:none;color:inherit">
+      <span class="tag">Careers</span>
+      <h3>Career Spotlight</h3>
+      <p class="muted">10 business careers: what they do, what they earn, and how to get there.</p>
+      <span class="btn">Explore careers</span>
     </a>
   </div>
 
-  <h2>Warm-up</h2>
-  <div class="card narrow" style="margin:0 auto;text-align:center">
-    <p>Quick test: You sell 50 lemonades at $2 each. Supplies cost $40. What's your profit?</p>
-    <button onclick="document.getElementById('result').textContent = '$' + (50 * 2 - 40) + ' profit (revenue $100 - costs $40)'">Show me</button>
-    <div id="result" aria-live="polite"></div>
-  </div>
 </main>
 <footer>Intro to Business</footer>
 </body>
