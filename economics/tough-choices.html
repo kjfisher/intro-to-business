@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tough Choices | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .stage { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px; }
+  .meter .lab { display: flex; justify-content: space-between; font-weight: 700; font-size: .95rem; }
+  .meter .track { height: 14px; background: var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; }
+  .meter .fill { height: 100%; width: 100%; transition: width .3s, background .3s; }
+  #moneyFill { background: var(--good); } #timeFill { background: var(--brand); }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .opt { text-align: left; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 12px; font-size: 1rem; }
+  .opt:hover:not(:disabled) { border-color: var(--brand); background: var(--soft); }
+  .opt .ico { font-size: 1.6rem; display: block; }
+  .opt .nm { font-weight: 700; display: block; margin: 2px 0; }
+  .opt .cost { font-size: .85rem; color: var(--muted); }
+  .opt.on { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .opt.on .cost { color: #dfe6f7; }
+  .opt:disabled:not(.on) { opacity: .45; cursor: not-allowed; }
+  .opt.gaveup.pick { border-color: var(--bad); background: var(--bad-bg); }
+  .grid-tbl { border-collapse: collapse; margin: 6px 0 12px; font-size: .95rem; width: 100%; max-width: 480px; }
+  .grid-tbl th, .grid-tbl td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; }
+  .grid-tbl th { background: var(--soft); }
+  .grid-tbl td:first-child, .grid-tbl th:first-child { text-align: left; }
+  .choices.stack { flex-direction: column; align-items: stretch; }
+  .choices.stack button { text-align: left; }
+  .say { background: var(--soft); border-radius: 10px; padding: 12px 16px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Game · Day 3</span>
+  <h1>Tough Choices</h1>
+  <p class="lead">Wants are unlimited. Money and time are not. Plan your Saturday, then find the opportunity cost in every choice.</p>
+
+  <!-- Part 1 -->
+  <div class="card" id="part1">
+    <span class="stage">Part 1 · Your Saturday</span>
+    <h2 style="margin:6px 0">You have $40 and 8 free hours</h2>
+    <p class="muted" style="margin-top:0">Tap the things you want to do. Watch your money and time.</p>
+    <div class="meters">
+      <div class="meter"><div class="lab"><span>Money left</span><span id="moneyTxt">$40</span></div><div class="track"><div class="fill" id="moneyFill"></div></div></div>
+      <div class="meter"><div class="lab"><span>Time left</span><span id="timeTxt">8 hours</span></div><div class="track"><div class="fill" id="timeFill"></div></div></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div id="p1msg" aria-live="polite"></div>
+    <button id="lock" disabled style="margin-top:12px">Lock in my plan</button>
+
+    <div id="step2" hidden>
+      <h3 style="margin-top:20px">You couldn't do everything. That's <em>scarcity</em>.</h3>
+      <p>Of the things you <strong>did not</strong> pick, which one did you want the most? Tap it.</p>
+      <div class="opts" id="gaveUp"></div>
+      <div id="p1result" aria-live="polite"></div>
+      <button id="toPart2" style="display:none;margin-top:12px">On to Part 2</button>
+    </div>
+  </div>
+
+  <!-- Part 2 -->
+  <div class="card" id="part2" hidden>
+    <div class="scorebar"><span id="round">Question 1 of 8</span><div class="progress"><div id="bar"></div></div><span id="score">Score: 0</span></div>
+    <span class="stage">Part 2 · Name the opportunity cost</span>
+    <div class="scenario" id="text"></div>
+    <div id="extra"></div>
+    <div class="q-label" id="ask">What is the opportunity cost?</div>
+    <div class="choices stack" id="choices"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <button id="next" style="display:none">Next</button>
+    <p class="hint">Opportunity cost = the <strong>next best</strong> thing you give up. Not the thing you chose, and not everything you gave up (that's the trade-off).</p>
+  </div>
+
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Choices made!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <p class="small muted"><strong>Say it:</strong> When ____ chose ____, the opportunity cost was ____.</p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/economics/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script>
+const OPTS = [
+  { id: "movie", s: "see a movie with friends", ico: "🎬", n: "Movie with friends", m: 15, h: 3 },
+  { id: "game", s: "buy a new video game", ico: "🎮", n: "Buy a new video game", m: 30, h: 2 },
+  { id: "shift", s: "work an extra shift", ico: "💼", n: "Work an extra shift", m: -48, h: 4 },
+  { id: "concert", s: "go to a local concert", ico: "🎤", n: "Local concert", m: 35, h: 4 },
+  { id: "rest", s: "sleep in and rest", ico: "😴", n: "Sleep in and rest", m: 0, h: 3 },
+  { id: "mall", s: "go to the mall with friends", ico: "🛍️", n: "Mall with friends", m: 20, h: 3 },
+  { id: "pizza", s: "eat lunch at Corner Slice", ico: "🍕", n: "Lunch at Corner Slice", m: 10, h: 1 },
+  { id: "gym", s: "play pickup basketball", ico: "🏀", n: "Pickup basketball", m: 0, h: 2 },
+];
+// Part 2 bank. a = index of the correct answer in o.
+const QS = [
+  { t: "Jada can study for her test or work a 4-hour shift and earn $50. She studies.", o: ["Studying for her test", "The $50 shift", "Nothing. Studying is free."], a: 1, why: "Jada gave up the $50 shift. Studying is what she chose, so it is not the cost. Free things still have an opportunity cost." },
+  { t: "The city builds a park on empty land. A parking lot was the other plan.", o: ["The park", "The parking lot", "The empty land"], a: 1, why: "The parking lot is the next best use of the land that the city gave up." },
+  { t: "You sleep 20 extra minutes instead of eating breakfast.", o: ["The 20 minutes of sleep", "Breakfast", "Being late to school"], a: 1, why: "You chose sleep, so the next best thing you gave up was breakfast." },
+  { t: "A coffee shop buys a new espresso machine instead of hiring another worker.", o: ["The espresso machine", "Hiring another worker", "The coffee"], a: 1, why: "The worker is the next best choice the shop gave up." },
+  { t: "A bakery uses its last $2,000 to buy a new oven instead of running ads.", o: ["The new oven", "The $2,000", "The ads (and the customers they might bring in)"], a: 2, why: "The ads are the next best use of the money. The $2,000 is just the price, not the thing given up." },
+  { t: "Corner Slice can use its back room for more tables or for storage. It picks more tables. Storage was its second choice; a game room was third.", o: ["More tables", "Storage", "Storage and a game room"], a: 1, fixLast: 1, why: "Only the NEXT best choice (storage) is the opportunity cost. Storage AND the game room together are the trade-off." },
+  { t: "Luis has one free hour. He ranks: 1) practice guitar, 2) watch a show, 3) clean his room. He practices guitar.", o: ["Practicing guitar", "Watching a show", "Watching a show and cleaning his room"], a: 1, fixLast: 1, why: "Watching a show was his second choice, so it is the opportunity cost. Both of the others together are the trade-off." },
+  { t: "A farmer plants corn on her field instead of soybeans.", o: ["The corn", "The soybeans she could have grown", "The field"], a: 1, why: "The soybeans are the next best use of the field." },
+  { t: "Your school spends its budget on new laptops instead of new gym equipment.", o: ["New laptops", "New gym equipment", "The school budget"], a: 1, why: "The gym equipment is the next best choice the school gave up." },
+  { t: "Ava turns down a summer job to go to a free art camp.", o: ["Nothing, because the camp is free", "The art camp", "The money from the summer job"], a: 2, why: "Even free choices cost something. Ava gave up the pay from the job." },
+  { t: "A pizza shop's owner spends Saturday training new workers instead of working the counter herself.", o: ["Training new workers", "The sales she could have made at the counter", "The new workers' pay"], a: 1, why: "The next best use of her time was working the counter." },
+  { grid: true, t: "Sam got $60 for his birthday. He rated each option 1 (low) to 3 (high) and chose the one with the highest total.",
+    rows: [["Buy sneakers ($60)", 3, 2], ["Concert ticket ($55)", 2, 1], ["Save it", 1, 3]],
+    o: ["Buy sneakers", "Concert ticket", "Save it", "Concert ticket and saving it"], fixLast: 1 },
+  { grid: true, t: "Mia has $25. She rated each option 1 (low) to 3 (high) and chose the one with the highest total.",
+    rows: [["New phone case ($25)", 1, 1], ["Movie and snacks ($25)", 3, 1], ["Save for a car", 2, 3], ["Gift for her mom ($20)", 2, 1]],
+    o: ["Save for a car", "Movie and snacks", "Gift for her mom", "All three options she didn't pick"], fixLast: 1 },
+];
+// Grid questions: work out the answer and explanation from the ratings.
+QS.filter((q) => q.grid).forEach((q) => {
+  const tot = q.rows.map((r) => ({ n: r[0].replace(/ \(.*\)/, ""), s: r[1] + r[2] })).sort((a, b) => b.s - a.s);
+  q.a = q.o.indexOf(tot[1].n);
+  q.why = `${tot[0].n} has the highest total (${tot[0].s}), so that is the choice. ${tot[1].n} is next (${tot[1].s}), so it is the opportunity cost. All the options together are the trade-off.`;
+});
+const ROUNDS = 8;
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+let chosen, deck, i, score;
+
+/* ---------- Part 1 ---------- */
+function money() { return 40 - OPTS.filter((o) => chosen.has(o.id)).reduce((s, o) => s + o.m, 0); }
+function hours() { return 8 - OPTS.filter((o) => chosen.has(o.id)).reduce((s, o) => s + o.h, 0); }
+function fmtCost(o) { return (o.m < 0 ? `Earn $${-o.m}` : o.m === 0 ? "Free" : `$${o.m}`) + ` · ${o.h} hr${o.h > 1 ? "s" : ""}`; }
+function drawOpts() {
+  const m = money(), h = hours();
+  $("opts").innerHTML = "";
+  OPTS.forEach((o) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (chosen.has(o.id) ? " on" : "");
+    b.innerHTML = `<span class="ico">${o.ico}</span><span class="nm">${o.n}</span><span class="cost">${fmtCost(o)}</span>`;
+    b.disabled = !chosen.has(o.id) && (o.m > m || o.h > h);
+    b.onclick = () => { chosen.has(o.id) ? chosen.delete(o.id) : chosen.add(o.id); drawOpts(); };
+    $("opts").appendChild(b);
+  });
+  $("moneyTxt").textContent = `$${m}`; $("timeTxt").textContent = `${h} hour${h === 1 ? "" : "s"}`;
+  $("moneyFill").style.width = Math.min(100, m / 40 * 100) + "%";
+  $("timeFill").style.width = (h / 8 * 100) + "%";
+  const blocked = OPTS.filter((o) => !chosen.has(o.id)).length;
+  $("p1msg").innerHTML = chosen.size && blocked
+    ? `<p class="small muted">Grayed-out choices cost more money or time than you have left. That's scarcity in action.</p>` : "";
+  $("lock").disabled = chosen.size === 0;
+}
+$("lock").onclick = () => {
+  document.querySelectorAll("#opts .opt").forEach((b) => (b.disabled = true));
+  $("lock").style.display = "none"; $("step2").hidden = false;
+  $("gaveUp").innerHTML = "";
+  OPTS.filter((o) => !chosen.has(o.id)).forEach((o) => {
+    const b = document.createElement("button");
+    b.className = "opt gaveup";
+    b.innerHTML = `<span class="ico">${o.ico}</span><span class="nm">${o.n}</span><span class="cost">${fmtCost(o)}</span>`;
+    b.onclick = () => {
+      document.querySelectorAll("#gaveUp .opt").forEach((x) => x.classList.remove("pick"));
+      b.classList.add("pick");
+      const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1];
+      const picked = OPTS.filter((x) => chosen.has(x.id)).map((x) => x.s);
+      const others = OPTS.filter((x) => !chosen.has(x.id)).map((x) => x.s);
+      $("p1result").innerHTML = `<div class="say"><p style="margin-top:0"><strong>Your opportunity cost:</strong> the chance to ${o.s}. It's the <em>next best</em> thing you gave up.</p>
+        <p><strong>Your trade-off:</strong> everything you gave up: ${list(others)}.</p>
+        <p style="margin-bottom:0"><strong>Say it:</strong> I chose to ${list(picked)}. My opportunity cost was the chance to ${o.s}.</p></div>`;
+      $("toPart2").style.display = "";
+    };
+    $("gaveUp").appendChild(b);
+  });
+  $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("toPart2").onclick = () => { $("part1").hidden = true; $("part2").hidden = false; showQ(); window.scrollTo(0, 0); };
+
+/* ---------- Part 2 ---------- */
+function showQ() {
+  const q = deck[i];
+  $("round").textContent = `Question ${i + 1} of ${ROUNDS}`;
+  $("score").textContent = `Score: ${score}`;
+  $("bar").style.width = (i / ROUNDS * 100) + "%";
+  $("text").textContent = q.t;
+  $("extra").innerHTML = q.grid
+    ? `<table class="grid-tbl"><tr><th>Option</th><th>Fun now</th><th>Useful later</th><th>Total</th></tr>${q.rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>?</td></tr>`).join("")}</table>`
+    : "";
+  $("ask").textContent = q.grid ? "Add the totals. What is the opportunity cost of the best choice?" : "What is the opportunity cost?";
+  $("choices").innerHTML = "";
+  q.o.forEach((txt, k) => {
+    const b = document.createElement("button"); b.textContent = txt; b.dataset.k = k; $("choices").appendChild(b);
+  });
+  $("feedback").innerHTML = ""; $("next").style.display = "none";
+}
+$("choices").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const q = deck[i], ok = +b.dataset.k === q.a;
+  if (ok) score++;
+  $("choices").querySelectorAll("button").forEach((x) => {
+    x.disabled = true;
+    if (+x.dataset.k === q.a) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
+  });
+  if (q.grid) document.querySelectorAll(".grid-tbl tr td:last-child").forEach((td, k) => (td.textContent = q.rows[k][1] + q.rows[k][2]));
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${q.why}</div>`;
+  $("score").textContent = `Score: ${score}`;
+  $("next").textContent = i + 1 < ROUNDS ? "Next" : "See my score";
+  $("next").style.display = ""; $("next").focus();
+});
+$("next").onclick = () => {
+  i++;
+  if (i < ROUNDS) return showQ();
+  $("bar").style.width = "100%";
+  $("part2").hidden = true; $("done").hidden = false;
+  $("final").textContent = `${score} / ${ROUNDS}`;
+  $("finalMsg").textContent = score >= 7 ? "You can spot the opportunity cost every time! Try Build the Curve next."
+    : score >= 5 ? "Getting there. Remember: only the NEXT best thing counts, not the thing you chose."
+    : "Keep practicing. Look at your Day 3 notes, then play again.";
+};
+
+function start() {
+  chosen = new Set();
+  const grids = shuffle(QS.filter((q) => q.grid)).slice(0, 1);
+  deck = shuffle(grids.concat(shuffle(QS.filter((q) => !q.grid)).slice(0, ROUNDS - 1)));
+  // shuffle answer order each play; "trade-off" options (fixLast) stay at the end
+  deck = deck.map((q) => {
+    const n = q.o.length - (q.fixLast || 0);
+    const idx = shuffle([...Array(n).keys()]).concat([...Array(q.fixLast || 0).keys()].map((k) => n + k));
+    return Object.assign({}, q, { o: idx.map((k) => q.o[k]), a: idx.indexOf(q.a) });
+  });
+  i = 0; score = 0;
+  $("part1").hidden = false; $("part2").hidden = true; $("done").hidden = true;
+  $("step2").hidden = true; $("lock").style.display = ""; $("p1result").innerHTML = ""; $("toPart2").style.display = "none";
+  drawOpts();
+}
+$("again").onclick = () => { start(); window.scrollTo(0, 0); };
+start();
+</script>
+</body>
+</html>

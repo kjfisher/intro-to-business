@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Decides? | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .stage { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0; }
+  @media (max-width: 760px) { .key { grid-template-columns: 1fr 1fr; } }
+  .key div { background: var(--soft); border-radius: 8px; padding: 8px 10px; font-size: .88rem; }
+  .key strong { display: block; color: var(--brand); }
+  .spectrum { position: relative; margin: 18px 0 8px; }
+  .track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .slot { border: 2px dashed var(--line); border-radius: 10px; min-height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; padding: 6px; font-size: .95rem; }
+  .slot.filled { border-style: solid; border-color: var(--brand); background: var(--soft); color: var(--brand); }
+  .slot.right { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+  .slot.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+  .ends { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+  .grad { height: 8px; border-radius: 6px; background: linear-gradient(90deg, #c8553d, #8a939c, #1f5f99); margin-top: 6px; }
+  @media (max-width: 560px) { .track { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Game · Day 2</span>
+  <h1>Who Decides?</h1>
+  <p class="lead">Every society must answer 3 questions: what to produce, how to produce it, and for whom. Read each scenario. Who is making the call?</p>
+
+  <div class="card" id="game">
+    <div class="scorebar"><span id="round">Scenario 1 of 10</span><div class="progress"><div id="bar"></div></div><span id="score">Score: 0</span></div>
+    <div class="muted small" id="place"></div>
+    <div class="scenario" id="text"></div>
+
+    <div class="q-label">1. Which economic system is this?</div>
+    <div class="choices" data-q="sys">
+      <button data-v="traditional">Traditional</button><button data-v="command">Command</button><button data-v="market">Market</button><button data-v="mixed">Mixed</button>
+    </div>
+    <div class="q-label">2. Which economic question is being answered?</div>
+    <div class="choices" data-q="ques">
+      <button data-v="what">WHAT to produce?</button><button data-v="how">HOW to produce?</button><button data-v="whom">FOR WHOM?</button>
+    </div>
+    <div>
+      <button id="check" disabled>Check</button>
+      <button id="hintBtn" class="ghost">Hint</button>
+      <button id="next" style="display:none">Next</button>
+    </div>
+    <p class="hint" id="hint" hidden>Look for <strong>who</strong> makes the choice: custom and the past (traditional), the government (command), buyers and sellers through prices (market), or markets for most things plus some government rules (mixed).</p>
+    <div id="feedback" aria-live="polite"></div>
+
+    <div class="key">
+      <div><strong>Traditional</strong>Custom and the past decide</div>
+      <div><strong>Command</strong>The government decides</div>
+      <div><strong>Market</strong>Buyers and sellers decide through prices</div>
+      <div><strong>Mixed</strong>Markets decide most things; government decides some</div>
+    </div>
+  </div>
+
+  <div class="card" id="bonus" hidden>
+    <span class="stage">Bonus round · A spectrum, not boxes</span>
+    <h2 style="margin:6px 0">Put the countries in order</h2>
+    <p class="muted" style="margin-top:0">Tap the countries from <strong>more government</strong> to <strong>more market</strong>. Tap a filled spot to undo it.</p>
+    <div class="choices" id="pool"></div>
+    <div class="spectrum">
+      <div class="track" id="track"></div>
+      <div class="grad"></div>
+      <div class="ends"><span>← More government (command)</span><span>More market →</span></div>
+    </div>
+    <button id="checkSpec" disabled>Check order</button>
+    <button id="toScore" style="display:none">See my score</button>
+    <div id="specFeedback" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Decision made!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <p class="small muted"><strong>Say it:</strong> The U.S. is a mixed economy because ____ and ____.</p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/economics/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script>
+const SCEN = [
+  { p: "A fishing village", t: "A girl learns to weave nets because her mother and grandmother did.", s: "traditional", q: "how", why: "Custom decides who does the work and how it is done." },
+  { p: "A farming community", t: "Families grow the same crops their families have grown for 200 years.", s: "traditional", q: "what", why: "The past decides what gets produced." },
+  { p: "A herding community", t: "The oldest members get the first share of meat after a hunt, as always.", s: "traditional", q: "whom", why: "Custom decides who gets the goods." },
+  { p: "A country with a central plan", t: "The government orders factories to make 2 million tractors this year.", s: "command", q: "what", why: "The government decides what to produce." },
+  { p: "A country with a central plan", t: "Government officials assign each graduate to a job at a state factory.", s: "command", q: "how", why: "The government decides who does the work, which is part of how things are produced." },
+  { p: "A country with a central plan", t: "The government decides how many apartments each family may have.", s: "command", q: "whom", why: "The government decides who gets the goods." },
+  { p: "North Korea", t: "Stores sell only the goods the government chose to make.", s: "command", q: "what", why: "The government, not buyers, decides what gets made." },
+  { p: "A pure market", t: "Concert ticket prices jump because thousands of fans want seats.", s: "market", q: "whom", why: "Prices decide who gets the tickets: the people willing and able to pay." },
+  { p: "A pure market", t: "A company stops making flip phones because almost no one buys them.", s: "market", q: "what", why: "Buyers' choices told the seller what to stop producing." },
+  { p: "A pure market", t: "A bakery buys a robot mixer to make bread faster and cheaper than rivals.", s: "market", q: "how", why: "The business chose how to produce to compete for buyers." },
+  { p: "A pure market", t: "Shoppers buy so many oat-milk lattes that coffee shops add them to every menu.", s: "market", q: "what", why: "Buyers and sellers, through prices and sales, decide what is made." },
+  { p: "The United States", t: "Most businesses are private, but the government checks that food is safe.", s: "mixed", q: "how", why: "Markets run most businesses, but the government sets rules on how food is made." },
+  { p: "The United States", t: "Toy companies choose what toys to sell, but the government bans toys with lead paint.", s: "mixed", q: "what", why: "Businesses decide most of what is made, but the government rules out some products." },
+  { p: "The United States", t: "Private companies build most cars, but the government builds the highways.", s: "mixed", q: "what", why: "Markets decide most products; government provides some, like roads." },
+  { p: "France", t: "People buy their own phones and clothes, and the government pays for most health care.", s: "mixed", q: "whom", why: "Markets decide most goods; the government decides who gets some services." },
+  { p: "The United States", t: "Families pick where to shop, and every child can attend a free public school.", s: "mixed", q: "whom", why: "Markets handle most goods; the government makes sure everyone gets schooling." },
+  { p: "Corner Slice's town", t: "Corner Slice picks its own prices, but the city requires a health inspection.", s: "mixed", q: "how", why: "The shop makes its own choices, with some government rules. That is mixed." },
+  { p: "A pure market", t: "Sneaker makers raise prices on a limited release, and only some fans can afford them.", s: "market", q: "whom", why: "Price decides who gets the sneakers." },
+];
+const COUNTRIES = ["North Korea", "Cuba", "China", "France", "United States"]; // more government → more market
+const ROUNDS = 10;
+const NAMES = { traditional: "Traditional", command: "Command", market: "Market", mixed: "Mixed" };
+const QN = { what: "WHAT to produce", how: "HOW to produce", whom: "FOR WHOM" };
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+let deck, i, score, pick, bonusPts, order;
+
+function start() {
+  // balance the systems: 2-3 of each
+  const by = (s) => shuffle(SCEN.filter((x) => x.s === s));
+  deck = shuffle([...by("traditional").slice(0, 2), ...by("command").slice(0, 3), ...by("market").slice(0, 2), ...by("mixed").slice(0, 3)]);
+  i = 0; score = 0; bonusPts = 0;
+  $("game").hidden = false; $("bonus").hidden = true; $("done").hidden = true;
+  show();
+}
+function show() {
+  const s = deck[i]; pick = {};
+  $("place").textContent = s.p;
+  $("text").textContent = s.t;
+  $("round").textContent = `Scenario ${i + 1} of ${ROUNDS}`;
+  $("score").textContent = `Score: ${score}`;
+  $("bar").style.width = (i / ROUNDS * 100) + "%";
+  document.querySelectorAll("#game .choices button").forEach((b) => { b.className = ""; b.disabled = false; });
+  $("feedback").innerHTML = ""; $("hint").hidden = true;
+  $("check").style.display = ""; $("check").disabled = true; $("hintBtn").style.display = ""; $("next").style.display = "none";
+}
+document.querySelectorAll("#game .choices").forEach((grp) => grp.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  grp.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on"); pick[grp.dataset.q] = b.dataset.v;
+  $("check").disabled = !(pick.sys && pick.ques);
+}));
+$("hintBtn").onclick = () => { $("hint").hidden = false; };
+$("check").onclick = () => {
+  const s = deck[i], want = { sys: s.s, ques: s.q };
+  let pts = 0;
+  document.querySelectorAll("#game .choices").forEach((grp) => {
+    const q = grp.dataset.q;
+    grp.querySelectorAll("button").forEach((b) => {
+      b.disabled = true; b.classList.remove("on");
+      if (b.dataset.v === want[q]) b.classList.add("right"); else if (pick[q] === b.dataset.v) b.classList.add("wrong");
+    });
+    if (pick[q] === want[q]) pts++;
+  });
+  const ok = pts === 2; if (ok) score++;
+  const head = ok ? "Correct!" : pts === 1 ? "Half right." : "Not quite.";
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${head}</strong> ${NAMES[s.s]} economy, answering <strong>${QN[s.q]}?</strong><br>${s.why}</div>`;
+  $("score").textContent = `Score: ${score}`;
+  $("check").style.display = "none"; $("hintBtn").style.display = "none";
+  $("next").textContent = i + 1 < ROUNDS ? "Next" : "Bonus round";
+  $("next").style.display = ""; $("next").focus();
+};
+$("next").onclick = () => {
+  i++;
+  if (i < ROUNDS) return show();
+  $("bar").style.width = "100%";
+  $("game").hidden = true; $("bonus").hidden = false; startBonus();
+};
+
+function startBonus() {
+  order = [];
+  $("pool").innerHTML = "";
+  shuffle(COUNTRIES).forEach((c) => {
+    const b = document.createElement("button"); b.textContent = c; b.dataset.c = c; $("pool").appendChild(b);
+  });
+  drawTrack();
+  $("checkSpec").style.display = ""; $("checkSpec").disabled = true; $("toScore").style.display = "none"; $("specFeedback").innerHTML = "";
+}
+function drawTrack(result) {
+  $("track").innerHTML = "";
+  for (let k = 0; k < 5; k++) {
+    const d = document.createElement("div");
+    d.className = "slot"; d.dataset.k = k;
+    if (order[k]) { d.textContent = order[k]; d.classList.add("filled"); }
+    else d.innerHTML = `<span class="muted small">${k + 1}</span>`;
+    if (result) d.classList.add(order[k] === COUNTRIES[k] ? "right" : "wrong");
+    $("track").appendChild(d);
+  }
+}
+$("pool").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  order.push(b.dataset.c); b.disabled = true; b.style.display = "none";
+  drawTrack(); $("checkSpec").disabled = order.length < 5;
+});
+$("track").addEventListener("click", (e) => {
+  const d = e.target.closest(".slot"); if (!d || $("checkSpec").style.display === "none") return;
+  const k = +d.dataset.k; if (!order[k]) return;
+  const removed = order.splice(k);
+  removed.forEach((c) => { const b = $("pool").querySelector(`[data-c="${c}"]`); b.disabled = false; b.style.display = ""; });
+  drawTrack(); $("checkSpec").disabled = true;
+});
+$("checkSpec").onclick = () => {
+  bonusPts = order.filter((c, k) => c === COUNTRIES[k]).length;
+  drawTrack(true);
+  const ok = bonusPts === 5;
+  $("specFeedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Perfect order!" : `${bonusPts} of 5 in the right spot.`}</strong> From more government to more market: ${COUNTRIES.join(" → ")}. No country is a pure market, so think of economies as a spectrum, not boxes.</div>`;
+  $("checkSpec").style.display = "none"; $("toScore").style.display = ""; $("toScore").focus();
+};
+$("toScore").onclick = () => {
+  $("bonus").hidden = true; $("done").hidden = false;
+  $("final").textContent = `${score} / ${ROUNDS}`;
+  const bonusTxt = ` Bonus round: ${bonusPts} of 5 countries in place.`;
+  $("finalMsg").textContent = (score >= 8 ? "You know who decides! Try Tough Choices next."
+    : score >= 5 ? "Getting there. Ask: is it custom, the government, prices, or a mix?"
+    : "Keep practicing. Look at your Day 2 notes, then play again.") + bonusTxt;
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>

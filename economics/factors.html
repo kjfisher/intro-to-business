@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock the Shop | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .biz { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+  .biz .ico { font-size: 2.2rem; line-height: 1; }
+  .biz h2 { margin: 0; font-size: 1.3rem; }
+  .tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; margin-bottom: 14px; }
+  .tray:empty::after { content: "All sorted! Press Next."; color: var(--muted); align-self: center; }
+  .chip { background: #fff; color: var(--ink); border: 2px solid var(--line); font-size: .98rem; padding: 8px 12px; }
+  .chip:hover { background: var(--soft); border-color: var(--brand); }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .bins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .bins { grid-template-columns: 1fr 1fr; } }
+  .bin { background: var(--soft); border: 2px solid transparent; border-radius: 10px; padding: 10px; min-height: 130px; cursor: pointer; text-align: left; color: var(--ink); display: block; width: 100%; font-size: 1rem; }
+  .bin:hover, .bin.ready { border-color: var(--brand); background: #e3e9f7; }
+  .bin strong { display: block; color: var(--brand); }
+  .bin .def { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .bin .in { display: flex; flex-direction: column; gap: 4px; }
+  .placed { font-size: .85rem; padding: 3px 8px; border-radius: 6px; background: var(--good-bg); color: var(--good); }
+  .placed.miss { background: var(--bad-bg); color: var(--bad); }
+  .stage { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .pc .scenario { min-height: 3.2em; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Game · Day 1</span>
+  <h1>Stock the Shop</h1>
+  <p class="lead">Warm up with producers and consumers. Then sort what each business needs into the 4 factors of production.</p>
+
+  <!-- Part 1: producer or consumer -->
+  <div class="card pc" id="part1">
+    <div class="scorebar"><span class="stage">Part 1 · Producer or consumer?</span><div class="progress"><div id="bar1"></div></div><span id="score1">Score: 0</span></div>
+    <div class="muted small" id="pcCount"></div>
+    <div class="scenario" id="pcText"></div>
+    <div class="choices" id="pcChoices">
+      <button data-v="producer">Producer</button><button data-v="consumer">Consumer</button><button data-v="both">Both</button>
+    </div>
+    <div id="pcFeedback" aria-live="polite"></div>
+    <button id="pcNext" style="display:none">Next</button>
+    <p class="hint">Producer = makes or provides goods and services. Consumer = buys and uses them.</p>
+  </div>
+
+  <!-- Part 2: factors sort -->
+  <div class="card" id="part2" hidden>
+    <div class="scorebar"><span class="stage" id="stage2">Part 2 · Business 1 of 3</span><div class="progress"><div id="bar2"></div></div><span id="score2">Score: 0</span></div>
+    <div class="biz"><span class="ico" id="bizIco"></span><div><h2 id="bizName"></h2><div class="muted small" id="bizDesc"></div></div></div>
+    <p class="small muted" style="margin:0 0 6px"><strong>Tap a resource</strong>, then tap the factor it belongs to.</p>
+    <div class="tray" id="tray"></div>
+    <div class="bins" id="bins">
+      <button class="bin" data-f="land"><strong>Land</strong><span class="def">Nature: natural resources</span><span class="in"></span></button>
+      <button class="bin" data-f="labor"><strong>Labor</strong><span class="def">People's work</span><span class="in"></span></button>
+      <button class="bin" data-f="capital"><strong>Capital</strong><span class="def">Tools made by people</span><span class="in"></span></button>
+      <button class="bin" data-f="entre"><strong>Entrepreneurship</strong><span class="def">The risk-taker who brings it together</span><span class="in"></span></button>
+    </div>
+    <div id="fFeedback" aria-live="polite"></div>
+    <button id="fNext" style="display:none">Next business</button>
+  </div>
+
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Shop stocked!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <p class="small muted"><strong>Say it:</strong> ____ is (land / labor / capital / entrepreneurship) because ____.</p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/economics/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script>
+const PC = [
+  { t: "Corner Slice bakes and sells pizza.", a: "producer", why: "A business that makes a good is a producer." },
+  { t: "You buy a slice at Corner Slice after school.", a: "consumer", why: "You are buying and using a good, so you are a consumer." },
+  { t: "A dentist cleans patients' teeth.", a: "producer", why: "The dentist provides a service, so she is a producer." },
+  { t: "Your family pays for a streaming service.", a: "consumer", why: "Your family buys and uses a service, so they are consumers." },
+  { t: "Jordan works at a car wash and buys lunch with his pay.", a: "both", why: "Jordan provides a service at work (producer) and buys lunch (consumer). He is both." },
+  { t: "A farmer grows corn and sells it to a cereal company.", a: "producer", why: "The farmer makes a good and sells it, so she is a producer." },
+  { t: "Maya babysits on weekends and spends the money on concert tickets.", a: "both", why: "Babysitting is a service she provides (producer); buying tickets makes her a consumer. Both!" },
+  { t: "A student downloads a new game app.", a: "consumer", why: "The student is buying and using the app, so he is a consumer." },
+  { t: "An Etsy seller makes and sells handmade earrings.", a: "producer", why: "She makes and sells a good, so she is a producer." },
+  { t: "A bus driver takes riders across town.", a: "producer", why: "Driving riders is a service, so the driver is a producer." },
+  { t: "Corner Slice buys 50 pounds of cheese and sells pizzas all day.", a: "both", why: "The shop buys cheese from a supplier (consumer) and makes pizza (producer)." },
+];
+const BIZ = [
+  { n: "Corner Slice", ico: "🍕", d: "A pizza shop near school.", items: [
+    ["Wheat for the dough", "land", "Wheat grows from the soil. It comes from nature."],
+    ["Water for the dough", "land", "Water is a natural resource."],
+    ["The pizza oven", "capital", "An oven is a tool made by people to make pizza."],
+    ["The delivery van", "capital", "The van is a tool made by people that helps the shop do business."],
+    ["Cooks who make the pizza", "labor", "Cooks do work, so they are labor."],
+    ["A cashier taking orders", "labor", "The cashier's work is labor."],
+    ["Maria, who opened the shop with her savings", "entre", "Maria took the risk and brought everything together."],
+    ["The cash register", "capital", "A register is a tool made by people."],
+  ]},
+  { n: "Green Acres Farm", ico: "🌽", d: "A family farm that grows corn and sells it.", items: [
+    ["The farm's soil", "land", "Soil is a natural resource."],
+    ["Rain and well water", "land", "Water comes from nature."],
+    ["A tractor", "capital", "A tractor is a tool made by people."],
+    ["Workers who pick the corn", "labor", "Picking corn is work done by people."],
+    ["Corn seeds", "land", "Seeds come from plants in nature."],
+    ["The barn and grain bins", "capital", "Buildings made by people to help produce are capital."],
+    ["The owner who borrows money to buy more land", "entre", "She takes the risk to grow the business."],
+    ["A truck driver who hauls the corn", "labor", "Driving is work done by a person."],
+  ]},
+  { n: "FixIt Phone Repair", ico: "📱", d: "A shop that repairs cracked phones.", items: [
+    ["A repair technician", "labor", "The technician's work is labor."],
+    ["Small screwdrivers and tools", "capital", "Tools made by people are capital."],
+    ["A computer to track orders", "capital", "A computer is a tool made by people."],
+    ["The land the shop sits on", "land", "The ground itself is a natural resource."],
+    ["Andre, who quit his job to open the shop", "entre", "Andre took the risk to start the business."],
+    ["A worker at the front desk", "labor", "Greeting customers is work, so it is labor."],
+    ["The workbench", "capital", "A workbench is made by people to help do the job."],
+    ["Sand used to make the glass screens", "land", "Sand is a natural resource from the earth."],
+  ]},
+  { n: "Lakeside Landscaping", ico: "🌳", d: "A company that mows lawns and plants gardens.", items: [
+    ["Lawn mowers", "capital", "Mowers are tools made by people."],
+    ["Crew members who mow and plant", "labor", "Mowing and planting is people's work."],
+    ["Trees and plants from a nursery's fields", "land", "Plants grow from nature."],
+    ["Topsoil and mulch", "land", "Soil is a natural resource."],
+    ["The work trailer", "capital", "A trailer is a tool made by people."],
+    ["Sam, who bought the first mower and hired the crew", "entre", "Sam took the risk and brought the pieces together."],
+    ["A scheduler who books jobs", "labor", "Booking jobs is work done by a person."],
+    ["Leaf blowers", "capital", "Leaf blowers are tools made by people."],
+  ]},
+  { n: "Sweet Spot Bakery", ico: "🧁", d: "A bakery that sells cupcakes and bread.", items: [
+    ["Sugar from sugar cane", "land", "Sugar cane grows in nature."],
+    ["Eggs from the farm", "land", "Eggs are a natural resource from animals."],
+    ["Mixers and baking pans", "capital", "These tools are made by people."],
+    ["Bakers who decorate cupcakes", "labor", "Baking and decorating is people's work."],
+    ["The display case", "capital", "A display case is made by people to help sell."],
+    ["Tasha, who used her savings to open a second bakery", "entre", "Tasha took the risk to expand."],
+    ["A delivery driver", "labor", "Driving deliveries is work done by a person."],
+    ["The ovens", "capital", "Ovens are tools made by people."],
+  ]},
+];
+const NAMES = { land: "Land", labor: "Labor", capital: "Capital", entre: "Entrepreneurship" };
+const PC_ROUNDS = 6, BIZ_ROUNDS = 3;
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+let pcDeck, pcI, score1, bizDeck, bizI, score2, total2, sel = null, left = 0;
+
+function start() {
+  pcDeck = shuffle(PC).slice(0, PC_ROUNDS); pcI = 0; score1 = 0;
+  bizDeck = shuffle(BIZ).slice(0, BIZ_ROUNDS); bizI = 0; score2 = 0; total2 = 0;
+  $("part1").hidden = false; $("part2").hidden = true; $("done").hidden = true;
+  showPC();
+}
+function showPC() {
+  const q = pcDeck[pcI];
+  $("pcCount").textContent = `Question ${pcI + 1} of ${PC_ROUNDS}`;
+  $("pcText").textContent = q.t;
+  $("score1").textContent = `Score: ${score1}`;
+  $("bar1").style.width = (pcI / PC_ROUNDS * 100) + "%";
+  $("pcChoices").querySelectorAll("button").forEach((b) => { b.className = ""; b.disabled = false; });
+  $("pcFeedback").innerHTML = ""; $("pcNext").style.display = "none";
+}
+$("pcChoices").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const q = pcDeck[pcI], ok = b.dataset.v === q.a;
+  if (ok) score1++;
+  $("pcChoices").querySelectorAll("button").forEach((x) => {
+    x.disabled = true;
+    if (x.dataset.v === q.a) x.classList.add("right"); else if (x === b) x.classList.add("wrong");
+  });
+  $("pcFeedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${q.why}</div>`;
+  $("score1").textContent = `Score: ${score1}`;
+  $("pcNext").textContent = pcI + 1 < PC_ROUNDS ? "Next" : "On to Part 2";
+  $("pcNext").style.display = ""; $("pcNext").focus();
+});
+$("pcNext").onclick = () => {
+  pcI++;
+  if (pcI < PC_ROUNDS) return showPC();
+  $("bar1").style.width = "100%";
+  $("part1").hidden = true; $("part2").hidden = false; showBiz();
+};
+
+function showBiz() {
+  const b = bizDeck[bizI];
+  $("stage2").textContent = `Part 2 · Business ${bizI + 1} of ${BIZ_ROUNDS}`;
+  $("bizIco").textContent = b.ico; $("bizName").textContent = b.n; $("bizDesc").textContent = b.d;
+  $("bar2").style.width = (bizI / BIZ_ROUNDS * 100) + "%";
+  $("score2").textContent = `Score: ${score2}`;
+  const tray = $("tray"); tray.innerHTML = "";
+  shuffle(b.items).forEach(([t, f, why]) => {
+    const c = document.createElement("button");
+    c.className = "chip"; c.textContent = t; c.dataset.f = f; c.dataset.why = why; c.dataset.t = t;
+    tray.appendChild(c);
+  });
+  left = b.items.length; sel = null;
+  document.querySelectorAll(".bin .in").forEach((x) => (x.innerHTML = ""));
+  document.querySelectorAll(".bin").forEach((x) => x.classList.remove("ready"));
+  $("fFeedback").innerHTML = ""; $("fNext").style.display = "none";
+}
+$("tray").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  if (sel) sel.classList.remove("on");
+  sel = sel === c ? null : c;
+  if (sel) sel.classList.add("on");
+  document.querySelectorAll(".bin").forEach((x) => x.classList.toggle("ready", !!sel));
+});
+document.querySelectorAll(".bin").forEach((bin) => bin.addEventListener("click", () => {
+  if (!sel) { $("fFeedback").innerHTML = `<div class="feedback bad">Tap a resource first, then tap a factor.</div>`; return; }
+  const want = sel.dataset.f, got = bin.dataset.f, ok = want === got;
+  total2++; if (ok) score2++;
+  const tag = document.createElement("span");
+  tag.className = "placed" + (ok ? "" : " miss");
+  tag.textContent = (ok ? "✓ " : "✗ ") + sel.dataset.t;
+  // always file the item in the CORRECT bin so the finished board is a study guide
+  document.querySelector(`.bin[data-f="${want}"] .in`).appendChild(tag);
+  $("fFeedback").innerHTML = ok
+    ? `<div class="feedback good"><strong>Correct!</strong> ${sel.dataset.t}: ${NAMES[want]}. ${sel.dataset.why}</div>`
+    : `<div class="feedback bad"><strong>Not quite.</strong> ${sel.dataset.t} is <strong>${NAMES[want]}</strong>, not ${NAMES[got]}. ${sel.dataset.why}</div>`;
+  sel.remove(); sel = null; left--;
+  document.querySelectorAll(".bin").forEach((x) => x.classList.remove("ready"));
+  $("score2").textContent = `Score: ${score2}`;
+  if (left === 0) {
+    $("fNext").textContent = bizI + 1 < BIZ_ROUNDS ? "Next business" : "See my score";
+    $("fNext").style.display = ""; $("fNext").focus();
+  }
+}));
+$("fNext").onclick = () => {
+  bizI++;
+  if (bizI < BIZ_ROUNDS) return showBiz();
+  $("bar2").style.width = "100%";
+  $("part2").hidden = true; $("done").hidden = false;
+  const s = score1 + score2, t = PC_ROUNDS + total2, pct = s / t;
+  $("final").textContent = `${s} / ${t}`;
+  $("finalMsg").textContent = pct >= 0.85 ? "Great job! You know your factors. Try Who Decides? next."
+    : pct >= 0.6 ? "Getting there. Remember: land = nature, labor = people's work, capital = tools made by people, entrepreneurship = the risk-taker."
+    : "Keep practicing. Look at your Day 1 notes, then play again.";
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>

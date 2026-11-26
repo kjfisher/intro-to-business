@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Detective | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/case-study.css">
+<style>
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+  .casecard { text-align: left; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 14px; font-size: 1rem; }
+  .casecard:hover { border-color: var(--brand); background: var(--soft); }
+  .casecard.on { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .casecard .lt { font-weight: 800; font-size: .8rem; letter-spacing: .05em; opacity: .75; display: block; }
+  .casecard .nm { font-weight: 700; display: block; margin: 2px 0 4px; }
+  .casecard .ds { font-size: .88rem; opacity: .85; }
+  .steps6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; font-size: .9rem; }
+  @media (max-width: 600px) { .steps6 { grid-template-columns: 1fr 1fr; } }
+  .steps6 div { background: var(--soft); border-radius: 8px; padding: 8px 10px; }
+  .steps6 strong { color: var(--brand); display: block; }
+  #newCurve { transition: transform .5s ease; }
+  .lbl { font: 700 15px system-ui, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .axis { font: 14px system-ui, sans-serif; fill: #1c2333; }
+  .sk-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Case study · Day 6</span>
+  <h1>Price Detective</h1>
+  <p class="lead">Why did the price change? Use supply and demand to crack each case.</p>
+
+  <div class="card" id="pick">
+    <h2 style="margin-top:0">Pick your case files</h2>
+    <p class="muted" style="margin:0">Choose <strong>3 cases</strong> (or more). Cases A to D match the paper case files.</p>
+    <div class="board" id="board"></div>
+    <button id="openCases" disabled>Open my cases</button>
+    <span class="small muted" id="pickCount" style="margin-left:8px"></span>
+    <h3 style="margin-top:22px">Detective steps</h3>
+    <div class="steps6">
+      <div><strong>1. What happened?</strong>Find the event in the story.</div>
+      <div><strong>2. Who changed?</strong>Buyers = demand. Sellers = supply.</div>
+      <div><strong>3. Which way?</strong>More = shift right. Less = shift left.</div>
+      <div><strong>4. Sketch it</strong>Draw the shift on a graph.</div>
+      <div><strong>5. What happens?</strong>New price and quantity: up or down?</div>
+      <div><strong>6. Explain</strong>Claim, evidence, reasoning.</div>
+    </div>
+  </div>
+
+  <div id="cs"></div>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script src="/assets/case-study.js"></script>
+<script>
+// c: which curve shifts, d: direction, p/q: result. Sentences tagged "e" are the event (clue).
+const CASES = [
+  { id: "A", n: "Concert tickets", ds: "A pop star announces a tour.", good: "concert tickets",
+    paras: [["A pop star announces a 10-city tour.", ["e", "Millions of fans try to buy tickets the first morning."], ["seats", "The arenas have the same number of seats as always."]]],
+    c: "D", d: "R", p: "up", q: "up", qFixed: true,
+    why: "Millions more buyers want tickets. That is a change for buyers, so demand shifts right." },
+  { id: "B", n: "Coffee after a drought", ds: "Farms harvest fewer beans.", good: "coffee",
+    paras: [[["e", "A long drought hits the countries that grow most of the world's coffee beans."], ["e2", "Farms harvest far fewer beans than last year."]]],
+    c: "S", d: "L", p: "up", q: "down",
+    why: "The drought hurts the sellers (farms). They have fewer beans to sell at every price, so supply shifts left." },
+  { id: "C", n: "Electric car batteries", ds: "New factories and technology.", good: "electric car batteries",
+    paras: [[["e", "New factories and better technology make it much cheaper to build electric car batteries."], ["e2", "Companies can make many more at every price."]]],
+    c: "S", d: "R", p: "down", q: "up",
+    why: "Better technology lowers sellers' costs. They can make more at every price, so supply shifts right." },
+  { id: "D", n: "School hoodies in June", ds: "300 hoodies, and summer is here.", good: "school hoodies",
+    paras: [["The school store still has 300 hoodies with this year's logo.", ["e", "Students are leaving for summer and nobody wants a hoodie in June."]]],
+    c: "D", d: "L", p: "down", q: "down",
+    why: "Buyers want fewer hoodies in warm weather. That is a change for buyers, so demand shifts left. (The 300 hoodies are the surplus that pushes the price down.)" },
+  { id: "E", n: "Eggs and bird flu", ds: "Farms lose millions of hens.", good: "eggs",
+    paras: [["Shoppers buy eggs every week, just like always.", ["e", "Then bird flu spreads through chicken farms, and farmers lose millions of egg-laying hens."], ["e2", "Stores get fewer cartons in each delivery."]]],
+    c: "S", d: "L", p: "up", q: "down",
+    why: "Farmers (sellers) have fewer hens, so they can sell fewer eggs at every price. Supply shifts left. Shoppers did not change." },
+  { id: "F", n: "The viral water bottle", ds: "A video gets 40 million views.", good: "the water bottle",
+    paras: [["A company has sold the same water bottle for years.", ["e", "Then a video of the bottle surviving a car fire gets 40 million views."], ["e2", "Teens across the country add it to their wish lists."], "The factory makes the same number each week."]],
+    c: "D", d: "R", p: "up", q: "up",
+    why: "Tastes and trends changed for buyers. More people want the bottle at every price, so demand shifts right." },
+  { id: "G", n: "Gyms in February", ds: "New Year's resolutions fade.", good: "gym memberships",
+    paras: [["Every January, gyms fill up with people keeping their New Year's resolutions.", ["e", "By February, many of them give up and stop wanting a membership."], "The gyms have the same equipment and staff."]],
+    c: "D", d: "L", p: "down", q: "down",
+    why: "Buyers' wants changed. Fewer people want memberships at every price, so demand shifts left." },
+];
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let chosen = new Set(store.get("pd:last") || []);
+
+CASES.forEach((c) => {
+  const b = document.createElement("button");
+  b.className = "casecard" + (chosen.has(c.id) ? " on" : "");
+  b.innerHTML = `<span class="lt">CASE ${c.id}</span><span class="nm">${c.n}</span><span class="ds">${c.ds}</span>`;
+  b.onclick = () => { chosen.has(c.id) ? chosen.delete(c.id) : chosen.add(c.id); b.classList.toggle("on"); upd(); };
+  $("board").appendChild(b);
+});
+function upd() { $("openCases").disabled = chosen.size < 3; $("pickCount").textContent = chosen.size < 3 ? `${chosen.size} picked. Pick ${3 - chosen.size} more.` : `${chosen.size} cases picked.`; }
+upd();
+
+/* ---------- the "sketch it" graph ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const X = (q) => 60 + q * 31, Y = (p) => 300 - p * 25.5;
+function sketchStep(cs) {
+  return {
+    type: "custom", kicker: `Case ${cs.id} · Steps 2-4: Who changed? Which way? Sketch it.`,
+    q: "Pick the curve that moves, then shift it the right way.",
+    help: "Buyers changed = demand. Sellers changed = supply. More = right. Less = left.",
+    story: storyOf(cs),
+    render(body, api) {
+      let curve = api.saved ? api.saved.curve : null, off = api.saved ? api.saved.off : 0;
+      body.innerHTML = `
+        <div class="q-label">Which curve moves?</div>
+        <div class="choices" id="skC"><button data-v="D">Demand (buyers)</button><button data-v="S">Supply (sellers)</button></div>
+        <div class="q-label">Shift it</div>
+        <div class="sk-row"><button class="ghost" id="skL" disabled>◀ Shift left (less)</button><button class="ghost" id="skR" disabled>Shift right (more) ▶</button></div>
+        <svg class="graph" id="skG" viewBox="0 0 460 340" role="img" aria-label="Supply and demand graph" style="max-width:460px"></svg>
+        <p class="small muted" style="margin:4px 0 8px">Blue = demand (D). Red = supply (S). Dashed = before.</p>
+        <button id="skCheck" disabled>Check my sketch</button>`;
+      const svg = body.querySelector("#skG");
+      const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
+      const line = (kind, shift, attrs, parent) => {
+        const a = kind === "D" ? [1 + shift, 9, 9.6 + shift, 0.4] : [1 + shift, 1, 9.6 + shift, 9.6];
+        return el("line", Object.assign({ x1: X(a[0]), y1: Y(a[1]), x2: X(a[2]), y2: Y(a[3]), stroke: kind === "D" ? "#1f5f99" : "#c8553d", "stroke-width": 4, "stroke-linecap": "round" }, attrs || {}), parent);
+      };
+      const label = (t, q, p, color, parent) => { const e = el("text", { x: X(q), y: Y(p), fill: color, class: "lbl" }, parent); e.textContent = t; };
+      const point = (q, p, color, pl, ql) => {
+        el("line", { x1: X(0), y1: Y(p), x2: X(q), y2: Y(p), stroke: color, "stroke-dasharray": "4 4", "stroke-width": 1.5 });
+        el("line", { x1: X(q), y1: Y(0), x2: X(q), y2: Y(p), stroke: color, "stroke-dasharray": "4 4", "stroke-width": 1.5 });
+        el("circle", { cx: X(q), cy: Y(p), r: 7, fill: color });
+        const a = el("text", { x: X(0) - 8, y: Y(p) + 5, "text-anchor": "end", fill: color, class: "lbl" }); a.textContent = pl;
+        const b = el("text", { x: X(q), y: Y(0) + 20, "text-anchor": "middle", fill: color, class: "lbl" }); b.textContent = ql;
+      };
+      function draw(result) {
+        svg.innerHTML = "";
+        el("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(11), stroke: "#1c2333", "stroke-width": 2.5 });
+        el("line", { x1: X(0), y1: Y(0), x2: X(11), y2: Y(0), stroke: "#1c2333", "stroke-width": 2.5 });
+        const a = el("text", { x: 22, y: Y(5.5), class: "axis", transform: `rotate(-90 22 ${Y(5.5)})`, "text-anchor": "middle" }); a.textContent = "Price";
+        const b = el("text", { x: X(5.5), y: 334, class: "axis", "text-anchor": "middle" }); b.textContent = "Quantity";
+        ["D", "S"].forEach((k) => {
+          const col = k === "D" ? "#1f5f99" : "#c8553d", ly = k === "D" ? 0.5 : 9.9;
+          if (k === curve && off !== 0) {
+            line(k, 0, { "stroke-dasharray": "8 7", "stroke-width": 3, opacity: 0.5 });
+            const g = el("g", { id: "newCurve" }); line(k, off, {}, g); label(k + "2", 9.75 + off, ly, col, g);
+          } else { line(k, 0, k === curve || !curve ? {} : { opacity: 0.45 }); label(k, 9.75, ly, col); }
+        });
+        if (result) {
+          point(5, 5, "#8a939c", "P1", "Q1");
+          if (off !== 0) {
+            const q2 = (10 + off) / 2, p2 = curve === "D" ? (10 + off) / 2 : (10 - off) / 2;
+            point(q2, p2, "#1c2333", "P2", "Q2");
+          }
+        } else el("circle", { cx: X(5), cy: Y(5), r: 7, fill: "#1c2333" });
+      }
+      const btnC = body.querySelector("#skC"), L = body.querySelector("#skL"), R = body.querySelector("#skR"), chk = body.querySelector("#skCheck");
+      function sync() {
+        btnC.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === curve));
+        L.disabled = R.disabled = !curve; chk.disabled = !curve || off === 0;
+        draw(false);
+      }
+      btnC.onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; curve = b.dataset.v; off = 0; sync(); };
+      L.onclick = () => { off = -2; sync(); };
+      R.onclick = () => { off = 2; sync(); };
+      function reveal(a) {
+        btnC.querySelectorAll("button").forEach((b) => { b.disabled = true; b.classList.remove("on"); if (b.dataset.v === cs.c) b.classList.add("right"); else if (b.dataset.v === a.curve) b.classList.add("wrong"); });
+        L.disabled = R.disabled = true; chk.remove();
+        // show the correct sketch
+        curve = cs.c; off = cs.d === "R" ? 2 : -2; draw(true);
+        const nm = { D: "Demand", S: "Supply" }[cs.c], dir = cs.d === "R" ? "RIGHT" : "LEFT";
+        const head = a.pts[0] === 2 ? "Nice sketch!" : a.pts[0] === 1 ? "Half right." : "Not quite.";
+        api.feedback(`<strong>${head}</strong> ${nm} shifts ${dir}. ${cs.why} The graph now shows the correct shift.`, a.pts[0] === 2);
+        api.complete(a);
+      }
+      chk.onclick = () => {
+        const dir = off > 0 ? "R" : "L";
+        const pts = (curve === cs.c ? 1 : 0) + (curve === cs.c && dir === cs.d ? 1 : 0);
+        reveal({ curve, off, pts: [pts, 2] });
+      };
+      if (api.saved) reveal(api.saved); else sync();
+    },
+    summary(a) {
+      const nm = { D: "Demand", S: "Supply" };
+      return [{ q: `Case ${cs.id}: Which curve shifts, and which way?`, a: `${nm[a.curve]} shifts ${a.off > 0 ? "right" : "left"}`, ok: a.pts[0] === 2 }];
+    },
+  };
+}
+function storyOf(cs) { return { id: cs.id, title: `Case ${cs.id}: ${cs.n}`, paras: cs.paras }; }
+function stepsFor(cs) {
+  const story = storyOf(cs);
+  const qOpts = cs.qFixed
+    ? [{ t: "↑ Up", ok: true, fb: "On a normal graph, quantity rises." }, { t: "↓ Down" }, { t: "About the same (seats are fixed)", ok: true, fb: "The arenas have the same seats, so quantity can't grow much. Most of the change shows up in price." }]
+    : [{ t: "↑ Up", ok: cs.q === "up" }, { t: "↓ Down", ok: cs.q === "down" }];
+  return [
+    { type: "clue", story, sumQ: `Case ${cs.id}: What happened? (the event)`, kicker: `Case ${cs.id} · Step 1: What happened?`,
+      q: "Tap the sentence that tells the <strong>event</strong> that changed this market.",
+      answers: cs.paras.flat().filter((s) => Array.isArray(s) && s[0].startsWith("e")).map((s) => s[0]),
+      why: "That event is what changed buyers or sellers." },
+    sketchStep(cs),
+    { type: "mc", story, sumPrefix: `Case ${cs.id}: `, kicker: `Case ${cs.id} · Step 5: What happens?`,
+      q: "Look at the new equilibrium (P2, Q2). What happens to price and quantity?",
+      parts: [
+        { q: `Price of ${cs.good}`, options: [{ t: "↑ Up", ok: cs.p === "up" }, { t: "↓ Down", ok: cs.p === "down" }] },
+        { q: "Quantity bought and sold", options: qOpts },
+      ],
+      why: `${cs.c === "D" ? "Demand" : "Supply"} shifted ${cs.d === "R" ? "right" : "left"}, so price goes ${cs.p}${cs.qFixed ? "." : ` and quantity goes ${cs.q}.`}` },
+    { type: "write", story, kicker: `Case ${cs.id} · Step 6: Explain`, sumQ: `Case ${cs.id}: Claim, evidence, reasoning`,
+      q: "Explain the price change with a claim, evidence, and reasoning.",
+      frame: `<strong>Claim:</strong> The price of ${cs.good} went ____.<br><strong>Evidence:</strong> The case says "____."<br><strong>Reasoning:</strong> This affects ____ (buyers / sellers), so ____ (demand / supply) shifts ____. Price goes ____ and quantity goes ____.`,
+      starter: `Claim: The price of ${cs.good} went ____. Evidence: The case says "". Reasoning: This affects ____, so ____ shifts ____. Price goes ____ and quantity goes ____.`,
+      min: 25,
+      checks: [
+        { label: "Says the price went up or down", test: CaseStudy.has.any(["up", "down", "rise", "rose", "fell", "fall", "higher", "lower", "increase", "decrease"]) },
+        { label: "Quotes evidence from the case", test: CaseStudy.has.quote },
+        { label: "Names demand or supply", test: CaseStudy.has.any(["demand", "supply"]) },
+      ] },
+  ];
+}
+
+$("openCases").onclick = () => {
+  const ids = CASES.filter((c) => chosen.has(c.id)).map((c) => c.id);
+  store.set("pd:last", ids);
+  const picked = CASES.filter((c) => chosen.has(c.id));
+  $("pick").hidden = true;
+  CaseStudy.run({
+    id: "u4-price-detective-" + ids.join(""),
+    title: "Price Detective",
+    kicker: "Unit 4 · Case study · Cases " + ids.join(", "),
+    story: storyOf(picked[0]),
+    steps: picked.flatMap(stepsFor),
+  }, $("cs"));
+  window.scrollTo(0, 0);
+};
+</script>
+</body>
+</html>

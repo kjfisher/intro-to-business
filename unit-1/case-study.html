@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Slice Goes Digital | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/case-study.css">
+<style>
+  .calc { background: var(--soft); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .calc h3 { margin: 0 0 6px; font-size: 1rem; }
+  .calc input[type=range] { width: 100%; accent-color: var(--brand); }
+  .calc .out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+  .calc .out div { background: #fff; border-radius: 8px; padding: 6px; font-size: .82rem; color: var(--muted); }
+  .calc .out strong { display: block; font-size: 1.15rem; color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/" aria-current="page">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Case study · Day 6</span>
+  <h1>Corner Slice Goes Digital</h1>
+  <p class="lead">Sales are down 15%. Which trends are hitting Corner Slice, and what should Maria and Dev do first?</p>
+  <div id="cs"></div>
+</main>
+<footer>Intro to Business | Unit 1</footer>
+<script src="/assets/case-study.js"></script>
+<script>
+const has = CaseStudy.has;
+const money = (n) => "$" + n.toLocaleString();
+
+CaseStudy.run({
+  id: "u1-corner-slice-digital",
+  title: "Case Study: Corner Slice Goes Digital",
+  kicker: "Unit 1 · Day 6 · Business trends",
+  story: {
+    title: "Corner Slice Goes Digital",
+    paras: [
+      ["Maria and Dev opened Corner Slice LLC three years ago.", ["sales", "Business was good, but this year sales dropped 15%."], ["phones", "They noticed that most teens at the high school order food on their phones."], ["chain", "A national pizza chain down the street has its own app, a points program, and pizza ready in 10 minutes."]],
+      [["dev", "Dev wants to join two delivery apps."], ["fee", "The apps would bring new customers, but each app keeps 25% of every order."], ["maria", "Maria wants to build a simple online ordering page instead and post daily specials on TikTok."]],
+      [["green", "Customers have also asked Corner Slice to stop using plastic bags and foam cups."], ["paper", "Paper packaging costs about 10 cents more per order."]],
+      [["kiosk", "Finally, a company is offering Corner Slice an ordering kiosk for the counter."], ["kiosk2", "It costs $3,000 but could let one cashier work in the kitchen instead."]],
+    ],
+  },
+  steps: [
+    { type: "sort", cols: 2, kicker: "Question 1 · Trends",
+      q: "Which business trends affect Corner Slice? Sort each fact from the case into its trend.",
+      help: "Five trends: e-commerce, social media marketing, automation and AI, remote and flexible work (the gig economy), and sustainability.",
+      bins: [
+        { id: "ecom", label: "E-commerce", def: "Buying and selling online and in apps" },
+        { id: "social", label: "Social media marketing", def: "Reaching customers on TikTok, Instagram, YouTube" },
+        { id: "auto", label: "Automation and AI", def: "Kiosks, robots, and software doing people's tasks" },
+        { id: "gig", label: "Remote and flexible work", def: "The gig economy: app-based delivery and rides" },
+        { id: "green", label: "Sustainability", def: "Less waste, eco-friendly products" },
+      ],
+      items: [
+        { t: "Most teens order food on their phones", bin: "ecom", why: "Ordering food online is e-commerce." },
+        { t: "The chain has its own app and points program", bin: "ecom", why: "Selling through an app is e-commerce." },
+        { t: "Maria wants an online ordering page", bin: "ecom", why: "Taking orders online is e-commerce." },
+        { t: "Maria wants to post daily specials on TikTok", bin: "social", why: "TikTok posts reach customers through social media." },
+        { t: "Dev wants to join two delivery apps", bin: "gig", why: "Delivery apps use gig workers: drivers who pick up jobs in an app." },
+        { t: "Customers want no plastic bags or foam cups", bin: "green", why: "Customers asking for less waste is sustainability." },
+        { t: "Paper packaging costs 10 cents more per order", bin: "green", why: "This is the cost of going green." },
+        { t: "An ordering kiosk could replace a cashier at the counter", bin: "auto", why: "A kiosk doing a cashier's job is automation." },
+      ],
+      done: "Corner Slice is hit by all five trends at once!" },
+
+    { type: "mc", kicker: "Question 2 · Business functions",
+      q: "Which business function is <strong>most</strong> involved in Dev's delivery-app idea?",
+      help: "Production = MAKE it. Marketing = SELL it. Finance = MONEY. Management = PEOPLE and PLANS.",
+      options: [
+        { t: "Production", fb: "Production is about making the pizza. The apps don't change how pizza is made." },
+        { t: "Marketing", ok: true, fb: "The apps are a new way to reach customers and get pizza to them. That is marketing." },
+        { t: "Finance", fb: "Finance is part of it (the apps keep 25%), but the main goal is reaching new customers. That is marketing." },
+        { t: "Management", fb: "Management is about people and plans. The apps are mainly about selling." },
+      ],
+      explain: { q: "Explain your answer.", frame: "<strong>Say it:</strong> Dev's idea is mostly ____ because ____.", starter: "Dev's idea is mostly marketing because ", min: 12 } },
+
+    { type: "mc", kicker: "Question 3 · Opportunity or threat?",
+      q: "Is the national chain's app an opportunity or a threat for Corner Slice?",
+      options: [
+        { t: "Opportunity", fb: "An opportunity is something outside the business that helps it. The chain's app pulls customers away." },
+        { t: "Threat", ok: true, fb: "The chain is outside Corner Slice's control, and its app, points, and 10-minute pizza can steal teens who order on their phones." },
+      ],
+      explain: { q: "Why? Use evidence from the case.", frame: "<strong>Say it:</strong> The chain's app is a ____ because ____.", starter: "The chain's app is a threat because ", min: 12, checks: [{ label: "Uses evidence (a fact or quote from the case)", test: (t) => has.quote(t) || has.any(["app", "points", "10 minutes", "phone", "15%"])(t) }] } },
+
+    { type: "sort", cols: 2, kicker: "Question 4 · Paper packaging",
+      q: "Sort the effects of switching to paper packaging: advantage or disadvantage?",
+      bins: [
+        { id: "adv", label: "Advantage", def: "Good for Corner Slice" },
+        { id: "dis", label: "Disadvantage", def: "Bad for Corner Slice" },
+      ],
+      items: [
+        { t: "Customers asked for it", bin: "adv", why: "Giving customers what they ask for builds loyalty." },
+        { t: "Less plastic and foam waste", bin: "adv", why: "That is the sustainability goal." },
+        { t: "Could win eco-minded customers", bin: "adv", why: "Some buyers choose green businesses." },
+        { t: "Costs about 10 cents more per order", bin: "dis", why: "Higher costs mean less profit." },
+        { t: "Lower profit unless prices go up", bin: "dis", why: "Someone has to pay the extra 10 cents." },
+        { t: "Raising prices could upset price-conscious teens", bin: "dis", why: "If Corner Slice passes on the cost, some teens may go elsewhere." },
+      ] },
+
+    { type: "num", kicker: "Run the numbers · Delivery apps",
+      q: "Dev's plan: the delivery apps keep 25% of every order. Try the calculator, then answer.",
+      pre(el) {
+        el.innerHTML = `<div class="calc"><h3>Delivery app calculator</h3>
+          <label class="small">App orders per week: <strong id="o">40</strong></label><input type="range" id="or" min="0" max="150" step="5" value="40">
+          <label class="small">Average order: <strong id="a">$20</strong></label><input type="range" id="ar" min="10" max="40" step="1" value="20">
+          <div class="out"><div>App sales<strong id="s"></strong></div><div>App keeps 25%<strong id="f"></strong></div><div>Corner Slice keeps<strong id="k"></strong></div></div></div>`;
+        const u = () => { const o = +el.querySelector("#or").value, a = +el.querySelector("#ar").value, s = o * a;
+          el.querySelector("#o").textContent = o; el.querySelector("#a").textContent = money(a);
+          el.querySelector("#s").textContent = money(s); el.querySelector("#f").textContent = money(s * 0.25); el.querySelector("#k").textContent = money(s * 0.75); };
+        el.querySelectorAll("input").forEach((i) => (i.oninput = u)); u();
+      },
+      parts: [
+        { q: "Corner Slice gets <strong>60</strong> app orders a week at <strong>$20</strong> each. How much do the apps keep each week?", answer: 300, prefix: "$", why: "60 × $20 = $1,200 in sales. 25% of $1,200 = $300 for the apps." },
+        { q: "How much would the apps keep in a year (52 weeks)?", answer: 15600, prefix: "$", why: "$300 × 52 weeks = $15,600 a year." },
+      ] },
+
+    { type: "num", kicker: "Run the numbers · The kiosk",
+      q: "The kiosk costs $3,000. Suppose moving the cashier to the kitchen means Corner Slice doesn't have to hire a kitchen helper who would cost $250 a week.",
+      parts: [
+        { q: "How many weeks until the kiosk pays for itself?", answer: 12, suffix: "weeks", why: "$3,000 ÷ $250 a week = 12 weeks." },
+      ] },
+
+    { type: "write", kicker: "Question 5 · The kiosk",
+      q: "Should Corner Slice buy the kiosk? Think about the cost and what happens to the cashier.",
+      frame: "<strong>Say it:</strong> Corner Slice (should / should not) buy the kiosk because ____. The cashier would ____. One risk is ____.",
+      starter: "Corner Slice should ",
+      min: 25,
+      checks: [
+        { label: "Talks about the cost (use a number)", test: has.number },
+        { label: "Talks about the cashier", test: has.any(["cashier", "worker", "employee", "kitchen", "staff"]) },
+      ] },
+
+    { type: "mc", opinion: true, kicker: "Question 6 · Your recommendation",
+      q: "What <strong>one</strong> change should Corner Slice make first?",
+      options: [
+        { t: "Join the two delivery apps (Dev's plan)", fb: "New customers fast, but the apps keep 25% of every order." },
+        { t: "Build an online ordering page and post specials on TikTok (Maria's plan)", fb: "Corner Slice keeps all the money, but it takes work to get people to use it." },
+        { t: "Switch to paper packaging", fb: "Customers asked for it, but it costs about 10 cents more per order." },
+        { t: "Buy the $3,000 ordering kiosk", fb: "It frees up a worker, but it's a big cost when sales are down." },
+      ],
+      explain: { q: "Defend your choice with a claim, evidence, and reasoning.",
+        frame: "<strong>Claim:</strong> Corner Slice should first ____.<br><strong>Evidence:</strong> The case says \"____.\"<br><strong>Reasoning:</strong> This will help because ____. It is better than ____ because ____.",
+        starter: 'Claim: Corner Slice should first . Evidence: The case says "". Reasoning: ',
+        min: 40,
+        checks: [
+          { label: "Quotes evidence from the case", test: has.quote },
+          { label: "Uses a number (15%, 25%, $3,000, 10 cents...)", test: has.number },
+          { label: "Compares it to another option", test: has.any(["better than", "instead of", "rather than", "than"]) },
+        ] } },
+  ],
+}, document.getElementById("cs"));
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brush &amp; Kicks | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/case-study.css">
+<style>
+  .swot-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: .88rem; }
+  .swot-mini div { background: var(--soft); border-radius: 8px; padding: 8px 10px; }
+  .swot-mini strong { display: block; color: var(--brand); margin-bottom: 2px; }
+  .swot-mini ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/" aria-current="page">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Case study · Day 6</span>
+  <h1>Brush &amp; Kicks</h1>
+  <p class="lead">A teen sneaker-cleaning business is blowing up. Build its SWOT, then decide what Jaylen should do next.</p>
+  <div id="cs"></div>
+</main>
+<footer>Intro to Business | Unit 2</footer>
+<script src="/assets/case-study.js"></script>
+<script>
+const has = CaseStudy.has;
+const SWOT_ITEMS = [
+  { t: "One TikTok video got 200,000 views", bin: "S", why: "His videos are something he does well, inside the business." },
+  { t: "A two-week waiting list of customers", bin: "S", why: "Lots of demand for his work is a strength he earned." },
+  { t: "Picks up shoes at school, so it's easy for customers", bin: "S", why: "Convenience is a strength he controls." },
+  { t: "Does everything himself", bin: "W", why: "One person doing every job is an inside problem he controls." },
+  { t: "The garage has no heat, so winter cleaning is slow", bin: "W", why: "His workspace is inside the business." },
+  { t: "Tracks orders in his notes app and lost two orders", bin: "W", why: "Losing orders is an inside problem he can fix." },
+  { t: "A mall sneaker store wants him on Saturdays", bin: "O", why: "It comes from outside, and he can use it." },
+  { t: "The school sneaker club has 60 members", bin: "O", why: "A group of possible customers outside the business." },
+  { t: "The spring dance is in six weeks", bin: "O", why: "An outside event when people want clean shoes." },
+  { t: "A national company launched a $15 mail-in service", bin: "T", why: "A cheaper competitor outside his control." },
+  { t: "The national company has a big ad campaign", bin: "T", why: "He can't control a big company's ads." },
+];
+
+CaseStudy.run({
+  id: "u2-brush-and-kicks",
+  title: "Case Study: Brush & Kicks",
+  kicker: "Unit 2 · Day 6 · SWOT analysis",
+  story: {
+    title: "Brush & Kicks",
+    paras: [
+      [["start", "Jaylen started Brush & Kicks in 10th grade after a friend paid him to save a pair of muddy white sneakers."], ["price", "He charges $25 a pair, picks up shoes at school, and posts before-and-after videos on TikTok."], ["viral", "One video got 200,000 views, and now he has a two-week waiting list."]],
+      [["alone", "Jaylen does everything himself: cleaning, filming, pickups, and answering messages."], ["garage", "He works out of his parents' garage, which has no heat, so winter cleaning is slow."], ["notes", "He keeps track of orders in his notes app and has lost two orders this month."]],
+      [["mall", "A sneaker store at the mall asked if he would clean shoes there on Saturdays for a share of the money."], ["mailin", "A national company also just launched a $15 mail-in cleaning service with a big ad campaign."], ["club", "Meanwhile, the school's sneaker club has 60 members and the spring dance is in six weeks."]],
+    ],
+  },
+  steps: [
+    { type: "sort", cols: 2, kicker: "SWOT analysis",
+      q: "Build the SWOT for Brush & Kicks. Sort each fact.",
+      help: "Strengths and weaknesses are INSIDE the business (he controls them). Opportunities and threats are OUTSIDE (he can't control them).",
+      bins: [
+        { id: "S", label: "Strengths", def: "Inside. Good things he controls." },
+        { id: "W", label: "Weaknesses", def: "Inside. Problems he controls." },
+        { id: "O", label: "Opportunities", def: "Outside. Good things he can use." },
+        { id: "T", label: "Threats", def: "Outside. Dangers he can't control." },
+      ],
+      items: SWOT_ITEMS,
+      done: "Your SWOT is ready. You'll use it for your recommendation." },
+
+    { type: "mc", kicker: "Question 1 · Entrepreneur traits",
+      q: "Which entrepreneur trait does each piece of evidence show?",
+      parts: [
+        { q: "He turned a friend's muddy sneakers into a business.", options: [{ t: "Problem solver", ok: true, fb: "He turned a frustration (ruined sneakers) into a product." }, { t: "Persistent" }, { t: "Good with people" }] },
+        { q: "He does the cleaning, filming, pickups, and messages with no boss telling him to.", options: [{ t: "Risk-taker" }, { t: "Self-motivated", ok: true, fb: "He works hard with no boss." }, { t: "Creative" }] },
+        { q: "He films before-and-after videos to show off his work.", options: [{ t: "Creative", ok: true, fb: "He found a new way to get customers." }, { t: "Persistent" }, { t: "Risk-taker" }] },
+      ] },
+
+    { type: "mc", kicker: "Question 2 · Where did the idea come from?",
+      q: "Where did Jaylen's business idea come from?",
+      options: [
+        { t: "A problem", ok: true, fb: "A friend's white sneakers got muddy and needed saving. That's a problem people pay to fix." },
+        { t: "A hobby or skill", fb: "The case never says he loved cleaning shoes before. It started when a friend paid him to fix a problem." },
+        { t: "An unmet need", fb: "Close! But the case starts with one friend's ruined sneakers, a problem." },
+        { t: "A change (trend, technology, or law)", fb: "Nothing new changed. The idea came from a friend's muddy sneakers." },
+      ],
+      explain: { q: "Explain with evidence from the case.", frame: "<strong>Say it:</strong> The idea came from a ____ because the case says \"____.\"", starter: 'The idea came from a problem because the case says "".', min: 12, checks: [{ label: "Quotes evidence from the case", test: has.quote }] } },
+
+    { type: "mc", kicker: "Question 3 · Business Model Canvas",
+      q: "Name his customer segment and his value proposition.",
+      help: "Customer segment = WHO. Value proposition = WHY they choose him.",
+      parts: [
+        { q: "Customer segment (WHO?)", options: [
+          { t: "Students at his school who want clean sneakers", ok: true, fb: "He picks up at school, and his customers are students." },
+          { t: "Shoe stores at the mall", fb: "The mall store is a possible partner, not his main customer." },
+          { t: "Adults who buy new shoes every month", fb: "The case is about students who want to save the sneakers they have." } ] },
+        { q: "Value proposition (WHY him?)", options: [
+          { t: "The lowest price in the country", fb: "He charges $25. The mail-in service is $15, so he isn't the cheapest." },
+          { t: "Like-new sneakers with easy pickup at school", ok: true, fb: "Great results (see the videos) and convenience." },
+          { t: "Brand-new sneakers delivered to your door", fb: "He cleans shoes; he doesn't sell new ones." } ] },
+      ] },
+
+    { type: "mc", kicker: "Question 4 · Weakness or threat?",
+      q: "Is the $15 mail-in service a weakness or a threat?",
+      options: [
+        { t: "Weakness", fb: "Weaknesses are INSIDE the business. Jaylen doesn't control the national company." },
+        { t: "Threat", ok: true, fb: "It's OUTSIDE Brush & Kicks, he can't control it, and it could take his customers with a lower price and big ads." },
+      ],
+      explain: { q: "Why?", frame: "<strong>Say it:</strong> It is a ____ because it is (inside / outside) the business and ____.", starter: "It is a threat because it is outside the business and ", min: 12, checks: [{ label: "Uses the words inside or outside", test: has.any(["inside", "outside"]) }] } },
+
+    { type: "mc", opinion: true, kicker: "Question 5 · Your recommendation",
+      q: "What <strong>one</strong> thing should Jaylen do next?",
+      pre(el) {
+        const list = (b) => SWOT_ITEMS.filter((x) => x.bin === b).map((x) => `<li>${CaseStudy.esc(x.t)}</li>`).join("");
+        el.innerHTML = `<p class="small muted" style="margin-top:0">Your SWOT, for evidence:</p><div class="swot-mini">
+          <div><strong>Strengths</strong><ul>${list("S")}</ul></div><div><strong>Weaknesses</strong><ul>${list("W")}</ul></div>
+          <div><strong>Opportunities</strong><ul>${list("O")}</ul></div><div><strong>Threats</strong><ul>${list("T")}</ul></div></div>`;
+      },
+      options: [
+        { t: "Take the Saturday spot at the mall sneaker store" },
+        { t: "Hire a friend to help with pickups and messages" },
+        { t: "Switch to a real order-tracking app or spreadsheet" },
+        { t: "Run a spring-dance special for the sneaker club" },
+        { t: "Drop his price to $15 to match the mail-in service" },
+      ],
+      why: "There's more than one good answer. What matters is your evidence.",
+      explain: { q: "Defend your choice. Use at least two parts of the SWOT as evidence.",
+        frame: "<strong>Claim:</strong> Jaylen should ____.<br><strong>Evidence:</strong> One (strength / opportunity) is ____. One (weakness / threat) is ____.<br><strong>Reasoning:</strong> This will help because ____.",
+        starter: "Claim: Jaylen should . Evidence: One strength is . One weakness is . Reasoning: ",
+        min: 40,
+        checks: [
+          { label: "Names at least two SWOT parts (strength, weakness, opportunity, threat)", test: has.count(["strength", "weakness", "opportunit", "threat"], 2) },
+          { label: "Uses a fact or number from the case", test: (t) => has.number(t) || has.quote(t) },
+        ] } },
+  ],
+}, document.getElementById("cs"));
+</script>
+</body>
+</html>
