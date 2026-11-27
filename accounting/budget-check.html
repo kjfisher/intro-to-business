@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Check | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .stage { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .bv { border-collapse: collapse; margin: 6px 0 14px; background: #fff; min-width: 280px; }
+  .bv th, .bv td { border: 1px solid var(--line); padding: 7px 12px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bv th:first-child, .bv td:first-child { text-align: left; }
+  .bv th { background: var(--soft); }
+  .bv tr.hl td { background: #fff8e1; font-weight: 700; }
+  .num { display: flex; align-items: center; gap: 6px; margin: 4px 0 12px; }
+  .num input { font: inherit; font-size: 1.05rem; width: 140px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px; }
+  .num input.ok { border-color: var(--good); background: var(--good-bg); } .num input.no { border-color: var(--bad); background: var(--bad-bg); }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/" aria-current="page">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Game · Day 4</span>
+  <h1>Budget Check</h1>
+  <p class="lead">A budget is a plan. Sort fixed and variable costs, check a budget against what really happened, and pick the right statement for the job.</p>
+
+  <div class="card" id="game">
+    <div class="scorebar"><span class="stage" id="stage"></span><div class="progress"><div id="bar"></div></div><span id="score">Score: 0</span></div>
+    <div class="muted small" id="count"></div>
+    <div id="body"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <button id="check" disabled>Check</button>
+    <button id="next" style="display:none">Next</button>
+  </div>
+
+  <div class="card" id="done" hidden style="text-align:center">
+    <h2 style="margin-top:0">Budget checked!</h2>
+    <div class="big" id="final"></div>
+    <p id="finalMsg"></p>
+    <p class="small muted"><strong>Say it:</strong> ____ is (fixed / variable) because ____. We were (over / under) budget on ____ by $____, which is (good / bad).</p>
+    <button id="again">Play again</button> <a class="btn ghost" href="/accounting/">Back to the unit</a>
+  </div>
+</main>
+<footer>Intro to Business | Accounting unit</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const money = (n) => "$" + n.toLocaleString();
+
+const FV = [
+  ["Rent for the shop", "F", "Rent is the same every month."], ["Ingredients", "V", "You buy more when you sell more."],
+  ["Truck loan payment", "F", "Loan payments are set ahead of time."], ["Gas for deliveries", "V", "More deliveries, more gas."],
+  ["Insurance", "F", "The insurance bill is the same each month."], ["Packaging (boxes and cups)", "V", "It goes up and down with sales."],
+  ["Phone plan ($45 every month)", "F", "Same amount every month."], ["Hourly wages for extra shifts", "V", "Busy weeks need more hours."],
+  ["Website subscription", "F", "A set monthly price."], ["Credit card fees on sales", "V", "More sales, more fees."],
+  ["Manager's salary", "F", "A salary is the same each month."], ["Electric bill", "V", "It changes with how much power you use."],
+];
+const BIZ = [
+  { n: "Taco Loco food truck", lines: [["Revenue", "rev", 9000], ["Ingredients", "exp", 2700], ["Wages", "exp", 3000], ["Gas", "exp", 500]] },
+  { n: "Corner Slice", lines: [["Pizza sales", "rev", 12000], ["Cheese and dough", "exp", 3200], ["Ads", "exp", 400], ["Utilities", "exp", 500]] },
+  { n: "Brush & Kicks", lines: [["Cleaning sales", "rev", 750], ["Supplies", "exp", 60], ["TikTok ads", "exp", 40], ["Gas for pickups", "exp", 50]] },
+  { n: "Sweet Spot Bakery", lines: [["Bakery sales", "rev", 8000], ["Flour and sugar", "exp", 1500], ["Packaging", "exp", 300], ["Wages", "exp", 2600]] },
+];
+const WHICH = [
+  ["Did we make a profit in June?", "IS", "Revenue minus expenses over a period: the income statement."],
+  ["Does the business owe more than it owns?", "BS", "Owns and owes on one date: the balance sheet."],
+  ["Can we afford a second worker next summer?", "BU", "Planning ahead is the budget's job."],
+  ["How much cash is in the bank on Dec. 31?", "BS", "A photo of one date: the balance sheet."],
+  ["How much did we spend on ads last quarter?", "IS", "Expenses for a period are on the income statement."],
+  ["How much should we set aside for ingredients next month?", "BU", "A plan for next month is a budget."],
+  ["What is the owner's equity right now?", "BS", "Owner's equity is on the balance sheet."],
+  ["Were expenses bigger than revenue this year?", "IS", "That's net income or net loss: the income statement."],
+];
+const WN = { IS: "Income statement", BS: "Balance sheet", BU: "Budget" };
+
+let rounds, ri, score, total, cur;
+function build() {
+  const r = [];
+  shuffle(FV).slice(0, 6).forEach((x) => r.push({ part: "Part 1 · Fixed or variable?", kind: "fv", x }));
+  shuffle(BIZ).slice(0, 3).forEach((b) => {
+    const line = pick(b.lines), [nm, type, bud] = line;
+    const step = bud >= 1000 ? 100 : 10;
+    let diff = (Math.floor(Math.random() * 6) + 1) * step * (bud >= 5000 ? 2 : 1);
+    if (Math.random() < 0.5) diff = -diff;
+    if (bud + diff <= 0) diff = Math.abs(diff);
+    r.push({ part: "Part 2 · Budget vs. actual", kind: "bva", b, line, actual: bud + diff });
+  });
+  shuffle(WHICH).slice(0, 4).forEach((x) => r.push({ part: "Part 3 · Which one answers it?", kind: "which", x }));
+  return r;
+}
+function start() { rounds = build(); ri = 0; score = 0; total = 0; $("game").hidden = false; $("done").hidden = true; show(); }
+function choices(name, opts) { return `<div class="choices" data-q="${name}">${opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("")}</div>`; }
+function show() {
+  cur = rounds[ri]; cur.pick = {};
+  $("stage").textContent = cur.part;
+  $("count").textContent = `Question ${ri + 1} of ${rounds.length}`;
+  $("bar").style.width = (ri / rounds.length * 100) + "%";
+  $("score").textContent = `Score: ${score}`;
+  $("feedback").innerHTML = ""; $("check").style.display = ""; $("check").disabled = true; $("next").style.display = "none";
+  if (cur.kind === "fv") {
+    $("body").innerHTML = `<div class="scenario">${cur.x[0]}</div>${choices("a", [["F", "Fixed"], ["V", "Variable"]])}`;
+  } else if (cur.kind === "which") {
+    $("body").innerHTML = `<div class="scenario">"${cur.x[0]}"</div><div class="q-label">Which helps answer it?</div>${choices("a", [["IS", "Income statement"], ["BS", "Balance sheet"], ["BU", "Budget"]])}`;
+  } else {
+    const b = cur.b, [nm, type, bud] = cur.line;
+    $("body").innerHTML = `<div class="muted small">${b.n} · May</div>
+      <table class="bv"><tr><th></th><th>Budget</th><th>Actual</th></tr>${b.lines.map((l) => `<tr class="${l === cur.line ? "hl" : ""}"><td>${l[0]}</td><td>${money(l[2])}</td><td>${l === cur.line ? money(cur.actual) : money(l[2])}</td></tr>`).join("")}</table>
+      <div class="q-label">1. ${nm}: how far off the budget? (difference)</div>
+      <div class="num"><b>$</b><input id="dif" inputmode="numeric" autocomplete="off" aria-label="Difference"></div>
+      <div class="q-label">2. Over or under budget?</div>${choices("ou", [["over", "Over"], ["under", "Under"]])}
+      <div class="q-label">3. Good or bad for profit?</div>${choices("gb", [["good", "Good"], ["bad", "Bad"]])}`;
+    $("dif").oninput = ready;
+  }
+  $("body").querySelectorAll(".choices").forEach((g) => g.addEventListener("click", (e) => {
+    const btn = e.target.closest("button"); if (!btn || btn.disabled) return;
+    g.querySelectorAll("button").forEach((x) => x.classList.remove("on")); btn.classList.add("on");
+    cur.pick[g.dataset.q] = btn.dataset.v; ready();
+  }));
+}
+function ready() {
+  $("check").disabled = cur.kind === "bva" ? !(cur.pick.ou && cur.pick.gb && $("dif").value.trim()) : !cur.pick.a;
+}
+function mark(q, want) {
+  $("body").querySelectorAll(`[data-q="${q}"] button`).forEach((b) => { b.disabled = true; b.classList.remove("on"); if (b.dataset.v === want) b.classList.add("right"); else if (b.dataset.v === cur.pick[q]) b.classList.add("wrong"); });
+  return cur.pick[q] === want;
+}
+$("check").onclick = () => {
+  let ok, why;
+  if (cur.kind === "fv") { ok = mark("a", cur.x[1]); why = `${cur.x[0]} is <strong>${cur.x[1] === "F" ? "fixed" : "variable"}</strong>. ${cur.x[2]}`; total++; }
+  else if (cur.kind === "which") { ok = mark("a", cur.x[1]); why = `<strong>${WN[cur.x[1]]}.</strong> ${cur.x[2]}`; total++; }
+  else {
+    const [nm, type, bud] = cur.line, d = cur.actual - bud, over = d > 0 ? "over" : "under";
+    const good = (type === "rev") === (d > 0) ? "good" : "bad";
+    const difOk = Math.abs(parseFloat($("dif").value.replace(/[$,]/g, "")) - Math.abs(d)) < 0.01;
+    $("dif").disabled = true; $("dif").classList.add(difOk ? "ok" : "no");
+    const a = mark("ou", over), c = mark("gb", good);
+    const pts = [difOk, a, c].filter(Boolean).length; score += pts; total += 3; ok = pts === 3;
+    why = `${money(cur.actual)} − ${money(bud)} = ${d > 0 ? "" : "−"}${money(Math.abs(d))}, so ${nm.toLowerCase()} came in <strong>${over} budget by ${money(Math.abs(d))}</strong>. ` +
+      (type === "rev" ? (d > 0 ? "More revenue than planned is <strong>good</strong>." : "Less revenue than planned is <strong>bad</strong>.") : (d > 0 ? "Spending more than planned is <strong>bad</strong> for profit." : "Spending less than planned is <strong>good</strong> for profit.")) +
+      (ok ? "" : ` (${pts} of 3 points)`);
+    $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : pts ? "Partly right." : "Not quite."}</strong> ${why}</div>`;
+    return after();
+  }
+  if (ok) score++;
+  $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${why}</div>`;
+  after();
+};
+function after() {
+  $("score").textContent = `Score: ${score}`;
+  $("check").style.display = "none"; $("next").style.display = "";
+  $("next").textContent = ri + 1 < rounds.length ? "Next" : "See my score"; $("next").focus();
+}
+$("next").onclick = () => {
+  ri++;
+  if (ri < rounds.length) return show();
+  $("bar").style.width = "100%"; $("game").hidden = true; $("done").hidden = false;
+  $("final").textContent = `${score} / ${total}`;
+  const pct = score / total;
+  $("finalMsg").textContent = pct >= 0.85 ? "Budget boss! Try the Keep the Books case study next." : pct >= 0.6 ? "Getting there. Remember: over budget on revenue is good; over budget on an expense is bad." : "Keep practicing. Look at your Day 4 notes, then play again.";
+};
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>

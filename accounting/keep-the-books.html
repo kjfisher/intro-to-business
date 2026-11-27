@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the Books | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/case-study.css">
+<style>
+  .ledger { border-collapse: collapse; width: 100%; font-size: .9rem; background: #fff; }
+  .ledger th, .ledger td { border: 1px solid var(--line); padding: 5px 6px; vertical-align: middle; }
+  .ledger th { background: var(--soft); font-size: .8rem; text-align: left; }
+  .ledger td.m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ledger tr.given td { color: var(--muted); background: #f7f8fb; }
+  .ledger input, .ledger select { font: inherit; font-size: .9rem; padding: 5px 6px; border: 2px solid var(--line); border-radius: 6px; width: 100%; background: #fff; }
+  .ledger input { max-width: 92px; text-align: right; }
+  .ledger select { min-width: 150px; }
+  .ledger .ok { border-color: var(--good) !important; background: var(--good-bg) !important; }
+  .ledger .no { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+  .ledger .fix { display: block; font-size: .78rem; color: var(--bad); font-weight: 700; margin-top: 2px; }
+  .wrapx { overflow-x: auto; }
+  .stmt { border-collapse: collapse; background: #fff; margin: 4px 0 14px; min-width: 300px; }
+  .stmt td, .stmt th { border: 1px solid var(--line); padding: 6px 10px; }
+  .stmt th { background: var(--soft); text-align: left; }
+  .stmt td.m { text-align: right; font-variant-numeric: tabular-nums; }
+  .stmt .ind td:first-child { padding-left: 22px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/" aria-current="page">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main style="max-width:1100px">
+  <span class="tag">Case study · Day 5</span>
+  <h1>Keep the Books for Brush &amp; Kicks</h1>
+  <p class="lead">Did Jaylen really make money in October? What is his business worth? Record every transaction, then build his statements.</p>
+  <div id="cs"></div>
+</main>
+<footer>Intro to Business | Accounting unit</footer>
+<script src="/assets/case-study.js"></script>
+<script>
+const has = CaseStudy.has, esc = CaseStudy.esc;
+const money = (n) => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString();
+// date, what happened, cash in, cash out, type
+const ROWS = [
+  ["Oct 1", "Jaylen puts $400 of his own savings into the business", 400, 0, "owner"],
+  ["Oct 2", "Buys a cleaning kit and brushes (equipment)", 0, 150, "equip"],
+  ["Oct 5", "Cleans 8 pairs of sneakers at $25 each", 200, 0, "rev"],
+  ["Oct 8", "Buys cleaning supplies (soap, cloths)", 0, 60, "exp"],
+  ["Oct 12", "Cleans 10 pairs at $25 each", 250, 0, "rev"],
+  ["Oct 15", "Pays for a TikTok ad", 0, 40, "exp"],
+  ["Oct 19", "Borrows $200 from his aunt (he will pay it back)", 200, 0, "loan"],
+  ["Oct 20", "Buys a shoe steamer (equipment)", 0, 200, "equip"],
+  ["Oct 26", "Cleans 12 pairs at $25 each", 300, 0, "rev"],
+  ["Oct 30", "Pays for gas for pickups", 0, 50, "exp"],
+];
+const TYPES = { rev: "Revenue", exp: "Expense", equip: "Equipment (asset)", loan: "Loan (liability)", owner: "Owner investment" };
+let bal = 0; const BAL = ROWS.map((r) => (bal += r[2] - r[3]));
+const GIVEN = 3;
+const ledgerTable = `<table class="datatbl"><tr><th>Date</th><th>What happened</th><th style="text-align:right">In</th><th style="text-align:right">Out</th></tr>${ROWS.map((r) => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${r[2] ? money(r[2]) : ""}</td><td class="n">${r[3] ? money(r[3]) : ""}</td></tr>`).join("")}</table>`;
+
+CaseStudy.run({
+  id: "u5-keep-the-books",
+  title: "Case Study: Keep the Books for Brush & Kicks",
+  kicker: "Unit 5 · Day 5 · Bookkeeping",
+  story: {
+    title: "Brush & Kicks: October",
+    paras: [
+      [["grow", "Jaylen's sneaker-cleaning business from Unit 2 is growing."], ["want", "He wants to know if he really made money in October and what his business is worth."]],
+      [["traps", "Watch for traps: owner's money and loans are not revenue, and equipment is an asset, not an expense."]],
+    ],
+    extra: `<p class="small muted" style="margin-bottom:2px"><strong>October transactions</strong></p>${ledgerTable}`,
+  },
+  steps: [
+    { type: "custom", kicker: "Step 1 · The cash ledger",
+      q: "Finish the ledger. For each row, pick the type and write the new cash balance.",
+      help: "Balance = last balance + cash in − cash out. Rows 1-3 were done in class.",
+      render(body, api) {
+        const v = api.saved ? api.saved.v : ROWS.map(() => ({ t: "", b: "" }));
+        body.innerHTML = `<div class="wrapx"><table class="ledger"><tr><th>Date</th><th>What happened</th><th>Cash in</th><th>Cash out</th><th>Balance</th><th>Type</th></tr>${ROWS.map((r, k) => k < GIVEN
+          ? `<tr class="given"><td>${r[0]}</td><td>${esc(r[1])}</td><td class="m">${r[2] ? money(r[2]) : ""}</td><td class="m">${r[3] ? money(r[3]) : ""}</td><td class="m">${money(BAL[k])}</td><td>${TYPES[r[4]]}</td></tr>`
+          : `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="m">${r[2] ? money(r[2]) : ""}</td><td class="m">${r[3] ? money(r[3]) : ""}</td>
+             <td><input data-k="${k}" class="b" inputmode="numeric" aria-label="Balance after ${r[0]}" value="${esc(v[k].b)}"></td>
+             <td><select data-k="${k}" class="t" aria-label="Type for ${r[0]}"><option value="">Pick...</option>${Object.entries(TYPES).map(([id, n]) => `<option value="${id}"${v[k].t === id ? " selected" : ""}>${n}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
+          <button id="lc" style="margin-top:12px" disabled>Check my ledger</button>`;
+        const lc = body.querySelector("#lc");
+        const ready = () => { lc.disabled = ROWS.some((r, k) => k >= GIVEN && (!v[k].t || v[k].b.trim() === "")); };
+        body.querySelectorAll("input.b").forEach((i) => (i.oninput = () => { v[+i.dataset.k].b = i.value; api.save({ v }); ready(); }));
+        body.querySelectorAll("select.t").forEach((s) => (s.onchange = () => { v[+s.dataset.k].t = s.value; api.save({ v }); ready(); }));
+        function reveal(a) {
+          lc.remove();
+          ROWS.forEach((r, k) => {
+            if (k < GIVEN) return;
+            const i = body.querySelector(`input[data-k="${k}"]`), s = body.querySelector(`select[data-k="${k}"]`);
+            i.disabled = s.disabled = true;
+            const bOk = a.okB[k], tOk = a.okT[k];
+            i.classList.add(bOk ? "ok" : "no"); s.classList.add(tOk ? "ok" : "no");
+            if (!bOk) i.insertAdjacentHTML("afterend", `<span class="fix">${money(BAL[k])}</span>`);
+            if (!tOk) s.insertAdjacentHTML("afterend", `<span class="fix">${TYPES[r[4]]}</span>`);
+          });
+          const n = ROWS.length - GIVEN;
+          api.feedback(`<strong>${a.pts[0]} of ${a.pts[1]} right.</strong> October ends with <strong>${money(BAL[BAL.length - 1])}</strong> in cash. Remember: Oct 19 is a loan (he has to pay it back), and the steamer is equipment, an asset.`, a.pts[0] >= a.pts[1] - 2);
+          api.complete(a);
+        }
+        lc.onclick = () => {
+          const okB = {}, okT = {}; let got = 0;
+          ROWS.forEach((r, k) => { if (k < GIVEN) return; okB[k] = Math.abs(parseFloat(String(v[k].b).replace(/[$,\s]/g, "")) - BAL[k]) < 0.01; okT[k] = v[k].t === r[4]; got += okB[k] + okT[k]; });
+          reveal({ v, okB, okT, pts: [got, (ROWS.length - GIVEN) * 2] });
+        };
+        if (api.saved && api.saved.pts) reveal(api.saved); else ready();
+      },
+      summary(a) {
+        return [{ q: "Cash ledger (rows 4-10: balance and type)", a: ROWS.map((r, k) => k < GIVEN ? null : `${r[0]}: ${a.v[k].b} · ${TYPES[a.v[k].t] || "?"}${a.okB[k] && a.okT[k] ? "" : " (fixed)"}`).filter(Boolean).join("; "), ok: a.pts[0] === a.pts[1] },
+          { q: "Ledger score", a: `${a.pts[0]} of ${a.pts[1]}` }];
+      } },
+
+    { type: "num", kicker: "Step 2 · Income statement", sumPrefix: "Income statement: ",
+      q: "Build Jaylen's income statement for October. Only revenue and expenses go here.",
+      pre(el) { el.innerHTML = `<table class="stmt"><tr><th colspan="2">Brush &amp; Kicks: Income Statement, October</th></tr><tr><td><strong>Revenue</strong></td><td></td></tr><tr class="ind"><td>Sneaker cleaning</td><td class="m">?</td></tr><tr><td><strong>Expenses</strong></td><td></td></tr><tr class="ind"><td>Cleaning supplies</td><td class="m">?</td></tr><tr class="ind"><td>Advertising</td><td class="m">?</td></tr><tr class="ind"><td>Gas</td><td class="m">?</td></tr><tr><td>Total expenses</td><td class="m">?</td></tr><tr><td><strong>Net income</strong></td><td class="m">?</td></tr></table>`; },
+      parts: [
+        { q: "Sneaker cleaning revenue", answer: 750, prefix: "$", why: "$200 + $250 + $300 = $750. The $400 savings and $200 loan are NOT revenue." },
+        { q: "Total expenses", answer: 150, prefix: "$", why: "Supplies $60 + ad $40 + gas $50 = $150. Equipment is an asset, not an expense." },
+        { q: "Net income", answer: 600, prefix: "$", why: "$750 − $150 = $600." },
+      ] },
+
+    { type: "num", kicker: "Step 3 · Balance sheet", sumPrefix: "Balance sheet: ",
+      q: "Build the balance sheet for Oct. 31. Then check that it balances.",
+      help: "Owner's equity = the $400 he invested + the $600 profit.",
+      pre(el) { el.innerHTML = `<table class="stmt"><tr><th>Assets, Oct. 31</th><th></th><th>Liabilities + Owner's equity</th><th></th></tr><tr><td>Cash</td><td class="m">?</td><td>Loan from aunt</td><td class="m">?</td></tr><tr><td>Equipment</td><td class="m">?</td><td>Owner's equity</td><td class="m">?</td></tr><tr><td><strong>Total assets</strong></td><td class="m">?</td><td><strong>Total L + OE</strong></td><td class="m">?</td></tr></table>`; },
+      parts: [
+        { q: "Cash", answer: 850, prefix: "$", why: "The last balance in the ledger: $850." },
+        { q: "Equipment", answer: 350, prefix: "$", why: "Kit $150 + steamer $200 = $350." },
+        { q: "Total assets", answer: 1200, prefix: "$", why: "$850 + $350 = $1,200." },
+        { q: "Loan from aunt (liability)", answer: 200, prefix: "$" },
+        { q: "Owner's equity", answer: 1000, prefix: "$", why: "$400 invested + $600 profit = $1,000." },
+        { q: "Total liabilities + owner's equity", answer: 1200, prefix: "$", why: "$200 + $1,000 = $1,200. It balances!" },
+      ] },
+
+    { type: "write", kicker: "Step 4 · Question 1",
+      q: "Jaylen says he made $1,150 in October because that's all the cash that came in. What's wrong?",
+      frame: "<strong>Say it:</strong> Jaylen is wrong because ____ is not revenue. His real net income was $____ because ____.",
+      starter: "Jaylen is wrong because ",
+      min: 25,
+      checks: [
+        { label: "Names what is NOT revenue (his savings or the loan)", test: has.any(["loan", "aunt", "savings", "invest", "own money"]) },
+        { label: "Gives his real net income", test: has.any(["600"]) },
+      ] },
+
+    { type: "mc", opinion: true, kicker: "Step 4 · Question 2",
+      q: "Should Jaylen buy a $300 shoe-drying rack now?",
+      options: [
+        { t: "Yes, buy it now", fb: "He has $850 in cash, so he can pay for it. What else does he still need cash for?" },
+        { t: "No, wait", fb: "What would waiting protect? Look at his cash and his loan." },
+        { t: "Yes, but only after paying back his aunt", fb: "A careful plan: check how much cash would be left." },
+      ],
+      explain: { q: "Use the balance sheet in your answer.",
+        frame: "<strong>Say it:</strong> Jaylen (should / should not) buy the rack because the balance sheet shows ____. After buying it, he would have $____ in cash.",
+        min: 25,
+        checks: [{ label: "Uses a number from the balance sheet", test: has.any(["850", "1,200", "1200", "200", "1,000", "1000", "550", "350"]) }, { label: "Mentions cash, the loan, or equity", test: has.any(["cash", "loan", "aunt", "equity", "owe"]) }] } },
+  ],
+}, document.getElementById("cs"));
+</script>
+</body>
+</html>

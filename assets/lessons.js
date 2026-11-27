@@ -118,7 +118,7 @@
     t: "Project Work + Review",
     targets: ["apply Unit 1 ideas to a real business (Business Snapshot)", "review for the Unit 1 test"],
     plan: ["Warm-up: pick your business", "Work time: Business Snapshot (check-in at 20 minutes: parts 1-3 done?)", "Gallery walk", "Exit ticket"],
-    play: [["Unit 1 Practice Test", "/review/practice-test.html?unit=1"], ["Unit 1 Vocabulary", "/unit-1/vocab.html"]],
+    play: [["Vault Escape", "/games/vault.html?unit=1"], ["Unit 1 Practice Test", "/review/practice-test.html?unit=1"], ["Unit 1 Vocabulary", "/unit-1/vocab.html"]],
     warm: { t: "Pick your business", p: "Write the name of the business you'll use for your Business Snapshot. Is it a real local business or one you'd like to start? Why did you pick it?", say: "I picked ____ because ____." },
     exit: [
       mc("Only one form of ownership is taxed twice. Which one?", ["Corporation", "LLC", "Partnership"], 0, "Corporations pay tax on profit, then shareholders pay tax on dividends."),
@@ -128,7 +128,7 @@
     t: "Unit 1 Test",
     targets: ["show what I know about functions, types of businesses, ownership, liability, taxes, and trends"],
     plan: ["Warm-up: 3 quick review questions", "Unit 1 test", "When you finish: Who Owns It? or Unit 1 Vocabulary"],
-    play: [["Who Owns It?", "/unit-1/who-owns-it.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=1"], ["Vault Escape", "/games/vault.html?unit=1"], ["Who Owns It?", "/unit-1/who-owns-it.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("Making the product is which function?", FUNCS, 0),
       mc("Which form of ownership has limited liability AND pass-through taxes?", ["LLC", "Corporation", "Sole proprietorship"], 0),
@@ -212,7 +212,7 @@
     t: "Pitch a Business (Shark Tank)",
     targets: ["pitch a business idea in 2 minutes using my canvas and SWOT"],
     plan: ["Warm-up: your pitch in one sentence", "Work time: finish your canvas slide (35 minutes)", "Practice your pitch with a partner", "Pitches + exit ticket"],
-    play: [["Canvas Builder", "/unit-2/canvas-builder.html"]],
+    play: [["Vault Escape", "/games/vault.html?unit=2"], ["Canvas Builder", "/unit-2/canvas-builder.html"]],
     warm: { t: "Your pitch in one sentence", p: "Write your business in one sentence.", say: "My business solves ____ for ____ by ____." },
     exit: [
       mc("In a pitch, the value proposition tells investors...", ["why customers will choose you", "how much rent costs", "who your suppliers are"], 0),
@@ -222,7 +222,7 @@
     t: "Unit 2 Test",
     targets: ["show what I know about entrepreneurs, ideas, the Business Model Canvas, and SWOT"],
     plan: ["Warm-up: 3 quick review questions", "Unit 2 test", "When you finish: Pitch or Pass?"],
-    play: [["Pitch or Pass?", "/unit-2/pitch-or-pass.html"], ["Unit 2 Vocabulary", "/unit-2/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=2"], ["Vault Escape", "/games/vault.html?unit=2"], ["Pitch or Pass?", "/unit-2/pitch-or-pass.html"], ["Unit 2 Vocabulary", "/unit-2/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("A rival opens across the street. In SWOT, that's a...", SWOT, 3),
       mc("WHO are our customers? is which canvas block?", BLOCKS, 0),
@@ -304,7 +304,7 @@
     t: "The 4 Ps + Sell It! Project",
     targets: ["name and explain the 4 Ps of marketing", "describe the 4 Ps for a real product", "plan the 4 Ps for my Sell It! project"],
     plan: ["Warm-up: same product, different sale", "Mini-lesson: the marketing mix", "Sell It! project work", "Exit ticket"],
-    play: [["Ad Maker", "/unit-3/ad-maker.html"]],
+    play: [["Vault Escape", "/games/vault.html?unit=3"], ["Ad Maker", "/unit-3/ad-maker.html"]],
     warm: { t: "Same product, different sale", p: "A bottle of water costs $1 at the grocery store and $5 at a concert. Why can the concert charge more? Name 2 things besides the price that are different.", say: "The concert can charge more because ____." },
     exit: [
       mc("Which is NOT one of the 4 Ps?", ["Product", "Price", "People", "Promotion"], 2, "The 4 Ps are product, price, place, and promotion."),
@@ -315,7 +315,7 @@
     t: "Unit 3 Test",
     targets: ["show what I know about buying behavior, branding, pricing, target markets, and the 4 Ps"],
     plan: ["Warm-up: 3 quick review questions", "Unit 3 test", "When you finish: Buyer Brain"],
-    play: [["Buyer Brain", "/unit-3/buyer-brain.html"], ["Unit 3 Vocabulary", "/unit-3/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=3"], ["Vault Escape", "/games/vault.html?unit=3"], ["Buyer Brain", "/unit-3/buyer-brain.html"], ["Unit 3 Vocabulary", "/unit-3/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("$19.99 is which pricing strategy?", ["Charm", "Prestige", "Decoy"], 0),
       mc("Friends and influencers are which kind of influence?", ["Social", "Personal", "Economic"], 0),
@@ -402,7 +402,7 @@
     t: "Review Stations",
     targets: ["review every Unit 4 target at the stations"],
     plan: ["Warm-up: whiteboards", "Review stations", "Exit ticket: what to study"],
-    play: [["Read the Graph", "/economics/read-the-graph.html"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Practice Test", "/review/practice-test.html?unit=4"]],
+    play: [["Vault Escape", "/games/vault.html?unit=4"], ["Read the Graph", "/economics/read-the-graph.html"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Practice Test", "/review/practice-test.html?unit=4"]],
     warm: { t: "Whiteboard warm-up", p: "Answer all three.", q: [
       mc("Demand DECREASES. Which way does the curve move?", ["Right", "Left"], 1),
       mc("The price is ABOVE equilibrium. Surplus or shortage?", ["Surplus", "Shortage"], 0),
@@ -415,7 +415,7 @@
     t: "Unit 4 Test",
     targets: ["show what I know about economics, supply, and demand"],
     plan: ["Warm-up: 3 quick review questions", "Unit 4 test", "When you finish: Shift It!"],
-    play: [["Shift It!", "/economics/shift-it.html"], ["Unit 4 Vocabulary", "/economics/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=4"], ["Vault Escape", "/games/vault.html?unit=4"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Vocabulary", "/economics/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("An oven in a pizza shop is which factor of production?", ["Capital", "Land", "Labor"], 0),
       mc("The price is BELOW equilibrium. Surplus or shortage?", ["Shortage", "Surplus"], 0),
@@ -474,7 +474,7 @@
     t: "Budgeting and Using Statements",
     targets: ["explain what a budget is and why businesses use one", "tell fixed expenses from variable expenses", "compare a budget to actual results", "use statements to make a decision"],
     plan: ["Warm-up: your $400", "Mini-lesson: budgets, fixed vs. variable", "Practice 4", "Exit ticket"],
-    play: [["Run Corner Slice", "/run-corner-slice/"]],
+    play: [["Budget Check", "/accounting/budget-check.html"], ["Run Corner Slice", "/run-corner-slice/"]],
     warm: { t: "Your $400", p: "You earn $400 a month at a part-time job. Make a plan: where does every dollar go? Which costs are the same every month? Which change?", say: "Every month I would spend $____ on ____ and save $____." },
     exit: [
       mc("A budget is...", ["a plan for how money will be earned and spent", "a record of last year's sales", "a type of bank loan"], 0),
@@ -488,7 +488,7 @@
     t: "Keep the Books (Case Study)",
     targets: ["record transactions in a ledger", "build statements from the records", "use the books to make a recommendation"],
     plan: ["Warm-up: remember Brush & Kicks?", "Mini-lesson: bookkeeping, transactions, ledgers", "Case study: Keep the Books", "Exit ticket"],
-    play: [["Balance It!", "/accounting/balance-it.html"]],
+    play: [["Keep the Books", "/accounting/keep-the-books.html"], ["Balance It!", "/accounting/balance-it.html"]],
     warm: { t: "Remember Brush & Kicks?", p: "Jaylen's sneaker-cleaning business from Unit 2 is growing. He needs to know if he's really making money. What records should he keep? List 3.", say: "Jaylen should keep track of ____ because ____." },
     exit: [
       mc("A transaction is...", ["any time money comes in or goes out", "a plan for next month", "a kind of loan"], 0),
@@ -499,7 +499,7 @@
     t: "Review + Unit 5 Test",
     targets: ["show what I know about the accounting equation, statements, and budgets"],
     plan: ["Warm-up: 4 quick review questions", "Review: everything on one slide", "Unit 5 test"],
-    play: [["Balance It!", "/accounting/balance-it.html"], ["Unit 5 Vocabulary", "/accounting/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=5"], ["Vault Escape", "/games/vault.html?unit=5"], ["Balance It!", "/accounting/balance-it.html"], ["Unit 5 Vocabulary", "/accounting/vocab.html"]],
     warm: { t: "Warm-up", p: "Show your math.", q: [
       num("Assets $9,000, liabilities $3,500. Owner's equity?", 5500, { pre: "$" }),
       mc("Revenue $4,200, expenses $4,500. Net income or net loss?", ["Net income", "Net loss"], 1),
@@ -512,7 +512,7 @@
     t: "Final Review: Units 1-3",
     targets: ["review Units 1-3 and make a study plan"],
     plan: ["Warm-up: 3 quick questions", "Business Jeopardy (Units 1-3)", "Practice test + study plan", "Exit ticket"],
-    play: [["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "Quick review: Units 1-3", p: "Three questions from the first half of the semester.", q: [
       mc("Shareholders own a...", ["corporation", "sole proprietorship", "partnership"], 0),
       mc("In SWOT, a new competitor is a...", SWOT, 3),
@@ -522,7 +522,7 @@
     t: "Final Review: Units 4-5",
     targets: ["review Units 4-5 and make a study plan"],
     plan: ["Warm-up: 3 quick questions", "Business Jeopardy (Units 4-5)", "Practice test + study plan", "Exit ticket"],
-    play: [["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "Quick review: Units 4-5", p: "Three questions from the second half of the semester.", q: [
       mc("The price is above equilibrium. Surplus or shortage?", ["Surplus", "Shortage"], 0),
       num("Assets $50,000, liabilities $20,000. Owner's equity?", 30000, { pre: "$" }),
@@ -532,7 +532,7 @@
     t: "Catch-Up and Makeup Day",
     targets: ["finish missing work and makeups"],
     plan: ["Makeups and missing work", "Review games when you're done"],
-    play: [["Business Jeopardy", "/review/jeopardy.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "What do you need to finish?", p: "List any missing work or makeups. If you're all caught up, pick a review game." },
     exit: [] },
   ];

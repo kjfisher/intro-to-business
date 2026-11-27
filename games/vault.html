@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Escape | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/games/games.css">
+<style>
+  .bar { background: #1e2b45; color: #e8edf5; border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-bottom: 16px; }
+  .bar .k { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; display: block; }
+  .bar .v { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .digits { display: flex; gap: 6px; }
+  .digits span { width: 34px; height: 44px; border-radius: 6px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; font-size: 1.4rem; font-weight: 800; }
+  .digits span.got { background: #e0a800; color: #14213d; border-color: #e0a800; }
+  .bar .tm { font-size: 1.2rem; font-weight: 800; }
+  .locks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+  .lock { background: #fff; border-radius: 14px; border: 2px solid var(--line); padding: 14px 16px; }
+  .lock.open { border-color: var(--good); background: var(--good-bg); }
+  .lh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .lh .num { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .lh h3 { margin: 0; font-size: 1.1rem; }
+  .badge { font-size: 1.4rem; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); flex: 0 0 auto; font-weight: 900; }
+  .lock.open .badge { background: var(--good); color: #fff; }
+  .lq { margin: 10px 0; }
+  .lq .qt { font-weight: 650; font-size: .98rem; margin-bottom: 5px; }
+  .lq .choices { margin: 0; gap: 6px; }
+  .lq .choices button { min-width: 0; font-size: .92rem; padding: 7px 10px; }
+  .lq .choices button.gone { opacity: .25; text-decoration: line-through; pointer-events: none; }
+  .la { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .la .m { font-size: .9rem; font-weight: 700; }
+  .final { background: #1e2b45; color: #fff; border-radius: 14px; padding: 22px; text-align: center; margin-top: 16px; }
+  .final input { font-size: 2.2rem; letter-spacing: .35em; text-align: center; width: min(340px, 100%); padding: 10px; border-radius: 10px; border: 3px solid #e0a800; font-weight: 800; }
+  .won { text-align: center; padding: 30px 16px; }
+  .won .big { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 900; color: #b07d10; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main style="max-width:1200px">
+  <span class="tag">Team game · Escape room</span>
+  <h1>Vault Escape</h1>
+  <section class="card setup" id="setup">
+    <p class="lead" style="margin-top:0">Corner Slice's cash is locked in the vault. Crack all 6 locks, in any order. Each lock has 3 questions; get all 3 right to open it and earn one digit of the vault code. A wrong try adds 30 seconds. A hint adds 1 minute. Fastest team wins!</p>
+    <label class="h">Questions from</label><div class="seg" id="units"></div>
+    <label class="h">Team name</label><div class="names"><input id="team" placeholder="Team name" maxlength="24"></div>
+    <p><button id="go" style="margin-top:12px">Start the clock</button> <a class="btn ghost" href="/games/">All class games</a></p>
+  </section>
+  <section id="game" hidden>
+    <div class="bar">
+      <div><span class="k">Team</span><span class="v" id="tn" style="font-size:1.2rem"></span></div>
+      <div><span class="k">Time</span><span class="v" id="clock">0:00</span></div>
+      <div><span class="k">Vault code</span><div class="digits" id="digits"></div></div>
+      <div><span class="k">Locks open</span><span class="v" id="opened">0 / 6</span></div>
+    </div>
+    <div class="locks" id="locks"></div>
+    <div class="final" id="final" hidden>
+      <h2 style="margin:0 0 8px">All 6 locks are open!</h2>
+      <p style="margin:0 0 12px">Type the vault code: lock 1 to lock 6, in order.</p>
+      <input id="code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Vault code">
+      <p><button id="crack" style="background:#e0a800;color:#14213d;font-weight:800">Open the vault</button></p>
+      <p id="codeMsg" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="card won" id="won" hidden></section>
+</main>
+<footer>Intro to Business | Class games</footer>
+
+<script src="/assets/bank.js"></script>
+<script src="/assets/bank-extra.js"></script>
+<script src="/games/games.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let unit = G.unitParam() || "1";
+G.unitPicker($("units"), unit, (u) => (unit = u));
+let locks, code, t0, penalty, tick, fails;
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const elapsed = () => (Date.now() - t0) / 1000 + penalty;
+
+function buildLocks() {
+  const pick = (qs) => G.shuffle(qs).slice(0, 3).map(G.choices);
+  if (unit === "final") {
+    const ls = [1, 2, 3, 4, 5].map((u) => ({ name: G.UNITS[u].split(" · ")[1], qs: pick(G.B.filter((q) => q.u === u && q.t !== "Vocabulary")) }));
+    ls.push({ name: "Vocabulary", qs: pick(G.B.filter((q) => q.t === "Vocabulary")) });
+    return ls;
+  }
+  const byT = {};
+  G.B.filter((q) => q.u === +unit).forEach((q) => (byT[q.t] = byT[q.t] || []).push(q));
+  let topics = G.shuffle(Object.keys(byT).filter((t) => byT[t].length >= 3 && t !== "Vocabulary" && t !== "Mixed review"));
+  ["Mixed review", "Vocabulary"].forEach((t) => { if (topics.length < 6 && byT[t] && byT[t].length >= 3) topics.push(t); });
+  topics = topics.slice(0, 6);
+  // still short? add "Mixed bag" locks from the rest of the unit
+  const used = new Set();
+  const ls = topics.map((t) => { const qs = pick(byT[t].filter((q) => !used.has(q.q))); qs.forEach((q) => used.add(q.q)); return { name: t, qs }; });
+  while (ls.length < 6) { const all = G.B.filter((q) => q.u === +unit && !used.has(q.q)); const qs = pick(all); qs.forEach((q) => used.add(q.q)); ls.push({ name: "Mixed bag", qs }); }
+  return ls;
+}
+
+$("go").onclick = () => {
+  locks = buildLocks().map((l) => Object.assign(l, { open: false, pick: [null, null, null], hint: false, tries: 0 }));
+  code = locks.map(() => Math.floor(Math.random() * 10));
+  t0 = Date.now(); penalty = 0; fails = 0;
+  $("tn").textContent = $("team").value.trim() || "Team";
+  $("setup").hidden = true; $("game").hidden = false; $("won").hidden = true; $("final").hidden = true;
+  draw(); clearInterval(tick); tick = setInterval(() => ($("clock").textContent = fmt(elapsed())), 250);
+};
+
+function draw() {
+  $("digits").innerHTML = locks.map((l, k) => `<span class="${l.open ? "got" : ""}">${l.open ? code[k] : k + 1}</span>`).join("");
+  $("opened").textContent = `${locks.filter((l) => l.open).length} / 6`;
+  $("locks").innerHTML = locks.map((l, k) => `
+    <div class="lock${l.open ? " open" : ""}" id="lock${k}">
+      <div class="lh"><div><div class="num">Lock ${k + 1}</div><h3>${G.esc(l.name)}</h3></div><div class="badge">${l.open ? code[k] : "🔒"}</div></div>
+      ${l.open ? `<p class="small" style="margin:0">Open! Your digit is <strong>${code[k]}</strong>.</p>` : l.qs.map((q, qi) => `
+        <div class="lq"><div class="qt">${qi + 1}. ${G.esc(q.q)}</div>
+          <div class="choices">${q.o.map((o, oi) => `<button type="button" data-l="${k}" data-q="${qi}" data-o="${oi}" class="${l.pick[qi] === oi ? "on" : ""}${l.hint && oi === q.gone ? " gone" : ""}">${G.esc(o)}</button>`).join("")}</div></div>`).join("") + `
+        <div class="la"><button data-try="${k}" ${l.pick.some((x) => x === null) ? "disabled" : ""}>Try the lock</button>${l.hint ? "" : `<button class="ghost" data-hint="${k}">Hint (+1 min)</button>`}<span class="m" id="m${k}"></span></div>`}
+    </div>`).join("");
+  if (locks.every((l) => l.open)) { $("final").hidden = false; $("code").focus(); }
+}
+$("locks").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.o != null) { const l = locks[+b.dataset.l]; l.pick[+b.dataset.q] = +b.dataset.o; draw(); return; }
+  if (b.dataset.hint != null) {
+    const l = locks[+b.dataset.hint]; l.hint = true; penalty += 60;
+    l.qs.forEach((q, qi) => { const wrong = q.o.map((_, o) => o).filter((o) => o !== q.r); q.gone = wrong[Math.floor(Math.random() * wrong.length)]; if (l.pick[qi] === q.gone) l.pick[qi] = null; });
+    draw(); return;
+  }
+  if (b.dataset.try != null) {
+    const k = +b.dataset.try, l = locks[k];
+    const right = l.qs.filter((q, qi) => l.pick[qi] === q.r).length;
+    if (right === 3) { l.open = true; draw(); return; }
+    l.tries++; penalty += 30; fails++;
+    const card = $("lock" + k); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    $("m" + k).textContent = `${right} of 3 right. +30 seconds. Try again!`;
+    $("m" + k).style.color = "var(--bad)";
+  }
+});
+$("crack").onclick = () => {
+  if ($("code").value.trim() !== code.join("")) { $("codeMsg").textContent = "That's not it. Check the order: lock 1 to lock 6."; return; }
+  clearInterval(tick);
+  const t = elapsed();
+  $("game").hidden = true; $("won").hidden = false;
+  $("won").innerHTML = `<div class="big">🔓 Vault open!</div><p style="font-size:1.4rem;margin:8px 0"><strong>${G.esc($("tn").textContent)}</strong> escaped in <strong>${fmt(t)}</strong></p>
+    <p class="muted">${fails} wrong ${fails === 1 ? "try" : "tries"} · ${locks.filter((l) => l.hint).length} hints (penalties included)</p>
+    <p><button id="again">Play again</button> <a class="btn ghost" href="/games/">All class games</a></p>`;
+  $("again").onclick = () => { $("won").hidden = true; $("setup").hidden = false; };
+};
+$("code").addEventListener("keydown", (e) => { if (e.key === "Enter") $("crack").click(); });
+</script>
+</body>
+</html>

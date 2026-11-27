@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Games | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/games/games.css">
+<style>
+  .gcard { display: flex; flex-direction: column; }
+  .gcard .ic { font-size: 2rem; line-height: 1; margin-bottom: 6px; }
+  .gcard p { flex: 1; }
+  .who { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Review any unit</span>
+  <h1>Class Games</h1>
+  <p class="lead">Pick a unit, then pick a game. Every game makes a new set of questions each time you play.</p>
+  <div class="seg" id="units" style="margin:12px 0 18px"></div>
+  <div class="grid" id="cards"></div>
+</main>
+<footer>Intro to Business | Class games</footer>
+<script src="/games/games.js"></script>
+<script>
+const GAMES = [
+  { ic: "🏆", n: "Business Jeopardy", who: "Whole class · projector", d: "Teams pick a category and a value. Daily Double included.", h: (u) => `/review/jeopardy.html${u === "final" ? "" : "?unit=" + u}` },
+  { ic: "▲", n: "Four Corners", who: "Whole class · get up and move", d: "Four answers, four corners of the room. Survivor mode: wrong corners sit down.", h: (u) => `/games/corners.html?unit=${u}` },
+  { ic: "🔒", n: "Vault Escape", who: "Teams of 2-4 · one iPad", d: "Crack 6 locks to get the vault code. Fastest team wins.", h: (u) => `/games/vault.html?unit=${u}` },
+  { ic: "⚔️", n: "Desk Duel", who: "Partners · one iPad", d: "Same question on both halves of the screen. First correct tap scores.", h: (u) => `/games/duel.html?unit=${u}` },
+  { ic: "⏱️", n: "Speed Sort", who: "On your own · 60 seconds", d: "Fast sorting rounds for every unit.", h: () => `/review/speed-sort.html` },
+  { ic: "📝", n: "Practice Test", who: "On your own", d: "Test yourself and get a study plan by topic.", h: (u) => `/review/practice-test.html${u === "final" ? "" : "?unit=" + u}` },
+];
+let unit = G.unitParam() || "1";
+function draw() {
+  document.getElementById("cards").innerHTML = GAMES.map((g) => `<div class="card gcard"><span class="ic" aria-hidden="true">${g.ic}</span><span class="who">${g.who}</span><h3 style="margin-top:4px">${g.n}</h3><p>${g.d}</p><a class="btn" href="${g.h(unit)}">Play ${unit === "final" ? "all units" : "Unit " + unit}</a></div>`).join("");
+}
+G.unitPicker(document.getElementById("units"), unit, (u) => { unit = u; history.replaceState(null, "", "?unit=" + u); draw(); });
+draw();
+</script>
+</body>
+</html>

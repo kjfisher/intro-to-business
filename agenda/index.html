@@ -189,6 +189,7 @@ function show(n, keepNote, note) {
   if (l.exit.length) qr($("eq"), eUrl);
 }
 
+window.addEventListener("hashchange", () => { const x = new URLSearchParams(location.hash.slice(1)); if (x.get("l") && byN(x.get("l")) && +x.get("l") !== cur.n) { day = x.get("d") === "b" ? "b" : day; show(+x.get("l")); } });
 // start: #l=N&d=a in the address wins, otherwise today
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get("l") && byN(h.get("l"))) { day = h.get("d") === "b" ? "b" : day; show(+h.get("l")); } else goToday();

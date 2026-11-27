@@ -1,0 +1,13 @@
+/* Class games. Builds on /assets/style.css. */
+[hidden] { display: none !important; }
+.setup label.h { font-weight: 700; display: block; margin: 14px 0 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { background: #fff; color: var(--ink); border: 2px solid var(--line); padding: 8px 14px; }
+.seg button.on { border-color: var(--brand); background: var(--soft); color: var(--brand); font-weight: 700; }
+.names { display: flex; flex-wrap: wrap; gap: 8px; }
+.names input { font: inherit; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px; width: 200px; }
+.stage { position: fixed; inset: 0; z-index: 20; overflow: auto; }
+.stage .x { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.15); color: inherit; border: 2px solid rgba(255,255,255,.5); padding: 6px 12px; font-size: .95rem; z-index: 3; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
+.shake { animation: shake .35s; }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
