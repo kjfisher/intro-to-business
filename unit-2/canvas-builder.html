@@ -60,7 +60,7 @@
     <button id="checkBtn">Check my canvas</button>
     <button id="pitchBtn" class="ghost">Write my pitch</button>
     <button id="printBtn" class="ghost">Print / save as PDF</button>
-    <button id="exampleBtn" class="ghost">See the Corner Slice example</button>
+    <button id="exampleBtn" class="ghost">See the Avenue West example</button>
     <button id="clearBtn" class="ghost">Clear</button>
     <span class="saved" id="saved" aria-live="polite"></span>
   </div>
@@ -79,18 +79,18 @@
 const $ = (id) => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
 const B = [
-  { id: "kp", t: "Key Partners", q: "Who HELPS us? Suppliers, other businesses, people.", s: "biz", ex: "Cheese supplier, a delivery app, the school's sports boosters." },
-  { id: "ka", t: "Key Activities", q: "What must we DO well every day?", s: "biz", ex: "Make pizza fast, keep quality the same, post daily specials." },
-  { id: "kr", t: "Key Resources", q: "What do we NEED? Equipment, people, money, a place.", s: "biz", ex: "Ovens, recipes, location near school, staff." },
-  { id: "vp", t: "Value Proposition", q: "WHY will customers choose us? What problem do we solve?", s: "val", ex: "Hot, cheap slices in 5 minutes, 2 blocks from school." },
-  { id: "cr", t: "Customer Relationships", q: "HOW do we keep customers coming back?", s: "cust", ex: "Punch card (10th slice free); staff who know regulars." },
-  { id: "ch", t: "Channels", q: "HOW do we reach and deliver to customers?", s: "cust", ex: "Walk-in counter, online ordering page, delivery app, TikTok." },
-  { id: "cs", t: "Customer Segments", q: "WHO are we creating value for?", s: "cust", ex: "High school students; families; nearby office workers." },
-  { id: "co", t: "Cost Structure", q: "What do we SPEND money on?", s: "biz", ex: "Ingredients, wages, rent, utilities, app fees, ads." },
-  { id: "rs", t: "Revenue Streams", q: "How do we MAKE money? Include prices.", s: "biz", ex: "Slices $3.75, whole pizzas $18, catering, delivery fees." },
+  { id: "kp", t: "Key Partners", q: "Who HELPS us? Suppliers, other businesses, people.", s: "biz", ex: "Clothing suppliers, a shipping company, the university licensing office." },
+  { id: "ka", t: "Key Activities", q: "What must we DO well every day?", s: "biz", ex: "Pick styles that sell, keep sizes in stock, post new arrivals daily." },
+  { id: "kr", t: "Key Resources", q: "What do we NEED? Equipment, people, money, a place.", s: "biz", ex: "Inventory, the website, a location near campus, staff." },
+  { id: "vp", t: "Value Proposition", q: "WHY will customers choose us? What problem do we solve?", s: "val", ex: "Trendy clothes and game-day gear you can try on today, 2 blocks from campus." },
+  { id: "cr", t: "Customer Relationships", q: "HOW do we keep customers coming back?", s: "cust", ex: "Rewards card ($10 off every $100); staff who remember your size." },
+  { id: "ch", t: "Channels", q: "HOW do we reach and deliver to customers?", s: "cust", ex: "The store, the online shop, a game-day pop-up booth, TikTok." },
+  { id: "cs", t: "Customer Segments", q: "WHO are we creating value for?", s: "cust", ex: "College and high school students; families visiting campus; game-day fans." },
+  { id: "co", t: "Cost Structure", q: "What do we SPEND money on?", s: "biz", ex: "Clothes to sell, wages, rent, utilities, website fees, ads." },
+  { id: "rs", t: "Revenue Streams", q: "How do we MAKE money? Include prices.", s: "biz", ex: "Hoodies $49.99, tees $22, online orders, custom team orders." },
 ];
 const KEY = "bmc-draft";
-$("bmc").innerHTML = B.map((b) => `<div class="blk ${b.id} ${b.s}"><h3><label for="f-${b.id}">${b.t}</label></h3><div class="q">${b.q}</div><textarea id="f-${b.id}" rows="4"></textarea><details class="ex"><summary>Example</summary>Corner Slice: ${b.ex}</details></div>`).join("");
+$("bmc").innerHTML = B.map((b) => `<div class="blk ${b.id} ${b.s}"><h3><label for="f-${b.id}">${b.t}</label></h3><div class="q">${b.q}</div><textarea id="f-${b.id}" rows="4"></textarea><details class="ex"><summary>Example</summary>Avenue West: ${b.ex}</details></div>`).join("");
 function data() { const d = { name: $("bizName").value }; B.forEach((b) => (d[b.id] = $("f-" + b.id).value)); return d; }
 function fill(d) { $("bizName").value = d.name || ""; B.forEach((b) => ($("f-" + b.id).value = d[b.id] || "")); }
 let t;
@@ -101,7 +101,7 @@ try { const d = JSON.parse(store.get(KEY) || "null"); if (d) fill(d); } catch (e
 $("exampleBtn").onclick = () => {
   const cur = data(), empty = B.every((b) => !cur[b.id].trim()) && !cur.name.trim();
   if (!empty && !confirmReplace()) return;
-  const d = { name: "Corner Slice" }; B.forEach((b) => (d[b.id] = b.ex)); fill(d); save();
+  const d = { name: "Avenue West" }; B.forEach((b) => (d[b.id] = b.ex)); fill(d); save();
 };
 let pendingClear = false;
 function confirmReplace() {

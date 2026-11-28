@@ -48,9 +48,9 @@
   { n: 2, u: 1, a: "2027-08-19", b: "2027-08-20", kind: "lesson", src: ["/unit-1/", "Day 1"],
     t: "The Four Functions of Business",
     targets: ["name the four functions of business", "explain what each function does", "sort business tasks into the right function"],
-    plan: ["Warm-up: what does a pizza shop do all day?", "Mini-lesson: MAKE it, SELL it, MONEY, PEOPLE and PLANS", "Practice 1 + Who Owns It?", "Exit ticket"],
+    plan: ["Warm-up: what does a boutique do all day?", "Mini-lesson: MAKE it, SELL it, MONEY, PEOPLE and PLANS", "Practice 1 + Who Owns It?", "Exit ticket"],
     play: [["Who Owns It?", "/unit-1/who-owns-it.html"]],
-    warm: { t: "What does a pizza shop do all day?", p: "Make a list of every job that has to get done for a pizza shop to run for one day. Example: someone has to buy the cheese. Try for 10!", say: "One job at a pizza shop is ____." },
+    warm: { t: "What does a boutique do all day?", p: "Make a list of every job that has to get done for a boutique to run for one day. Example: someone has to order the hoodies. Try for 10!", say: "One job at a boutique is ____." },
     exit: [
       mc("Which function? Paying workers", FUNCS, 2, "Paying people is about money: finance."),
       mc("Which function? A TV ad", FUNCS, 1, "Ads help SELL it: marketing."),
@@ -63,7 +63,7 @@
     targets: ["tell goods from services", "name the four types of businesses by what they do", "tell a for-profit business from a nonprofit"],
     plan: ["Warm-up: thing or action?", "Mini-lesson: goods vs. services; manufacturer, wholesaler, retailer, service", "Practice 2", "Exit ticket"],
     play: [["Who Owns It?", "/unit-1/who-owns-it.html"], ["Unit 1 Vocabulary", "/unit-1/vocab.html"]],
-    warm: { t: "Thing or action?", p: "Sort these: a phone case, a haircut, a pizza, a ride from a ride-share app, concert tickets, a car wash, a hoodie, phone repair.", say: "____ is a thing you can hold. ____ is something someone does for you." },
+    warm: { t: "Thing or action?", p: "Sort these: a phone case, a haircut, sneakers, a ride from a ride-share app, concert tickets, a car wash, a hoodie, phone repair.", say: "____ is a thing you can hold. ____ is something someone does for you." },
     exit: [
       mc("A haircut is a...", ["good", "service"], 1, "A haircut is something someone does for you."),
       mc("A phone case is a...", ["good", "service"], 0, "You can hold a phone case."),
@@ -97,7 +97,7 @@
     targets: ["explain unlimited vs. limited liability", "explain how each form of ownership is taxed", "explain double taxation with numbers"],
     plan: ["Warm-up: what could you lose?", "Mini-lesson: liability and taxes", "Practice 5", "Exit ticket"],
     play: [["Who Owns It?", "/unit-1/who-owns-it.html"]],
-    warm: { t: "What could you lose?", p: "A customer slips on a wet floor and sues Corner Slice for $100,000. The business only has $30,000. Where could the rest of the money come from?", say: "If the business can't pay, ____ might have to pay." },
+    warm: { t: "What could you lose?", p: "A customer trips over a display rack and sues Avenue West for $100,000. The business only has $30,000. Where could the rest of the money come from?", say: "If the business can't pay, ____ might have to pay." },
     exit: [
       mc("Unlimited liability means...", ["the owner's personal money and things can be used to pay business debts", "the business can borrow as much as it wants", "the owner never pays taxes"], 0),
       num("A corporation earns $50,000. Corporate tax is 21%. How much tax does it pay?", 10500, { pre: "$", why: "$50,000 × 0.21 = $10,500." }),
@@ -106,8 +106,8 @@
   { n: 7, u: 1, a: "2027-09-02", b: "2027-09-03", kind: "lesson", src: ["/unit-1/", "Day 6"],
     t: "Business Trends + Case Study",
     targets: ["explain what a business trend is", "describe 5 trends changing business today", "analyze how a business adapts to trends (case study)"],
-    plan: ["Warm-up: how has buying changed?", "Mini-lesson: five trends", "Case study: Corner Slice Goes Digital", "Exit ticket"],
-    play: [["Case: Corner Slice Goes Digital", "/unit-1/case-study.html"]],
+    plan: ["Warm-up: how has buying changed?", "Mini-lesson: five trends", "Case study: Avenue West Goes Digital", "Exit ticket"],
+    play: [["Case: Avenue West Goes Digital", "/unit-1/case-study.html"]],
     warm: { t: "How has buying changed?", p: "Think about how your parents or grandparents bought food, music, or clothes at your age. How do YOU buy those things now? List 2 differences.", say: "Before, people ____. Now, people ____." },
     exit: [
       mc("Which of these is one of the 5 business trends?", ["Sustainability", "Bartering", "Mail-order catalogs"], 0),
@@ -175,7 +175,7 @@
     targets: ["explain what the Business Model Canvas is", "fill in customer segments, value proposition, channels, and customer relationships"],
     plan: ["Warm-up: who is it for?", "Mini-lesson: the 4 customer blocks", "Practice 4 + Canvas Builder", "Exit ticket"],
     play: [["Canvas Builder", "/unit-2/canvas-builder.html"]],
-    warm: { t: "Who is it for?", p: "Who are Corner Slice's customers? List as many groups as you can. Why do they choose Corner Slice instead of a national chain?", say: "Corner Slice's customers include ____ because ____." },
+    warm: { t: "Who is it for?", p: "Who are Avenue West's customers? List as many groups as you can. Why do they choose Avenue West instead of a giant online store?", say: "Avenue West's customers include ____ because ____." },
     exit: [
       mc("Name the block: WHO are our customers?", BLOCKS, 0),
       mc("Name the block: WHY will customers choose us?", BLOCKS, 1),
@@ -187,12 +187,12 @@
     targets: ["fill in revenue streams, cost structure, key resources, key activities, and key partners", "complete a full canvas"],
     plan: ["Warm-up: where does the money go?", "Mini-lesson: the money and back-office blocks", "Practice 5 + Canvas Builder", "Exit ticket"],
     play: [["Canvas Builder", "/unit-2/canvas-builder.html"]],
-    warm: { t: "Where does the money go?", p: "List 4 things Corner Slice spends money on. List 2 ways it makes money.", say: "Corner Slice spends money on ____ and makes money from ____." },
+    warm: { t: "Where does the money go?", p: "List 4 things Avenue West spends money on. List 2 ways it makes money.", say: "Avenue West spends money on ____ and makes money from ____." },
     exit: [
       mc("Name the block: rent and wages", BLOCKS2, 1),
       mc("Name the block: selling memberships", BLOCKS2, 0),
       mc("Name the block: a supplier who delivers ingredients", BLOCKS2, 3),
-      mc("Name the block: ovens and a kitchen", BLOCKS2, 2),
+      mc("Name the block: racks and a storefront", BLOCKS2, 2),
       txt("Why must revenue be bigger than costs?"),
     ] },
   { n: 15, u: 2, a: "2027-09-27", b: "2027-09-28", kind: "lesson", src: ["/unit-2/", "Day 6"],
@@ -261,7 +261,7 @@
     warm: { t: "How do they know?", p: "Your phone shows you ads for things you just talked about or searched. How do you think businesses know what you like? List as many ways as you can.", say: "Businesses know what I like because ____." },
     exit: [
       mc("A loyalty card tracks your orders. This is...", ["a survey", "observation", "data"], 2),
-      mc("Why is \"Don't you love our new pizza?\" a bad survey question?", ["It pushes people toward one answer", "It is too long", "It asks about pizza"], 0, "It's a leading question."),
+      mc("Why is \"Don't you love our new jeans?\" a bad survey question?", ["It pushes people toward one answer", "It is too long", "It asks about jeans"], 0, "It's a leading question."),
       txt("Rewrite it as a good survey question."),
     ] },
   { n: 21, u: 3, a: "2027-10-15", b: "2027-10-18", kind: "lesson", src: ["/unit-3/", "Day 4"],
@@ -290,8 +290,8 @@
   { n: 23, u: 3, a: "2027-10-21", b: "2027-10-22", kind: "lesson", src: ["/unit-3/", "Day 6"],
     t: "Target Marketing + Case Study",
     targets: ["explain target market and market segmentation", "name the 4 ways to segment a market", "build a buyer persona"],
-    plan: ["Warm-up: who is this ad for?", "Mini-lesson: segmentation and buyer personas", "Case study: Corner Slice's New Crowd", "Exit ticket"],
-    play: [["Case: Corner Slice's New Crowd", "/unit-3/case-study.html"]],
+    plan: ["Warm-up: who is this ad for?", "Mini-lesson: segmentation and buyer personas", "Case study: Avenue West's New Crowd", "Exit ticket"],
+    play: [["Case: Avenue West's New Crowd", "/unit-3/case-study.html"]],
     warm: { t: "Who is this ad for?", p: "A minivan ad shows car seats, a dog, and soccer gear. Who is the ad trying to reach? Age? Family? Lifestyle?", say: "This ad is for ____ because ____." },
     exit: [
       mc("Target market means...", ["the group a business chooses to focus on", "every person who might buy", "the store where products are sold"], 0),
@@ -319,7 +319,7 @@
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("$19.99 is which pricing strategy?", ["Charm", "Prestige", "Decoy"], 0),
       mc("Friends and influencers are which kind of influence?", ["Social", "Personal", "Economic"], 0),
-      mc("'Buys pizza after school 3 times a week' is which segmentation?", ["Behavioral", "Geographic", "Demographic"], 0) ] },
+      mc("'Shops on weekends and game days' is which segmentation?", ["Behavioral", "Geographic", "Demographic"], 0) ] },
     exit: [] },
 
   /* ---------------- Unit 4 ---------------- */
@@ -417,7 +417,7 @@
     plan: ["Warm-up: 3 quick review questions", "Unit 4 test", "When you finish: Shift It!"],
     play: [["Four Corners", "/games/corners.html?unit=4"], ["Vault Escape", "/games/vault.html?unit=4"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Vocabulary", "/economics/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
-      mc("An oven in a pizza shop is which factor of production?", ["Capital", "Land", "Labor"], 0),
+      mc("A clothing rack in a boutique is which factor of production?", ["Capital", "Land", "Labor"], 0),
       mc("The price is BELOW equilibrium. Surplus or shortage?", ["Shortage", "Surplus"], 0),
       mc("A new phone makes fans line up. Which shifts?", ["Demand right", "Supply right", "Demand left"], 0) ] },
     exit: [] },
@@ -426,9 +426,9 @@
   { n: 34, u: 5, a: "2027-11-22", b: "2027-11-23", kind: "lesson", src: ["/accounting/", "Day 1"],
     t: "What a Business Owns and Owes",
     targets: ["explain what accounting is and who uses it", "sort items into assets, liabilities, and owner's equity", "use the accounting equation to find a missing amount"],
-    plan: ["Warm-up: did Corner Slice make money?", "Mini-lesson: A = L + OE", "Practice 1 + Balance It!", "Exit ticket"],
+    plan: ["Warm-up: did Avenue West make money?", "Mini-lesson: A = L + OE", "Practice 1 + Balance It!", "Exit ticket"],
     play: [["Balance It!", "/accounting/balance-it.html"]],
-    warm: { t: "Did Corner Slice make money?", p: "Corner Slice sold $12,000 of pizza last month. Did the shop make money? How do you know? What else would you need to know? Who besides the owner might care?", say: "I think Corner Slice did / did not make money because ____." },
+    warm: { t: "Did Avenue West make money?", p: "Avenue West sold $12,000 of clothes last month. Did the shop make money? How do you know? What else would you need to know? Who besides the owner might care?", say: "I think Avenue West did / did not make money because ____." },
     exit: [
       num("Liabilities = $8,000. Owner's equity = $12,000. Assets = ?", 20000, { pre: "$", why: "A = L + OE = $8,000 + $12,000 = $20,000." }),
       mc("A delivery truck is an...", ["Asset", "Liability"], 0),
@@ -441,11 +441,11 @@
     t: "Revenue, Expenses, and Profit",
     targets: ["tell revenue from expenses", "calculate net income or net loss", "read and build an income statement"],
     plan: ["Warm-up: owns or owes?", "Mini-lesson: the income statement", "Practice 2", "Exit ticket"],
-    play: [["Balance It!", "/accounting/balance-it.html"], ["Run Corner Slice", "/run-corner-slice/"]],
+    play: [["Balance It!", "/accounting/balance-it.html"], ["Run Avenue West", "/run-avenue-west/"]],
     warm: { t: "Owns or owes?", p: "Answer all five.", q: [
       mc("A cash register", ["Asset", "Liability", "Owner's equity"], 0),
       mc("A credit card balance", ["Asset", "Liability", "Owner's equity"], 1),
-      mc("Flour and cheese on the shelf", ["Asset", "Liability", "Owner's equity"], 0),
+      mc("Clothes on the racks waiting to be sold", ["Asset", "Liability", "Owner's equity"], 0),
       mc("The owner's $5,000 investment", ["Asset", "Liability", "Owner's equity"], 2),
       num("Assets $40,000. Liabilities $18,000. Owner's equity = ?", 22000, { pre: "$" }) ] },
     exit: [
@@ -474,7 +474,7 @@
     t: "Budgeting and Using Statements",
     targets: ["explain what a budget is and why businesses use one", "tell fixed expenses from variable expenses", "compare a budget to actual results", "use statements to make a decision"],
     plan: ["Warm-up: your $400", "Mini-lesson: budgets, fixed vs. variable", "Practice 4", "Exit ticket"],
-    play: [["Budget Check", "/accounting/budget-check.html"], ["Run Corner Slice", "/run-corner-slice/"]],
+    play: [["Budget Check", "/accounting/budget-check.html"], ["Run Avenue West", "/run-avenue-west/"]],
     warm: { t: "Your $400", p: "You earn $400 a month at a part-time job. Make a plan: where does every dollar go? Which costs are the same every month? Which change?", say: "Every month I would spend $____ on ____ and save $____." },
     exit: [
       mc("A budget is...", ["a plan for how money will be earned and spent", "a record of last year's sales", "a type of bank loan"], 0),

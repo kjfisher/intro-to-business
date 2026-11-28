@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corner Slice's New Crowd | Intro to Business</title>
+<title>Avenue West's New Crowd | Intro to Business</title>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/case-study.css">
 <style>
@@ -40,45 +40,45 @@
 </div></header>
 <main>
   <span class="tag">Case study · Day 6</span>
-  <h1>Corner Slice's New Crowd</h1>
-  <p class="lead">A community college just opened four blocks away. Can Corner Slice win its 3,000 students with $1,500?</p>
+  <h1>Avenue West's New Crowd</h1>
+  <p class="lead">Thousands of fans and alumni visit on game weekends. Can Avenue West win more of them with $1,500?</p>
   <div id="cs"></div>
 </main>
 <footer>Intro to Business | Unit 3</footer>
 <script src="/assets/case-study.js"></script>
 <script>
 const has = CaseStudy.has, esc = CaseStudy.esc;
-const WHEN = [["Lunch", 18], ["Dinner (5-8 p.m.)", 22], ["Late night (after 9 p.m.)", 40]];
-const WHAT = [["Low price", 36], ["Delivery", 26], ["Healthy options", 8], ["Place to study", 10]];
-const tbl = (title, rows) => `<table class="datatbl"><tr><th>${title}</th><th style="text-align:right">Students</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("")}</table>`;
+const WHEN = [["Morning", 18], ["Before game (5-8 p.m.)", 22], ["After game (after 9 p.m.)", 40]];
+const WHAT = [["Low price", 36], ["Ship to home", 26], ["Eco-friendly", 8], ["Gift wrapping", 10]];
+const tbl = (title, rows) => `<table class="datatbl"><tr><th>${title}</th><th style="text-align:right">Visitors</th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("")}</table>`;
 const bars = (title, rows) => `<h3>${title}</h3>` + rows.map((r) => `<div class="bar"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${r[1] / 40 * 100}%"></div></div><span class="v">${r[1]}</span></div>`).join("");
 
 const APPEALS = ["Happiness", "Belonging", "Fear", "Excitement", "Nostalgia", "Status"];
 const CHANNELS = [
-  { id: "social", n: "TikTok and Instagram ads near campus", c: 500 },
-  { id: "flyers", n: "Flyers and posters on campus", c: 150 },
-  { id: "paper", n: "Ad in the campus newspaper", c: 300 },
-  { id: "booth", n: "Free-slice booth at the student center", c: 400 },
-  { id: "app", n: "Late-night promo on a delivery app", c: 350 },
+  { id: "social", n: "Facebook and Instagram ads aimed at alumni", c: 500 },
+  { id: "flyers", n: "Flyers at hotels and the stadium", c: 150 },
+  { id: "paper", n: "Ad in the game-day program", c: 300 },
+  { id: "booth", n: "Pop-up booth at the tailgate lot", c: 400 },
+  { id: "app", n: "After-game email deal with free shipping", c: 350 },
   { id: "radio", n: "Radio ad on a local station", c: 900 },
   { id: "billboard", n: "Billboard on the highway", c: 2000 },
 ];
 
 CaseStudy.run({
   id: "u3-new-crowd",
-  title: "Case Study: Corner Slice's New Crowd",
+  title: "Case Study: Avenue West's New Crowd",
   kicker: "Unit 3 · Day 6 · Target marketing",
   story: {
-    title: "Corner Slice's New Crowd",
+    title: "Avenue West's New Crowd",
     paras: [
-      [["now", "Corner Slice sells most of its pizza to high school students after school."], ["college", "But a community college just opened four blocks away, and Maria and Dev want to win some of its 3,000 students."], ["budget", "They have $1,500 to spend on marketing this semester."]],
-      [["survey", "They surveyed 80 college students outside the campus."], ["demo", "Most are 18-24, work part-time, and take night classes."], ["late", "Many say they study late and want food after 9 p.m."], ["close", "Corner Slice closes at 8 p.m."]],
+      [["now", "Avenue West sells most of its clothes to college students."], ["college", "But on game weekends, thousands of visiting fans, parents, and alumni come to town, and Nina and Dev want to win more of them."], ["budget", "They have $1,500 to spend on marketing this season."]],
+      [["survey", "They surveyed 80 visitors outside the stadium."], ["demo", "Most are 35-60, have full-time jobs, and come to town a few weekends a year."], ["late", "Many say they want to shop after the game ends around 9 p.m."], ["close", "Avenue West closes at 8 p.m."]],
     ],
-    extra: `<p class="small muted" style="margin-bottom:2px"><strong>Survey of 80 college students</strong></p>${tbl("When do you want food?", WHEN)}${tbl("What matters most?", WHAT)}`,
+    extra: `<p class="small muted" style="margin-bottom:2px"><strong>Survey of 80 visiting fans</strong></p>${tbl("When do you want to shop?", WHEN)}${tbl("What matters most?", WHAT)}`,
   },
   steps: [
     { type: "sort", cols: 2, kicker: "Question 1 · Segment the market",
-      q: "Segment the college students 4 ways. Sort each fact from the case.",
+      q: "Segment the visiting fans 4 ways. Sort each fact from the case.",
       bins: [
         { id: "demo", label: "Demographic", def: "WHO: age, income, job, education" },
         { id: "geo", label: "Geographic", def: "WHERE they are" },
@@ -86,67 +86,67 @@ CaseStudy.run({
         { id: "beh", label: "Behavioral", def: "WHAT THEY DO: when and how they buy" },
       ],
       items: [
-        { t: "Most are 18-24", bin: "demo", why: "Age is demographic." },
-        { t: "Most work part-time", bin: "demo", why: "Job and income are demographic." },
-        { t: "They are college students", bin: "demo", why: "Education is demographic." },
-        { t: "The campus is four blocks from Corner Slice", bin: "geo", why: "Location is geographic." },
-        { t: "3,000 students at one nearby campus", bin: "geo", why: "Where the customers are is geographic." },
+        { t: "Most are 35-60", bin: "demo", why: "Age is demographic." },
+        { t: "Most have full-time jobs", bin: "demo", why: "Job and income are demographic." },
+        { t: "Many are parents and alumni", bin: "demo", why: "Family and education are demographic." },
+        { t: "They live out of town", bin: "geo", why: "Location is geographic." },
+        { t: "They gather at the stadium a few blocks away", bin: "geo", why: "Where the customers are is geographic." },
         { t: "36 of 80 say low price matters most", bin: "psy", why: "What people value is psychographic." },
-        { t: "They take night classes and study late", bin: "psy", why: "A late-night lifestyle is psychographic." },
-        { t: "40 of 80 want food after 9 p.m.", bin: "beh", why: "WHEN they buy is behavioral." },
-        { t: "Only 18 of 80 want food at lunch", bin: "beh", why: "WHEN they buy is behavioral." },
+        { t: "They are proud of the team and love traditions", bin: "psy", why: "Values and interests are psychographic." },
+        { t: "40 of 80 want to shop after the game", bin: "beh", why: "WHEN they buy is behavioral." },
+        { t: "Only 18 of 80 want to shop in the morning", bin: "beh", why: "WHEN they buy is behavioral." },
       ] },
 
     { type: "num", kicker: "Question 2 · Read the data",
       q: "Look at the survey data. Answer using the numbers.",
-      pre(el) { el.innerHTML = `<div class="bars">${bars("When do you want food? (80 students)", WHEN)}${bars("What matters most? (80 students)", WHAT)}</div>`; },
+      pre(el) { el.innerHTML = `<div class="bars">${bars("When do you want to shop? (80 visitors)", WHEN)}${bars("What matters most? (80 visitors)", WHAT)}</div>`; },
       parts: [
-        { q: "What percent of the students want food late at night?", answer: 50, suffix: "%", why: "40 out of 80 = 40 ÷ 80 = 0.5 = 50%." },
+        { q: "What percent of the visitors want to shop after the game?", answer: 50, suffix: "%", why: "40 out of 80 = 40 ÷ 80 = 0.5 = 50%." },
         { q: "What percent say low price matters most?", answer: 45, suffix: "%", why: "36 ÷ 80 = 0.45 = 45%." },
-        { q: "How many more students picked low price than delivery?", answer: 10, why: "36 − 26 = 10 more students." },
+        { q: "How many more visitors picked low price than shipping?", answer: 10, why: "36 − 26 = 10 more visitors." },
       ] },
 
-    { type: "write", kicker: "Question 2 · What does the data tell Corner Slice?",
-      q: "What does the survey data tell Corner Slice? Use at least two numbers.",
-      frame: "<strong>Say it:</strong> The survey shows that ____ out of 80 students ____. This means Corner Slice should ____.",
+    { type: "write", kicker: "Question 2 · What does the data tell Avenue West?",
+      q: "What does the survey data tell Avenue West? Use at least two numbers.",
+      frame: "<strong>Say it:</strong> The survey shows that ____ out of 80 visitors ____. This means Avenue West should ____.",
       starter: "The survey shows that ",
       min: 25,
-      checks: [{ label: "Uses at least two numbers", test: has.numbers(2) }, { label: "Says what Corner Slice should do", test: has.any(["should", "need", "could"]) }] },
+      checks: [{ label: "Uses at least two numbers", test: has.numbers(2) }, { label: "Says what Avenue West should do", test: has.any(["should", "need", "could"]) }] },
 
     { type: "mc", opinion: true, kicker: "Question 3 · Target market",
-      q: "Is the college a good target market for Corner Slice?",
+      q: "Are visiting fans a good target market for Avenue West?",
       options: [
-        { t: "Yes, as it is now", fb: "Think about this: Corner Slice closes at 8 p.m., and half the students want food after 9." },
-        { t: "Yes, but only if Corner Slice makes changes", fb: "What would have to change? Look at the hours and what students value." },
-        { t: "No", fb: "What evidence makes it a bad fit? Remember there are 3,000 students just four blocks away." },
+        { t: "Yes, as it is now", fb: "Think about this: Avenue West closes at 8 p.m., and half the visitors want to shop after 9." },
+        { t: "Yes, but only if Avenue West makes changes", fb: "What would have to change? Look at the hours and what visitors value." },
+        { t: "No", fb: "What evidence makes it a bad fit? Remember thousands of fans come every game weekend." },
       ],
-      explain: { q: "Defend your answer with evidence.", frame: "<strong>Say it:</strong> The college (is / is not) a good target market because ____. The case says \"____.\"", starter: "The college is ", min: 25, checks: [{ label: "Uses evidence (a number or a quote)", test: (t) => has.number(t) || has.quote(t) }] } },
+      explain: { q: "Defend your answer with evidence.", frame: "<strong>Say it:</strong> Visiting fans (are / are not) a good target market because ____. The case says \"____.\"", starter: "Visiting fans are ", min: 25, checks: [{ label: "Uses evidence (a number or a quote)", test: (t) => has.number(t) || has.quote(t) }] } },
 
     { type: "mc", opinion: true, kicker: "Question 4 · Pricing strategy",
-      q: "Which pricing strategy should Corner Slice use for college students?",
-      help: "Charm = ends in 99. Prestige = round and high. Bundle = combo. Anchor = 'was $X'. Decoy = an option that makes another look good. Free = 'free delivery over $15.'",
+      q: "Which pricing strategy should Avenue West use for visiting fans?",
+      help: "Charm = ends in 99. Prestige = round and high. Bundle = combo. Anchor = 'was $X'. Decoy = an option that makes another look good. Free = 'free shipping over $75.'",
       options: [
-        { t: "Charm pricing ($4.99 a slice)", fb: "Charm pricing makes prices feel lower. That fits students who care about low price." },
-        { t: "Prestige pricing ($30 pizza)", fb: "Careful: 36 of 80 students said low price matters most. Prestige pricing is for luxury buyers." },
-        { t: "Bundle pricing (late-night 2 slices + drink for $7)", fb: "A combo feels like a deal, and it can be built around late-night studying." },
-        { t: "Anchor pricing (\"Was $16, now $11\")", fb: "Anchoring makes a deal look bigger. Will it keep students coming back?" },
-        { t: "Decoy pricing (small $8, medium $11, large $12)", fb: "A decoy pushes buyers toward the large. Does that help price-conscious students?" },
-        { t: "Free (free delivery over $15)", fb: "26 students said delivery matters most, so this connects to the data." },
+        { t: "Charm pricing ($49.99 hoodies)", fb: "Charm pricing makes prices feel lower. That fits fans who care about low price." },
+        { t: "Prestige pricing ($200 jackets)", fb: "Careful: 36 of 80 visitors said low price matters most. Prestige pricing is for luxury buyers." },
+        { t: "Bundle pricing (hoodie + hat for $55)", fb: "A bundle feels like a deal, and fans like matching game-day gear." },
+        { t: "Anchor pricing (\"Was $80, now $55\")", fb: "Anchoring makes a deal look bigger. Will it bring fans back next season?" },
+        { t: "Decoy pricing (tee $25, hoodie $48, hoodie + tee $55)", fb: "A decoy pushes buyers toward the bigger set. Does that help price-conscious fans?" },
+        { t: "Free (free shipping over $75)", fb: "26 visitors said shipping to home matters most, so this connects to the data." },
       ],
-      explain: { q: "Why? Connect it to the survey.", frame: "<strong>Say it:</strong> ____ pricing works for college students because ____ students said ____.", min: 15, checks: [{ label: "Uses a number from the survey", test: has.number }] } },
+      explain: { q: "Why? Connect it to the survey.", frame: "<strong>Say it:</strong> ____ pricing works for visiting fans because ____ visitors said ____.", min: 15, checks: [{ label: "Uses a number from the survey", test: has.number }] } },
 
     { type: "custom", kicker: "Question 5 · Buyer persona",
-      q: "Write a buyer persona for one college student.",
-      help: "Make one realistic student from the case. Example from class: Jordan, 16, junior, part-time job, loves gaming, buys food after school 3 times a week.",
+      q: "Write a buyer persona for one visiting fan.",
+      help: "Make one realistic visitor from the case. Example from class: Jordan, 19, sophomore, lives in a dorm, loves sneakers, shops on weekends.",
       render(body, api) {
-        const F = [["name", "Name", "e.g. Ana"], ["age", "Age", "18-24"], ["where", "Where (lives, works, studies)", "e.g. apartment near campus"], ["thinks", "Thinks (values, interests)", "e.g. wants to save money"], ["does", "Does (habits, when they buy)", "e.g. studies until midnight"], ["wants", "Wants from Corner Slice", "e.g. cheap food after 9 p.m."]];
+        const F = [["name", "Name", "e.g. Ana"], ["age", "Age", "35-60"], ["where", "Where (lives, works)", "e.g. two hours away; nurse"], ["thinks", "Thinks (values, interests)", "e.g. proud alum, likes a deal"], ["does", "Does (habits, when they buy)", "e.g. comes to 3 games a year"], ["wants", "Wants from Avenue West", "e.g. team gear after the game"]];
         const v = Object.assign({}, api.saved || {});
         body.innerHTML = `<div class="persona">${F.map(([k, l, ph]) => `<div class="field"><label for="p_${k}">${l}</label><input class="cs-in" id="p_${k}" placeholder="${ph}" ${k === "age" ? 'type="number" inputmode="numeric"' : ""}></div>`).join("")}</div><div class="pcard" id="pc"></div>`;
         function paint() {
           body.querySelector("#pc").innerHTML = `<h3>${esc(v.name || "Name")}, ${esc(v.age || "age")}</h3><div class="muted small">${esc(v.where || "Where")}</div>
             <div class="grid3"><div><strong>Thinks</strong>${esc(v.thinks || "")}</div><div><strong>Does</strong>${esc(v.does || "")}</div><div><strong>Wants</strong>${esc(v.wants || "")}</div></div>`;
           const full = F.every(([k]) => (v[k] || "").toString().trim());
-          if (full) { api.complete(Object.assign({}, v)); const a = +v.age; api.feedback(a && (a < 18 || a > 24) ? "Your persona is done. Check the age: most of the surveyed students are 18-24." : "Persona done! Make sure it matches the survey.", !(a && (a < 18 || a > 24))); }
+          if (full) { api.complete(Object.assign({}, v)); const a = +v.age; api.feedback(a && (a < 35 || a > 60) ? "Your persona is done. Check the age: most of the surveyed visitors are 35-60." : "Persona done! Make sure it matches the survey.", !(a && (a < 35 || a > 60))); }
           else { api.save(Object.assign({}, v)); api.uncomplete(); api.feedback(""); }
         }
         F.forEach(([k]) => { const i = body.querySelector("#p_" + k); i.value = v[k] || ""; i.oninput = () => { v[k] = i.value; paint(); }; });
@@ -187,14 +187,14 @@ CaseStudy.run({
 
     { type: "write", kicker: "Question 6 · Why this ad plan?",
       q: "Why did you pick that appeal and those channels?",
-      frame: "<strong>Say it:</strong> I chose the ____ appeal because college students ____. I spent money on ____ because ____.",
+      frame: "<strong>Say it:</strong> I chose the ____ appeal because visiting fans ____. I spent money on ____ because ____.",
       min: 25,
-      checks: [{ label: "Explains the appeal", test: has.any(APPEALS.map((a) => a.toLowerCase())) }, { label: "Connects to the students (survey or case)", test: (t) => has.number(t) || has.any(["student", "late", "night", "price", "study"])(t) }] },
+      checks: [{ label: "Explains the appeal", test: has.any(APPEALS.map((a) => a.toLowerCase())) }, { label: "Connects to the visitors (survey or case)", test: (t) => has.number(t) || has.any(["fan", "alum", "game", "price", "ship"])(t) }] },
 
     { type: "write", kicker: "Question 7 · Your recommendation",
-      q: "What <strong>one</strong> change should Corner Slice make to win this crowd? Use evidence.",
-      frame: "<strong>Claim:</strong> Corner Slice should ____.<br><strong>Evidence:</strong> The survey shows ____. The case says \"____.\"<br><strong>Reasoning:</strong> This will win college students because ____.",
-      starter: 'Claim: Corner Slice should . Evidence: The survey shows . The case says "". Reasoning: ',
+      q: "What <strong>one</strong> change should Avenue West make to win this crowd? Use evidence.",
+      frame: "<strong>Claim:</strong> Avenue West should ____.<br><strong>Evidence:</strong> The survey shows ____. The case says \"____.\"<br><strong>Reasoning:</strong> This will win visiting fans because ____.",
+      starter: 'Claim: Avenue West should . Evidence: The survey shows . The case says "". Reasoning: ',
       min: 40,
       checks: [{ label: "Uses a number from the survey", test: has.number }, { label: "Quotes the case", test: has.quote }] },
   ],

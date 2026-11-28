@@ -2,7 +2,7 @@
    A page defines a CASE object and calls CaseStudy.run(CASE, document.getElementById("cs")).
 
    CASE = {
-     id: "u1-corner-slice-digital",        // used for saving progress in this browser
+     id: "u1-avenue-west-digital",        // used for saving progress in this browser
      title, kicker,                         // shown on the summary
      story: { title, paras: [[sentence, ...], ...], extra: "<html>" },
         // a sentence is "text" or ["key", "text"]; keys default to "p.s"

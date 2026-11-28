@@ -51,12 +51,12 @@ const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math
 const money = (n) => (n < 0 ? "($" + Math.abs(n).toLocaleString() + ")" : "$" + n.toLocaleString());
 const SORT = [
   ["Cash in the bank", "Asset", "The business owns it."], ["A delivery van the business owns", "Asset", "The business owns it."],
-  ["Ovens and equipment", "Asset", "The business owns them."], ["Ingredients on the shelf", "Asset", "Supplies the business owns."],
+  ["Clothing racks and equipment", "Asset", "The business owns them."], ["Clothes on the racks to sell", "Asset", "Inventory the business owns."],
   ["Money a customer still owes the business", "Asset", "It is money coming TO the business, so it is an asset."],
   ["A bank loan", "Liability", "The business owes it back to the bank."], ["An unpaid electric bill", "Liability", "The business owes it."],
   ["Money owed to a supplier", "Liability", "The business owes it."], ["A credit card balance", "Liability", "The business owes it."],
   ["The owner's investment in the business", "Owner's equity", "It is the owner's share of the business."],
-  ["Pizza sales", "Revenue", "Money earned from selling."], ["Fees for a catering job", "Revenue", "Money earned from a service."],
+  ["Clothing sales", "Revenue", "Money earned from selling."], ["Fees for hemming jeans", "Revenue", "Money earned from a service."],
   ["Money from haircuts at a salon", "Revenue", "Money earned from selling a service."],
   ["Rent for the shop", "Expense", "A cost of running the business."], ["Workers' wages", "Expense", "A cost of running the business."],
   ["Social media ads", "Expense", "A cost of running the business."], ["The monthly water bill", "Expense", "A cost of running the business."],
