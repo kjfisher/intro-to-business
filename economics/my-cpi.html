@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Inflation Rate | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+  .sec { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+  .item label { font-weight: 600; }
+  .item small { display: block; color: var(--muted); font-weight: 400; }
+  .money { display: flex; align-items: center; gap: 4px; }
+  .money input { font: inherit; width: 100%; padding: 7px 8px; border: 2px solid var(--line); border-radius: 8px; text-align: right; }
+  .money input:focus { border-color: var(--brand); outline: none; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .presets button { font-size: .92rem; padding: 7px 12px; }
+  .sticky { position: sticky; top: 12px; }
+  .rate { font-size: 3rem; font-weight: 800; line-height: 1; margin: 6px 0; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .cmp div { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+  .cmp span { display: block; font-size: .82rem; color: var(--muted); }
+  .cmp b { font-size: 1.25rem; }
+  .bars { display: grid; gap: 6px; margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.6em; gap: 8px; align-items: center; font-size: .9rem; }
+  .bar .track { background: var(--line); border-radius: 6px; height: 12px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 6px; }
+  .bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .meter { position: relative; height: 16px; background: var(--line); border-radius: 8px; margin: 18px 0 26px; }
+  .meter .m { position: absolute; top: -6px; width: 4px; height: 28px; border-radius: 2px; transform: translateX(-2px); }
+  .meter .lbl { position: absolute; top: 24px; font-size: .78rem; font-weight: 700; transform: translateX(-50%); white-space: nowrap; }
+  .pos { color: var(--bad); } .neg { color: var(--good); }
+  details.more { margin-top: 10px; } details.more summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+  table.src { width: 100%; border-collapse: collapse; font-size: .88rem; } table.src td, table.src th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; } table.src td:last-child { text-align: right; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <span class="tag">Unit 4 · Day 6 · Economic indicators</span>
+  <h1>My Inflation Rate</h1>
+  <p class="lead">The official Consumer Price Index says prices rose <b>3.7%</b> in a year. But nobody buys the "average" basket. Enter what YOU spend in a typical month and find your personal inflation rate.</p>
+
+  <div class="wrap">
+    <section class="card">
+      <h2 style="margin-top:0">1. What do you spend in a month?</h2>
+      <p class="small muted" style="margin:0">Type dollars per month. Leave a box at 0 if you don't buy it. Your numbers stay on this device.</p>
+      <div class="presets"><button type="button" class="ghost" id="pTeen">Teen example</button><button type="button" class="ghost" id="pFam">Family example</button><button type="button" class="ghost" id="pClear">Clear all</button></div>
+      <div id="items"></div>
+    </section>
+
+    <section class="card sticky" aria-live="polite">
+      <h2 style="margin-top:0">2. Your results</h2>
+      <div class="small muted">My personal inflation rate</div>
+      <div class="rate" id="rate">–</div>
+      <div id="vs" class="small"></div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <div class="cmp">
+        <div><span>My monthly spending now</span><b id="now">$0</b></div>
+        <div><span>The same stuff a year ago</span><b id="then">$0</b></div>
+        <div><span>Extra per month</span><b id="xm">$0</b></div>
+        <div><span>Extra per year</span><b id="xy">$0</b></div>
+      </div>
+      <h3 style="margin:14px 0 2px">What's pushing your rate</h3>
+      <p class="small muted" style="margin:0">Extra dollars per month in each category</p>
+      <div class="bars" id="bars"></div>
+      <h3 style="margin:16px 0 4px">Did your raise keep up?</h3>
+      <p class="small" style="margin:0 0 6px">If your pay goes up by <span class="money" style="display:inline-flex;width:6.5em"><input id="raise" type="number" step="0.5" value="2" aria-label="Pay raise percent"><span>%</span></span></p>
+      <p class="small" id="real" style="margin:0"></p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2 style="margin-top:0">3. Think like an economist</h2>
+    <ol>
+      <li>Is your rate higher or lower than the official CPI (3.7%)? By how much?</li>
+      <li>Which category raised your rate the most? Why do you think that price went up so much? (Think supply and demand.)</li>
+      <li>Why is everyone's personal inflation rate different?</li>
+      <li>If you ran Avenue West, which of these price changes would hurt the business most? What would you do?</li>
+    </ol>
+    <details class="more"><summary>Check your thinking</summary>
+      <p>Your rate depends on <b>what you buy</b>. The official CPI is an average basket for all U.S. city households: lots of rent, food, and transportation. If you spend a big share on something whose price jumped (like gas, up 34.2%), your rate is much higher than 3.7%. If you mostly buy things whose prices barely moved (like groceries, up 1.8%), your rate is lower.</p>
+      <p>When your pay rises more slowly than prices, your <b>buying power</b> falls: you can buy less with the same paycheck. That's why inflation matters to workers, families, and businesses like Avenue West.</p>
+    </details>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2 style="margin-top:0">How the real CPI works</h2>
+    <p>Every month, the Bureau of Labor Statistics (BLS) collects thousands of prices across the country for a "basket" of goods and services people buy. Each category counts more or less depending on how much households spend on it. The CPI compares what that basket costs now to what it cost before. The percent change over 12 months is the inflation rate you hear about in the news.</p>
+    <details class="more"><summary>Where these numbers come from</summary>
+      <p class="small">12-month change in prices, September 2025 to September 2026, Consumer Price Index for All Urban Consumers (not seasonally adjusted). BLS released these numbers on October 14, 2026. The October 2026 release could not show 12-month changes for most items because October 2025 prices were not collected during the government funding lapse, so this page uses September. Some categories here are the closest official match (for example, "eating out" uses BLS's "food away from home").</p>
+      <table class="src" id="src"></table>
+      <p class="small" style="margin-bottom:0">Source: <a href="https://www.bls.gov/news.release/archives/cpi_10142026.htm" target="_blank" rel="noopener">BLS Consumer Price Index, September 2026</a>. Teachers: update the numbers in this page's DATA list when a new release comes out.</p>
+    </details>
+  </section>
+  <p class="small" style="margin-top:16px"><a href="/economics/">← Back to Unit 4</a></p>
+</main>
+<footer>Intro to Business | Unit 4 | My Inflation Rate</footer>
+<script>
+/* 12-month % change, Sept 2025 to Sept 2026, CPI-U, not seasonally adjusted (BLS, released Oct 14, 2026). */
+const CPI_ALL = 3.7, CPI_CORE = 2.6, AS_OF = "September 2026";
+const DATA = [
+  { s: "Me", k: "fast", label: "Fast food and snacks out", bls: "Limited service meals and snacks", r: 3.2, teen: 60, fam: 120 },
+  { s: "Me", k: "out", label: "Sit-down restaurants and other eating out", bls: "Food away from home", r: 3.5, teen: 20, fam: 180 },
+  { s: "Me", k: "groc", label: "Groceries and snacks from stores", bls: "Food at home", r: 1.8, teen: 25, fam: 900 },
+  { s: "Me", k: "gas", label: "Gas for a car", bls: "Gasoline (all types)", r: 34.2, teen: 80, fam: 280 },
+  { s: "Me", k: "clothes", label: "Clothes", bls: "Apparel", r: 3.4, teen: 50, fam: 150 },
+  { s: "Me", k: "shoes", label: "Shoes", bls: "Footwear", r: 3.4, teen: 20, fam: 50 },
+  { s: "Me", k: "phone", label: "Phone plan", bls: "Wireless telephone services", r: 3.2, teen: 0, fam: 160 },
+  { s: "Me", k: "stream", label: "Streaming and TV", bls: "Cable, satellite, and live streaming television service", r: 3.3, teen: 12, fam: 90 },
+  { s: "Me", k: "fun", label: "Movies, concerts, and shows", bls: "Admission to movies, theaters, and concerts", r: 2.5, teen: 25, fam: 60 },
+  { s: "Me", k: "sport", label: "Sports gear", bls: "Sporting goods", r: 4.7, teen: 15, fam: 40 },
+  { s: "Me", k: "hair", label: "Haircuts and salon", bls: "Haircuts and other personal care services", r: 3.7, teen: 25, fam: 70 },
+  { s: "Me", k: "care", label: "Shampoo, makeup, and personal care", bls: "Personal care products", r: 2.1, teen: 15, fam: 60 },
+  { s: "Me", k: "tech", label: "Computers, tablets, and smart devices", bls: "Computers, peripherals, and smart home assistants", r: 9.7, teen: 10, fam: 40 },
+  { s: "Me", k: "audio", label: "Headphones, speakers, and TVs", bls: "Video and audio products", r: 1.9, teen: 10, fam: 25 },
+  { s: "Me", k: "toys", label: "Toys, games, and hobbies", bls: "Toys", r: 6.6, teen: 15, fam: 40 },
+  { s: "Me", k: "pets", label: "Pets and pet supplies", bls: "Pets and pet products", r: 1.3, teen: 0, fam: 60 },
+  { s: "Me", k: "school", label: "School supplies and books", bls: "Educational books and supplies", r: 1.9, teen: 10, fam: 30 },
+  { s: "Household", k: "rent", label: "Rent", bls: "Rent of primary residence", r: 2.8, teen: 0, fam: 1600 },
+  { s: "Household", k: "elec", label: "Electricity", bls: "Electricity", r: 4.4, teen: 0, fam: 150 },
+  { s: "Household", k: "ins", label: "Car insurance", bls: "Motor vehicle insurance", r: -5.0, teen: 0, fam: 220 },
+  { s: "Household", k: "used", label: "Used car payment", bls: "Used cars and trucks", r: -1.5, teen: 0, fam: 300 },
+  { s: "Household", k: "air", label: "Airline tickets (monthly average)", bls: "Airline fares", r: 22.4, teen: 0, fam: 60 },
+  { s: "Household", k: "tuition", label: "College tuition (monthly average)", bls: "College tuition and fees", r: 4.0, teen: 0, fam: 0 },
+];
+const $ = (id) => document.getElementById(id);
+const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString(undefined, { maximumFractionDigits: 0 });
+const pct = (n) => (n > 0 ? "+" : "") + n.toFixed(1) + "%";
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let V = {}; try { V = JSON.parse(store.get("mycpi-v1") || "null") || null; } catch (e) { V = null; }
+if (!V) { V = {}; DATA.forEach((d) => (V[d.k] = d.teen)); }
+
+let html = "", sec = "";
+DATA.forEach((d) => {
+  if (d.s !== sec) { sec = d.s; html += `<div class="sec">${sec === "Me" ? "My spending" : "Household (add these if you help pay family bills)"}</div>`; }
+  html += `<div class="item"><label for="i-${d.k}">${esc(d.label)}<small>Prices ${d.r >= 0 ? "up" : "down"} ${Math.abs(d.r).toFixed(1)}% in a year</small></label><div class="money"><span>$</span><input id="i-${d.k}" type="number" min="0" step="5" inputmode="decimal" value="${V[d.k] || 0}"></div></div>`;
+});
+$("items").innerHTML = html;
+$("src").innerHTML = "<tr><th>Category (BLS name)</th><th>12-month change</th></tr>" + [["All items (the official CPI)", CPI_ALL], ["All items less food and energy", CPI_CORE]].concat(DATA.map((d) => [d.bls, d.r])).map(([a, b]) => `<tr><td>${esc(a)}</td><td>${pct(b)}</td></tr>`).join("");
+DATA.forEach((d) => ($("i-" + d.k).oninput = () => { V[d.k] = Math.max(0, parseFloat($("i-" + d.k).value) || 0); save(); calc(); }));
+const setAll = (key) => { DATA.forEach((d) => { V[d.k] = key ? d[key] : 0; $("i-" + d.k).value = V[d.k]; }); save(); calc(); };
+$("pTeen").onclick = () => setAll("teen"); $("pFam").onclick = () => setAll("fam"); $("pClear").onclick = () => setAll(null);
+$("raise").oninput = calc;
+function save() { store.set("mycpi-v1", JSON.stringify(V)); }
+function calc() {
+  const now = DATA.reduce((a, d) => a + (V[d.k] || 0), 0);
+  const then = DATA.reduce((a, d) => a + (V[d.k] || 0) / (1 + d.r / 100), 0);
+  const rate = then > 0 ? (now / then - 1) * 100 : NaN;
+  $("now").textContent = money(now); $("then").textContent = money(then);
+  $("xm").textContent = money(now - then); $("xy").textContent = money((now - then) * 12);
+  if (!isFinite(rate)) { $("rate").textContent = "–"; $("vs").textContent = "Enter some spending to see your rate."; $("bars").innerHTML = ""; $("meter").innerHTML = ""; $("real").textContent = ""; return; }
+  $("rate").textContent = pct(rate); $("rate").className = "rate " + (rate > CPI_ALL ? "pos" : "neg");
+  const diff = rate - CPI_ALL;
+  $("vs").innerHTML = Math.abs(diff) < 0.05 ? `About the same as the official CPI (${CPI_ALL}%).` : `<b>${Math.abs(diff).toFixed(1)} points ${diff > 0 ? "higher" : "lower"}</b> than the official CPI (${CPI_ALL}%, ${AS_OF}).`;
+  const lo = Math.min(-5, Math.floor(rate) - 1), hi = Math.max(10, Math.ceil(rate) + 1), x = (v) => ((v - lo) / (hi - lo)) * 100;
+  $("meter").innerHTML = `<div class="m" style="left:${x(CPI_ALL)}%;background:var(--muted)"></div><div class="lbl" style="left:${x(CPI_ALL)}%;color:var(--muted)">CPI ${CPI_ALL}%</div><div class="m" style="left:${x(rate)}%;background:${rate > CPI_ALL ? "var(--bad)" : "var(--good)"}"></div><div class="lbl" style="left:${x(rate)}%;top:-24px">You</div>`;
+  const parts = DATA.map((d) => ({ d, extra: (V[d.k] || 0) - (V[d.k] || 0) / (1 + d.r / 100) })).filter((p) => (V[p.d.k] || 0) > 0).sort((a, b) => Math.abs(b.extra) - Math.abs(a.extra)).slice(0, 6);
+  const mx = Math.max(1, ...parts.map((p) => Math.abs(p.extra)));
+  $("bars").innerHTML = parts.map((p) => `<div class="bar"><span>${esc(p.d.label)}</span><div class="track"><div class="fill" style="width:${(Math.abs(p.extra) / mx) * 100}%;background:${p.extra >= 0 ? "var(--bad)" : "var(--good)"}"></div></div><span class="v">${p.extra >= 0 ? "+" : "-"}$${Math.abs(p.extra).toFixed(2)}</span></div>`).join("");
+  const raise = parseFloat($("raise").value) || 0, real = ((1 + raise / 100) / (1 + rate / 100) - 1) * 100;
+  $("real").innerHTML = real >= 0 ? `Your pay grows faster than your prices. Your buying power goes <b class="neg">up about ${real.toFixed(1)}%</b>.` : `Your prices grow faster than your pay. Your buying power goes <b class="pos">down about ${Math.abs(real).toFixed(1)}%</b>: the same paycheck buys less.`;
+}
+calc();
+</script>
+</body>
+</html>

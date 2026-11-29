@@ -82,7 +82,7 @@ const V = [
   ["Complement", "complemento", "A product used TOGETHER with another.", "Hot dogs and buns. Consoles and games."],
   ["Input cost", "costo de insumos", "What it costs a seller to make the product (materials, workers, rent).", "Vinyl is an input for stickers."],
   ["Subsidy", "subsidio", "Money the government gives producers to help them make more.", "A subsidy for electric car makers."],
-];
+, ["Economic indicator", "indicador económico", "A number that shows how the whole economy is doing.", "GDP, unemployment, inflation, interest rates."], ["GDP", "PIB (producto interno bruto)", "The total value of everything a country makes in a year.", "Growing GDP means the economy is expanding."], ["Inflation", "inflación", "A rise in prices across the whole economy over time.", "Prices rose 3.7% from Sept. 2025 to Sept. 2026."], ["Consumer Price Index (CPI)", "índice de precios al consumidor", "Tracks the prices of a basket of things people buy; used to measure inflation.", "Reported every month by the BLS."], ["Unemployment rate", "tasa de desempleo", "The percent of people looking for work who do not have a job.", "It usually rises in a recession."], ["Interest rate", "tasa de interés", "The cost of borrowing money.", "Higher rates make a loan for a second store cost more."], ["Recession", "recesión", "A long, deep drop in economic activity.", "Spending falls and layoffs rise."]];
 const $ = (id) => document.getElementById(id);
 const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 const es = () => $("spanish").checked;
