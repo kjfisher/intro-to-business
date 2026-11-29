@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBA Lab | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/mba.css">
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main id="hub">
+  <section class="lab-hero">
+    <p class="eyebrow">Enrichment · for students who want more</p>
+    <h1>MBA Lab</h1>
+    <p>Learn the frameworks taught in top business schools and used by consultants at firms like McKinsey, BCG, and Bain. Each one builds on something you already learn in this class.</p>
+    <p>It's optional and self-paced. Nothing is graded. Your badges are saved on this device.</p>
+    <div class="meter" id="meter"></div>
+  </section>
+
+  <div class="grid" style="margin-bottom:8px">
+    <div class="card"><span class="tag">How it works</span><h3>About 20-30 minutes each</h3><p class="small" style="margin:0">Read the big idea, see it at Avenue West and a real company, <b>try it</b>, then answer a <b>Consultant Challenge</b> and compare with a strong answer. That earns the badge.</p></div>
+    <div class="card"><span class="tag">You already know some</span><h3>MBA frameworks in this class</h3><div class="chips"><span class="chip">SWOT</span><span class="chip">Business Model Canvas</span><span class="chip">4 Ps</span><span class="chip">Target markets</span><span class="chip">Supply and demand</span><span class="chip">Income statement</span><span class="chip">Balance sheet</span></div></div>
+  </div>
+
+  <h2>Start here: the Core 5</h2>
+  <p class="muted" style="margin-top:-6px">The five ideas MBA strategy courses and consulting interviews use most.</p>
+  <div class="fw-grid" id="core"></div>
+
+  <h2>Go further</h2>
+  <p class="muted" style="margin-top:-6px">One or two for each unit. Do them in any order.</p>
+  <div class="fw-grid" id="more"></div>
+
+  <h2>Case competition</h2>
+  <a class="fw core" href="capstone.html" style="border-top-color:#1c2333"><span class="tag">Capstone</span><h3>Avenue West Case Competition</h3><p>Kristen and Ava have $15,000 and three ways to grow. Use any three frameworks and build a 3-slide recommendation, the way business school case competitions work.</p></a>
+
+  <div class="note"><b>Frameworks are tools, not scripts.</b> Consultants and MBA professors agree: don't memorize a framework and force it onto every problem. Pick the one that helps you think clearly about THIS problem, and explain your reasoning.</div>
+
+  <h2>Where this leads</h2>
+  <div class="grid">
+    <div class="card"><h3>Business majors</h3><p class="small" style="margin:0">College strategy, marketing, and finance classes teach these frameworks. You'll walk in already knowing the language.</p></div>
+    <div class="card"><h3>MBA programs</h3><p class="small" style="margin:0">Many top programs teach with real company cases. Students use frameworks like these to argue a recommendation in class.</p></div>
+    <div class="card"><h3>Consulting</h3><p class="small" style="margin:0">Consulting firms hire with case interviews: you solve a business problem out loud. MECE, profitability, and market sizing show up constantly.</p></div>
+    <div class="card"><h3>DECA and case competitions</h3><p class="small" style="margin:0">High school and college case competitions reward clear structure and evidence. That's exactly what these frameworks give you.</p></div>
+  </div>
+  <p class="small noprint" style="margin-top:24px"><button type="button" class="ghost" id="reset" style="font-size:.9rem;padding:6px 12px">Clear my MBA Lab progress</button></p>
+</main>
+<footer>Intro to Business | MBA Lab</footer>
+<script src="/assets/mba.js"></script>
+<script src="/assets/mba-ui.js"></script>
+<script>MBAUI.renderHub(document.getElementById("hub"));</script>
+</body>
+</html>

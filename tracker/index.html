@@ -46,6 +46,7 @@
   <div class="units noprint" id="units"></div>
   <div id="list"></div>
   <div class="card" id="plan"></div>
+  <div class="card noprint" id="mbalab" style="margin-top:16px;border-top:5px solid #f0b429"></div>
   <div class="noprint" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="window.print()">Print this unit to turn in</button><button class="ghost" id="reset">Clear this unit</button><span class="small muted" id="msg" aria-live="polite" style="align-self:center"></span></div>
 </main>
 <footer>Intro to Business | My Progress</footer>
@@ -125,6 +126,13 @@ $("reset").onclick = () => {
   confirmReset = false; Object.keys(R).forEach((k) => { if (k.startsWith(cur + "-")) delete R[k]; }); save(); $("msg").textContent = "Cleared."; render();
 };
 render();
+(function () {
+  let st = {}; try { st = JSON.parse(localStorage.getItem("mbalab-v1") || "{}"); } catch (e) { st = {}; }
+  const f = st.f || {}, done = Object.keys(f).filter((k) => f[k] && f[k].done).length, cap = !!(st.cap && st.cap.done);
+  document.getElementById("mbalab").innerHTML = `<span class="tag">Enrichment</span><h2 style="margin:4px 0 6px">MBA Lab badges</h2>` +
+    (done || cap ? `<p style="margin:0 0 8px"><b>${done} of 10</b> framework badges${cap ? " + the Case Competition badge" : ""}.</p>` : `<p class="muted" style="margin:0 0 8px">Want more? MBA Lab has 10 frameworks used in business school and consulting. Nothing is graded.</p>`) +
+    `<a class="btn" href="/mba-lab/">${done ? "Keep going" : "Enter MBA Lab"}</a>`;
+})();
 </script>
 </body>
 </html>
