@@ -114,25 +114,28 @@
       mc("An ordering kiosk that does a cashier's job is an example of...", ["automation and AI", "sustainability", "remote work"], 0),
       txt("Pick one trend. How could it be an opportunity for one business and a threat for another?"),
     ] },
-  { n: 8, u: 1, a: "2027-09-07", b: "2027-09-08", kind: "project", src: ["/unit-1/", "Day 7"],
-    t: "Project Work + Review",
-    targets: ["apply Unit 1 ideas to a real business (Business Snapshot)", "review for the Unit 1 test"],
-    plan: ["Warm-up: pick your business", "Work time: Business Snapshot (check-in at 20 minutes: parts 1-3 done?)", "Gallery walk", "Exit ticket"],
+  { n: 8, u: 1, a: "2027-09-07", b: "2027-09-08", kind: "lesson", src: ["/unit-1/", "Day 7"],
+    t: "Business Ethics + Project",
+    targets: ["explain business ethics and social responsibility", "name a business's stakeholders", "use the ethics test to make a decision"],
+    plan: ["Warm-up: $10 too much change", "Mini-lesson: ethics, social responsibility, stakeholders, the ethics test", "Four corners: Avenue West dilemmas", "Work time: Business Snapshot (check-in at 15 minutes)", "Test tips"],
     play: [["Vault Escape", "/games/vault.html?unit=1"], ["Unit 1 Practice Test", "/review/practice-test.html?unit=1"], ["Unit 1 Vocabulary", "/unit-1/vocab.html"]],
-    warm: { t: "Pick your business", p: "Write the name of the business you'll use for your Business Snapshot. Is it a real local business or one you'd like to start? Why did you pick it?", say: "I picked ____ because ____." },
+    warm: { t: "$10 too much change", p: "A cashier gives you $10 too much change. Nobody would ever know. What do you do? Why?", say: "I would ____ because ____." },
     exit: [
-      mc("Only one form of ownership is taxed twice. Which one?", ["Corporation", "LLC", "Partnership"], 0, "Corporations pay tax on profit, then shareholders pay tax on dividends."),
+      mc("A business's duty to help, not harm, its community and the environment is called...", ["social responsibility", "limited liability", "a partnership agreement"], 0, "Social responsibility: helping, not harming, the community and the planet."),
+      mc("Which is a stakeholder of Avenue West?", ["All of these", "Its customers", "Its employees", "The neighborhood"], 0, "A stakeholder is anyone affected by a business decision."),
+      mc("Avenue West could post fake 5-star reviews. Which ethics-test question does it fail?", ["Would I be OK if it went viral?", "Is it a sole proprietorship?", "Is it a trend?"], 0, "Fake reviews are dishonest: you would not want that to go viral."),
       txt("Which part of your Business Snapshot is done? What will you finish next?"),
     ] },
   { n: 9, u: 1, a: "2027-09-09", b: "2027-09-10", kind: "test", src: ["/unit-1/", null],
     t: "Unit 1 Test",
-    targets: ["show what I know about functions, types of businesses, ownership, liability, taxes, and trends"],
-    plan: ["Warm-up: 3 quick review questions", "Unit 1 test", "When you finish: Who Owns It? or Unit 1 Vocabulary"],
+    targets: ["show what I know about functions, types of businesses, ownership, liability, taxes, trends, and ethics"],
+    plan: ["Warm-up: quick-fire review (functions, goods vs. services, the ownership chart, the ethics test)", "Unit 1 test", "When you finish: Who Owns It? or Unit 1 Vocabulary"],
     play: [["Four Corners", "/games/corners.html?unit=1"], ["Vault Escape", "/games/vault.html?unit=1"], ["Who Owns It?", "/unit-1/who-owns-it.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("Making the product is which function?", FUNCS, 0),
       mc("Which form of ownership has limited liability AND pass-through taxes?", ["LLC", "Corporation", "Sole proprietorship"], 0),
-      mc("Target is a...", ["retailer", "wholesaler", "manufacturer"], 0) ] },
+      mc("Target is a...", ["retailer", "wholesaler", "manufacturer"], 0),
+      mc("The 3-question ethics test asks: Is it legal? Is it fair to every stakeholder? And...", ["Would I be OK if it went viral?", "Will it make the most money?", "Is it a new trend?"], 0) ] },
     exit: [] },
 
   /* ---------------- Unit 2 ---------------- */
@@ -198,8 +201,8 @@
   { n: 15, u: 2, a: "2027-09-27", b: "2027-09-28", kind: "lesson", src: ["/unit-2/", "Day 6"],
     t: "SWOT Analysis + Case Study",
     targets: ["explain each part of a SWOT analysis", "tell internal factors from external factors", "use SWOT to make a recommendation"],
-    plan: ["Warm-up: your strengths and weaknesses", "Mini-lesson: SWOT; inside vs. outside", "Case study: Brush & Kicks", "Exit ticket"],
-    play: [["Case: Brush & Kicks", "/unit-2/case-study.html"]],
+    plan: ["Warm-up: your strengths and weaknesses", "Mini-lesson: SWOT; inside vs. outside", "Case study: Second Thread", "Exit ticket"],
+    play: [["Case: Second Thread", "/unit-2/case-study.html"]],
     warm: { t: "Your strengths and weaknesses", p: "As a student: one strength you have and one weakness you're working on. Outside of you: one thing that helps you (opportunity) and one thing that gets in your way (threat).", say: "One of my strengths is ____. One thing outside my control that gets in my way is ____." },
     exit: [
       mc("Coffee shop: best coffee in town", SWOT, 0),
@@ -487,9 +490,9 @@
   { n: 38, u: 5, a: "2027-12-07", b: "2027-12-08", kind: "lesson", src: ["/accounting/", "Day 5"],
     t: "Keep the Books (Case Study)",
     targets: ["record transactions in a ledger", "build statements from the records", "use the books to make a recommendation"],
-    plan: ["Warm-up: remember Brush & Kicks?", "Mini-lesson: bookkeeping, transactions, ledgers", "Case study: Keep the Books", "Exit ticket"],
+    plan: ["Warm-up: remember Second Thread?", "Mini-lesson: bookkeeping, transactions, ledgers", "Case study: Keep the Books", "Exit ticket"],
     play: [["Keep the Books", "/accounting/keep-the-books.html"], ["Balance It!", "/accounting/balance-it.html"]],
-    warm: { t: "Remember Brush & Kicks?", p: "Jaylen's sneaker-cleaning business from Unit 2 is growing. He needs to know if he's really making money. What records should he keep? List 3.", say: "Jaylen should keep track of ____ because ____." },
+    warm: { t: "Remember Second Thread?", p: "Jaylen's vintage resale boutique from Unit 2 is growing. He needs to know if he's really making money. What records should he keep? List 3.", say: "Jaylen should keep track of ____ because ____." },
     exit: [
       mc("A transaction is...", ["any time money comes in or goes out", "a plan for next month", "a kind of loan"], 0),
       num("The ledger balance is $200. Jaylen gets $75 cash in, then pays $40 for supplies. New balance?", 235, { pre: "$", why: "$200 + $75 − $40 = $235." }),
@@ -537,6 +540,6 @@
     exit: [] },
   ];
 
-  window.UNIT_NAMES = { 0: "Welcome", 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Consumer Behavior", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", 6: "Final Review" };
+  window.UNIT_NAMES = { 0: "Welcome", 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Consumer Behavior and Marketing", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", 6: "Final Review" };
   window.UNIT_PAGES = { 0: "/unit-1/", 1: "/unit-1/", 2: "/unit-2/", 3: "/unit-3/", 4: "/economics/", 5: "/accounting/", 6: "/review/" };
 })();

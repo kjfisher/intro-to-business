@@ -33,7 +33,7 @@
 </div></header>
 <main style="max-width:1100px">
   <span class="tag">Case study · Day 5</span>
-  <h1>Keep the Books for Brush &amp; Kicks</h1>
+  <h1>Keep the Books for Second Thread</h1>
   <p class="lead">Did Jaylen really make money in October? What is his business worth? Record every transaction, then build his statements.</p>
   <div id="cs"></div>
 </main>
@@ -45,15 +45,15 @@ const money = (n) => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString();
 // date, what happened, cash in, cash out, type
 const ROWS = [
   ["Oct 1", "Jaylen puts $400 of his own savings into the business", 400, 0, "owner"],
-  ["Oct 2", "Buys a cleaning kit and brushes (equipment)", 0, 150, "equip"],
-  ["Oct 5", "Cleans 8 pairs of sneakers at $25 each", 200, 0, "rev"],
-  ["Oct 8", "Buys cleaning supplies (soap, cloths)", 0, 60, "exp"],
-  ["Oct 12", "Cleans 10 pairs at $25 each", 250, 0, "rev"],
+  ["Oct 2", "Buys a clothing rack and hangers (equipment)", 0, 150, "equip"],
+  ["Oct 5", "Sells 8 vintage items at $25 each", 200, 0, "rev"],
+  ["Oct 8", "Buys thrift-store clothes and tags to resell", 0, 60, "exp"],
+  ["Oct 12", "Sells 10 items at $25 each", 250, 0, "rev"],
   ["Oct 15", "Pays for a TikTok ad", 0, 40, "exp"],
   ["Oct 19", "Borrows $200 from his aunt (he will pay it back)", 200, 0, "loan"],
-  ["Oct 20", "Buys a shoe steamer (equipment)", 0, 200, "equip"],
-  ["Oct 26", "Cleans 12 pairs at $25 each", 300, 0, "rev"],
-  ["Oct 30", "Pays for gas for pickups", 0, 50, "exp"],
+  ["Oct 20", "Buys a clothes steamer (equipment)", 0, 200, "equip"],
+  ["Oct 26", "Sells 12 items at $25 each", 300, 0, "rev"],
+  ["Oct 30", "Pays for gas for thrift-store trips", 0, 50, "exp"],
 ];
 const TYPES = { rev: "Revenue", exp: "Expense", equip: "Equipment (asset)", loan: "Loan (liability)", owner: "Owner investment" };
 let bal = 0; const BAL = ROWS.map((r) => (bal += r[2] - r[3]));
@@ -62,12 +62,12 @@ const ledgerTable = `<table class="datatbl"><tr><th>Date</th><th>What happened</
 
 CaseStudy.run({
   id: "u5-keep-the-books",
-  title: "Case Study: Keep the Books for Brush & Kicks",
+  title: "Case Study: Keep the Books for Second Thread",
   kicker: "Unit 5 · Day 5 · Bookkeeping",
   story: {
-    title: "Brush & Kicks: October",
+    title: "Second Thread: October",
     paras: [
-      [["grow", "Jaylen's sneaker-cleaning business from Unit 2 is growing."], ["want", "He wants to know if he really made money in October and what his business is worth."]],
+      [["grow", "Jaylen's vintage resale boutique, Second Thread, from Unit 2 is growing."], ["want", "He wants to know if he really made money in October and what his business is worth."]],
       [["traps", "Watch for traps: owner's money and loans are not revenue, and equipment is an asset, not an expense."]],
     ],
     extra: `<p class="small muted" style="margin-bottom:2px"><strong>October transactions</strong></p>${ledgerTable}`,
@@ -117,9 +117,9 @@ CaseStudy.run({
 
     { type: "num", kicker: "Step 2 · Income statement", sumPrefix: "Income statement: ",
       q: "Build Jaylen's income statement for October. Only revenue and expenses go here.",
-      pre(el) { el.innerHTML = `<table class="stmt"><tr><th colspan="2">Brush &amp; Kicks: Income Statement, October</th></tr><tr><td><strong>Revenue</strong></td><td></td></tr><tr class="ind"><td>Sneaker cleaning</td><td class="m">?</td></tr><tr><td><strong>Expenses</strong></td><td></td></tr><tr class="ind"><td>Cleaning supplies</td><td class="m">?</td></tr><tr class="ind"><td>Advertising</td><td class="m">?</td></tr><tr class="ind"><td>Gas</td><td class="m">?</td></tr><tr><td>Total expenses</td><td class="m">?</td></tr><tr><td><strong>Net income</strong></td><td class="m">?</td></tr></table>`; },
+      pre(el) { el.innerHTML = `<table class="stmt"><tr><th colspan="2">Second Thread: Income Statement, October</th></tr><tr><td><strong>Revenue</strong></td><td></td></tr><tr class="ind"><td>Clothing sales</td><td class="m">?</td></tr><tr><td><strong>Expenses</strong></td><td></td></tr><tr class="ind"><td>Thrift clothes and tags</td><td class="m">?</td></tr><tr class="ind"><td>Advertising</td><td class="m">?</td></tr><tr class="ind"><td>Gas</td><td class="m">?</td></tr><tr><td>Total expenses</td><td class="m">?</td></tr><tr><td><strong>Net income</strong></td><td class="m">?</td></tr></table>`; },
       parts: [
-        { q: "Sneaker cleaning revenue", answer: 750, prefix: "$", why: "$200 + $250 + $300 = $750. The $400 savings and $200 loan are NOT revenue." },
+        { q: "Clothing sales revenue", answer: 750, prefix: "$", why: "$200 + $250 + $300 = $750. The $400 savings and $200 loan are NOT revenue." },
         { q: "Total expenses", answer: 150, prefix: "$", why: "Supplies $60 + ad $40 + gas $50 = $150. Equipment is an asset, not an expense." },
         { q: "Net income", answer: 600, prefix: "$", why: "$750 − $150 = $600." },
       ] },
@@ -130,7 +130,7 @@ CaseStudy.run({
       pre(el) { el.innerHTML = `<table class="stmt"><tr><th>Assets, Oct. 31</th><th></th><th>Liabilities + Owner's equity</th><th></th></tr><tr><td>Cash</td><td class="m">?</td><td>Loan from aunt</td><td class="m">?</td></tr><tr><td>Equipment</td><td class="m">?</td><td>Owner's equity</td><td class="m">?</td></tr><tr><td><strong>Total assets</strong></td><td class="m">?</td><td><strong>Total L + OE</strong></td><td class="m">?</td></tr></table>`; },
       parts: [
         { q: "Cash", answer: 850, prefix: "$", why: "The last balance in the ledger: $850." },
-        { q: "Equipment", answer: 350, prefix: "$", why: "Kit $150 + steamer $200 = $350." },
+        { q: "Equipment", answer: 350, prefix: "$", why: "Rack $150 + steamer $200 = $350." },
         { q: "Total assets", answer: 1200, prefix: "$", why: "$850 + $350 = $1,200." },
         { q: "Loan from aunt (liability)", answer: 200, prefix: "$" },
         { q: "Owner's equity", answer: 1000, prefix: "$", why: "$400 invested + $600 profit = $1,000." },
@@ -148,7 +148,7 @@ CaseStudy.run({
       ] },
 
     { type: "mc", opinion: true, kicker: "Step 4 · Question 2",
-      q: "Should Jaylen buy a $300 shoe-drying rack now?",
+      q: "Should Jaylen buy a $300 rolling display rack now?",
       options: [
         { t: "Yes, buy it now", fb: "He has $850 in cash, so he can pay for it. What else does he still need cash for?" },
         { t: "No, wait", fb: "What would waiting protect? Look at his cash and his loan." },

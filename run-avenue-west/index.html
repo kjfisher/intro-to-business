@@ -53,7 +53,7 @@
 <main>
   <span class="tag">Simulation</span>
   <h1>Run Avenue West</h1>
-  <p class="lead">Nina and Dev are leaving you in charge of Avenue West for one month. You're selling the shop's best seller: school-color graphic tees. Set the price, schedule workers, and buy ads. Can you make a profit?</p>
+  <p class="lead">Kristen and Ava are leaving you in charge of Avenue West for one month. You're selling the shop's best seller: orange-and-blue school-color graphic tees. Set the price, schedule workers, and buy ads. Can you make a profit?</p>
 
   <!-- start -->
   <section id="start" class="card">
@@ -131,7 +131,7 @@
         <li>Which week earned the most profit? What did you do differently that week?</li>
         <li>Name one news event that shifted <b>demand</b> and one that changed your <b>costs</b>.</li>
         <li>Did you ever have a shortage or pay workers you didn't need? What would you change?</li>
-        <li>If Nina and Dev asked for one piece of advice, what would it be?</li>
+        <li>If Kristen and Ava asked for one piece of advice, what would it be?</li>
       </ol>
       <div class="noprint"><button id="again">Play again</button> <button class="ghost" onclick="window.print()">Print my results</button></div>
     </div>
@@ -253,29 +253,29 @@ function showEnd() {
   const tot = S.hist.reduce((a, h) => a + h.ni, 0), rev = S.hist.reduce((a, h) => a + h.rev, 0);
   const cats = {}; S.hist.forEach((h) => h.exp.forEach(([l, v]) => (cats[l] = (cats[l] || 0) + v)));
   const exp = Object.entries(cats), totExp = rev - tot;
-  const [g, msg] = tot >= 2000 ? ["Boutique boss", "Nina and Dev want you back next month."] : tot >= 1000 ? ["Solid manager", "A real profit. A few tweaks could make it even bigger."] : tot >= 0 ? ["Break-even", "You kept the doors open, but barely. Check your shortages and ad spending."] : ["Net loss", "Expenses beat revenue. Try a price near $35 to $40 and match workers to customers."];
+  const [g, msg] = tot >= 2000 ? ["Boutique boss", "Kristen and Ava want you back next month."] : tot >= 1000 ? ["Solid manager", "A real profit. A few tweaks could make it even bigger."] : tot >= 0 ? ["Break-even", "You kept the doors open, but barely. Check your shortages and ad spending."] : ["Net loss", "Expenses beat revenue. Try a price near $35 to $40 and match workers to customers."];
   $("grade").textContent = g; $("endTitle").textContent = `Month total: ${tot >= 0 ? "net income" : "net loss"} of ${paren(tot)}. ${msg}`;
   const max = Math.max(100, ...S.hist.map((h) => Math.abs(h.ni)));
   $("bars").innerHTML = S.hist.map((h) => `<div class="bar"><span class="${h.ni < 0 ? "neg" : "pos"}">${paren(h.ni)}</span><div style="height:${Math.max(3, (Math.abs(h.ni) / max) * 110)}px;background:${h.ni < 0 ? "var(--bad)" : "var(--good)"}"></div></div>`).join("");
   $("monthStmt").innerHTML = stmtRows(rev, exp, totExp, tot, "Tee sales");
   const equip = 8000, loan = 5000, cash = S.cash, assets = cash + equip, oe = assets - loan;
   $("bal").innerHTML = `<tr class="h"><td>Assets</td><td></td></tr><tr><td class="in">Cash</td><td class="${cash < 0 ? "neg" : ""}">${paren(cash)}</td></tr><tr><td class="in">Racks and equipment</td><td>${paren(equip)}</td></tr><tr class="t"><td>Total assets</td><td>${paren(assets)}</td></tr>
-    <tr class="h"><td>Liabilities</td><td></td></tr><tr><td class="in">Equipment loan</td><td>${paren(loan)}</td></tr><tr class="h"><td>Owner's equity</td><td></td></tr><tr><td class="in">Nina and Dev's equity</td><td>${paren(oe)}</td></tr><tr class="t"><td>Total liabilities + owner's equity</td><td>${paren(loan + oe)}</td></tr>`;
+    <tr class="h"><td>Liabilities</td><td></td></tr><tr><td class="in">Equipment loan</td><td>${paren(loan)}</td></tr><tr class="h"><td>Owner's equity</td><td></td></tr><tr><td class="in">Kristen and Ava's equity</td><td>${paren(oe)}</td></tr><tr class="t"><td>Total liabilities + owner's equity</td><td>${paren(loan + oe)}</td></tr>`;
   $("eqn").innerHTML = `<span class="b" style="background:#1f5f99">Assets ${paren(assets)}</span> = <span class="b" style="background:#c8553d">Liabilities ${paren(loan)}</span> + <span class="b" style="background:#4f7f5a">Owner's equity ${paren(oe)}</span>`;
-  const short = S.hist.filter((h) => h.demand > h.cap).length, idle = S.hist.filter((h) => h.cap - h.sold >= 150).length;
+  const short = S.hist.filter((h) => h.demand > h.cap).length, idle = S.hist.filter((h) => h.cap - h.sold >= 15).length;
   $("used").innerHTML = [`<span class="unit">Unit 2</span>You reacted to ${S.hist.filter((h) => h.news.type).length} opportunities and threats in the news.`,
     `<span class="unit">Unit 3</span>You bought ads in ${S.hist.filter((h) => h.ad > 0).length} of 4 weeks. Your average price was $${(S.hist.reduce((a, h) => a + h.price, 0) / 4).toFixed(2)}.`,
     `<span class="unit">Unit 4</span>Shortages in ${short} week${short === 1 ? "" : "s"}; extra workers sat idle in ${idle} week${idle === 1 ? "" : "s"}.`,
     `<span class="unit">Unit 5</span>Your profit raised cash from ${paren(START_CASH)} to ${paren(cash)}, and the balance sheet still balances.`].map((x) => `<li>${x}</li>`).join("");
-  const best = +store.get("cs-best") || null;
-  if (best === null || tot > best) store.set("cs-best", String(Math.round(tot)));
+  const best = +store.get("aw-best") || null;
+  if (best === null || tot > best) store.set("aw-best", String(Math.round(tot)));
   window.scrollTo(0, 0);
 }
 $("go").onclick = () => { newGame(); showDecide(); };
 $("run").onclick = runWeek;
 $("next").onclick = () => (S.week < 4 ? showDecide() : showEnd());
 $("again").onclick = () => { ["end"].forEach((x) => ($(x).hidden = true)); $("start").hidden = false; showBest(); window.scrollTo(0, 0); };
-function showBest() { const b = store.get("cs-best"); $("bestLine").textContent = b !== null ? `Your best month on this device: ${paren(+b)}.` : ""; }
+function showBest() { const b = store.get("aw-best"); $("bestLine").textContent = b !== null ? `Your best month on this device: ${paren(+b)}.` : ""; }
 showBest();
 </script>
 </body>

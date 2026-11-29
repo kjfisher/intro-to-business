@@ -67,7 +67,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
-const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior", 4: "Economics", 5: "Accounting" };
+const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior and Marketing", 4: "Economics", 5: "Accounting" };
 const BOARDS = [["final", "Final review (all units)"], ["1", "Unit 1"], ["2", "Unit 2"], ["3", "Unit 3"], ["4", "Unit 4"], ["5", "Unit 5"]];
 let cfg = { board: "final", teams: 3, timer: 30 }, G;
 { const u = new URLSearchParams(location.search).get("unit"); if (/^[1-5]$/.test(u || "")) cfg.board = u; }

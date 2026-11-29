@@ -23,7 +23,7 @@
 <main>
   <span class="tag">Case study · Day 6</span>
   <h1>Avenue West Goes Digital</h1>
-  <p class="lead">Sales are down 15%. Which trends are hitting Avenue West, and what should Nina and Dev do first?</p>
+  <p class="lead">Sales are down 15%. Which trends are hitting Avenue West, and what should Kristen and Ava do first?</p>
   <div id="cs"></div>
 </main>
 <footer>Intro to Business | Unit 1</footer>
@@ -39,8 +39,8 @@ CaseStudy.run({
   story: {
     title: "Avenue West Goes Digital",
     paras: [
-      ["Nina and Dev opened Avenue West LLC three years ago.", ["sales", "Business was good, but this year sales dropped 15%."], ["phones", "They noticed that most students near campus shop for clothes on their phones."], ["chain", "A fast-fashion chain at the mall has its own app, a points program, and free two-day shipping."]],
-      [["dev", "Dev wants to sell on two big online marketplaces."], ["fee", "They would bring new customers, but each one keeps 15% of every sale."], ["nina", "Nina wants to build a simple online store instead and post new arrivals on TikTok every day."]],
+      ["Kristen and Ava opened Avenue West LLC three years ago.", ["sales", "Business was good, but this year sales dropped 15%."], ["phones", "They noticed that most students near campus shop for clothes on their phones."], ["chain", "A fast-fashion chain at the mall has its own app, a points program, and free two-day shipping."]],
+      [["dev", "Ava wants to sell on two big online marketplaces."], ["fee", "They would bring new customers, but each one keeps 15% of every sale."], ["nina", "Kristen wants to build a simple online store instead and post new arrivals on TikTok every day."]],
       [["green", "Customers have also asked Avenue West to stop using plastic bags and to carry more eco-friendly clothes."], ["paper", "Paper bags cost about 10 cents more per order."]],
       [["kiosk", "Finally, a company is offering Avenue West an AI chatbot and a self-checkout kiosk."], ["kiosk2", "It costs $3,000 but could let one cashier spend more time helping shoppers on the sales floor."]],
     ],
@@ -58,9 +58,9 @@ CaseStudy.run({
       items: [
         { t: "Most students shop for clothes on their phones", bin: "ecom", why: "Shopping online is e-commerce." },
         { t: "The chain has its own app and free shipping", bin: "ecom", why: "Selling through an app is e-commerce." },
-        { t: "Nina wants a simple online store", bin: "ecom", why: "Selling online is e-commerce." },
-        { t: "Nina wants to post new arrivals on TikTok", bin: "social", why: "TikTok posts reach customers through social media." },
-        { t: "Dev wants to sell on two online marketplaces", bin: "ecom", why: "Selling on online marketplaces is e-commerce." },
+        { t: "Kristen wants a simple online store", bin: "ecom", why: "Selling online is e-commerce." },
+        { t: "Kristen wants to post new arrivals on TikTok", bin: "social", why: "TikTok posts reach customers through social media." },
+        { t: "Ava wants to sell on two online marketplaces", bin: "ecom", why: "Selling on online marketplaces is e-commerce." },
         { t: "Customers want no plastic bags and more eco-friendly clothes", bin: "green", why: "Customers asking for less waste is sustainability." },
         { t: "Paper bags cost 10 cents more per order", bin: "green", why: "This is the cost of going green." },
         { t: "An AI chatbot and self-checkout kiosk could do some cashier work", bin: "auto", why: "AI and a kiosk doing a cashier's job is automation." },
@@ -68,7 +68,7 @@ CaseStudy.run({
       done: "Avenue West is hit by four big trends at once!" },
 
     { type: "mc", kicker: "Question 2 · Business functions",
-      q: "Which business function is <strong>most</strong> involved in Dev's online-marketplace idea?",
+      q: "Which business function is <strong>most</strong> involved in Ava's online-marketplace idea?",
       help: "Production = MAKE it. Marketing = SELL it. Finance = MONEY. Management = PEOPLE and PLANS.",
       options: [
         { t: "Production", fb: "Production (operations) is about getting the clothes ready to sell. The marketplaces don't change that." },
@@ -76,7 +76,7 @@ CaseStudy.run({
         { t: "Finance", fb: "Finance is part of it (the marketplaces keep 15%), but the main goal is reaching new customers. That is marketing." },
         { t: "Management", fb: "Management is about people and plans. The marketplaces are mainly about selling." },
       ],
-      explain: { q: "Explain your answer.", frame: "<strong>Say it:</strong> Dev's idea is mostly ____ because ____.", starter: "Dev's idea is mostly marketing because ", min: 12 } },
+      explain: { q: "Explain your answer.", frame: "<strong>Say it:</strong> Ava's idea is mostly ____ because ____.", starter: "Ava's idea is mostly marketing because ", min: 12 } },
 
     { type: "mc", kicker: "Question 3 · Opportunity or threat?",
       q: "Is the mall chain's app an opportunity or a threat for Avenue West?",
@@ -102,7 +102,7 @@ CaseStudy.run({
       ] },
 
     { type: "num", kicker: "Run the numbers · Online marketplaces",
-      q: "Dev's plan: the marketplaces keep 15% of every sale. Try the calculator, then answer.",
+      q: "Ava's plan: the marketplaces keep 15% of every sale. Try the calculator, then answer.",
       pre(el) {
         el.innerHTML = `<div class="calc"><h3>Marketplace calculator</h3>
           <label class="small">Marketplace orders per week: <strong id="o">40</strong></label><input type="range" id="or" min="0" max="150" step="5" value="40">
@@ -137,8 +137,8 @@ CaseStudy.run({
     { type: "mc", opinion: true, kicker: "Question 6 · Your recommendation",
       q: "What <strong>one</strong> change should Avenue West make first?",
       options: [
-        { t: "Sell on the two online marketplaces (Dev's plan)", fb: "New customers fast, but the marketplaces keep 15% of every sale." },
-        { t: "Build an online store and post new arrivals on TikTok (Nina's plan)", fb: "Avenue West keeps all the money, but it takes work to get people to use it." },
+        { t: "Sell on the two online marketplaces (Ava's plan)", fb: "New customers fast, but the marketplaces keep 15% of every sale." },
+        { t: "Build an online store and post new arrivals on TikTok (Kristen's plan)", fb: "Avenue West keeps all the money, but it takes work to get people to use it." },
         { t: "Switch to paper bags and eco-friendly clothes", fb: "Customers asked for it, but paper bags cost about 10 cents more per order." },
         { t: "Buy the $3,000 AI chatbot and kiosk", fb: "It frees up a worker, but it's a big cost when sales are down." },
       ],

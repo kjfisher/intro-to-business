@@ -1,6 +1,6 @@
 /* Shared helpers for the class games (Corners, Duel, Vault). Needs /assets/bank.js and /assets/bank-extra.js. */
 window.G = (() => {
-  const UNITS = { 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Consumer Behavior", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", final: "Final review · All units" };
+  const UNITS = { 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Consumer Behavior and Marketing", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", final: "Final review · All units" };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const B = (window.BANK || []).filter((q) => q.w && q.w.length >= 1);

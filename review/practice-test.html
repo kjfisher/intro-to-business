@@ -59,7 +59,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const shuffle = (a) => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
-const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior", 4: "Economics", 5: "Accounting" };
+const UNITS = { 1: "Intro to Business", 2: "Entrepreneurship", 3: "Consumer Behavior and Marketing", 4: "Economics", 5: "Accounting" };
 const GAMES = { 1: [["/unit-1/who-owns-it.html", "Who Owns It?"], ["/unit-1/vocab.html", "Vocabulary"]], 2: [["/unit-2/pitch-or-pass.html", "Pitch or Pass?"], ["/unit-2/vocab.html", "Vocabulary"]],
   3: [["/unit-3/buyer-brain.html", "Buyer Brain"], ["/unit-3/vocab.html", "Vocabulary"]], 4: [["/economics/shift-it.html", "Shift It!"], ["/economics/vocab.html", "Vocabulary"]], 5: [["/accounting/balance-it.html", "Balance It!"], ["/accounting/vocab.html", "Vocabulary"]] };
 const cfg = { unit: "final", len: 20, ch: 4 };
