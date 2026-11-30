@@ -33,6 +33,7 @@ const GAMES = [
   { ic: "▲", n: "Four Corners", who: "Whole class · get up and move", d: "Four answers, four corners of the room. Survivor mode: wrong corners sit down.", h: (u) => `/games/corners.html?unit=${u}` },
   { ic: "🔒", n: "Vault Escape", who: "Teams of 2-4 · one iPad", d: "Crack 6 locks to get the vault code. Fastest team wins.", h: (u) => `/games/vault.html?unit=${u}` },
   { ic: "⚔️", n: "Desk Duel", who: "Partners · one iPad", d: "Same question on both halves of the screen. First correct tap scores.", h: (u) => `/games/duel.html?unit=${u}` },
+  { ic: "🎯", n: "Business 18: Target Match", who: "On your own · all units", d: "Match the 18 big course targets to their life rules, then spot them in real decisions.", h: () => `/review/target-match.html` },
   { ic: "⏱️", n: "Speed Sort", who: "On your own · 60 seconds", d: "Fast sorting rounds for every unit.", h: () => `/review/speed-sort.html` },
   { ic: "📝", n: "Practice Test", who: "On your own", d: "Test yourself and get a study plan by topic.", h: (u) => `/review/practice-test.html${u === "final" ? "" : "?unit=" + u}` },
 ];

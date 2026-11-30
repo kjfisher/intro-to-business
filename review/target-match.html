@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business 18: Target Match | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  :root { --gold: #f0b429; --back: #1e3a80; }
+  .hero { background: linear-gradient(135deg, #1c2333 0%, #2a4a9b 100%); color: #fff; border-radius: 16px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .hero h1 { margin: 0; font-size: clamp(1.5rem, 3.6vw, 2.1rem); color: #fff; }
+  .hero h1 span { color: var(--gold); }
+  .stat { display: flex; gap: 16px; align-items: center; font-weight: 600; font-size: .95rem; }
+  .stat b { color: var(--gold); }
+  .stat button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.45); border-radius: 10px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .intro { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: grid; gap: 14px; }
+  .intro h2 { margin: 0; font-size: clamp(1.4rem, 3.2vw, 2rem); text-wrap: balance; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+  .mode { background: var(--soft); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+  .mode h3 { margin: 0; font-size: 1.25rem; }
+  .mode p { margin: 0; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .b { border: 2px solid var(--line); background: #fff; color: var(--ink); font: 600 1rem system-ui, sans-serif; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .b.go { background: var(--gold); border-color: var(--gold); color: #1c2333; }
+  .b:focus-visible, .cardx:focus-visible, .opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .grid18 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .cardx { position: relative; min-height: 120px; border: 0; background: transparent; padding: 0; cursor: pointer; perspective: 800px; font: inherit; color: inherit; }
+  .inner { position: absolute; inset: 0; transition: transform .35s; transform-style: preserve-3d; }
+  .cardx.up .inner, .cardx.done .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; display: grid; place-items: center; padding: 10px; text-align: center; }
+  .back { background: var(--back); color: #fff; font-weight: 800; font-size: 1.7rem; }
+  .back small { display: block; font-size: .68rem; letter-spacing: .12em; opacity: .75; font-weight: 700; }
+  .front { background: #fff; border: 2px solid var(--line); transform: rotateY(180deg); font-weight: 600; font-size: .93rem; line-height: 1.3; }
+  .front.t { border-color: var(--gold); }
+  .front .num { display: block; font-size: .72rem; color: var(--muted); letter-spacing: .06em; margin-bottom: 4px; }
+  .emoji { display: block; font-size: 1.4rem; margin-bottom: 2px; }
+  .cardx.done .front { border-color: var(--good); background: var(--good-bg); }
+  .cardx.miss .front { border-color: var(--bad); }
+  .scen { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: grid; gap: 14px; }
+  .scen .q { font-weight: 700; font-size: clamp(1.25rem, 2.8vw, 1.8rem); line-height: 1.25; text-wrap: balance; }
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
+  .opt { text-align: left; border: 2px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 12px; padding: 12px 14px; font: 600 1.05rem system-ui, sans-serif; cursor: pointer; display: grid; gap: 2px; }
+  .opt small { font-size: .74rem; color: var(--muted); letter-spacing: .05em; }
+  .opt.right { border-color: var(--good); background: var(--good-bg); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .fb { border-radius: 10px; padding: 12px 14px; background: var(--soft); }
+  .pbar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .pbar i { display: block; height: 100%; background: var(--gold); transition: width .3s; }
+  .end { text-align: center; justify-items: center; }
+  .big { font-weight: 800; font-size: 3.4rem; color: var(--brand); line-height: 1; }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; text-align: left; width: 100%; }
+  .list div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .95rem; }
+  .list b { display: block; }
+  .list .u { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+  .uh { grid-column: 1 / -1; background: none !important; border: 0 !important; padding: 8px 0 0 !important; font-weight: 800; color: var(--brand); }
+  @media (prefers-reduced-motion: reduce) { .inner { transition: none; } }
+  @media print { header.site, footer, .hero, .noprint { display: none !important; } .intro { box-shadow: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/" aria-current="page">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main>
+  <div class="hero"><h1>Business 18: <span>Target Match</span></h1><div class="stat" id="stat"></div></div>
+  <div id="app"></div>
+</main>
+<footer>Intro to Business | Business 18: Target Match</footer>
+<script>
+// [#, unit, target, emoji, life rule]
+const T = [
+  [1, 1, "Businesses solve problems for a profit", "🏪", "Find a need, meet it, and get paid for it."],
+  [2, 1, "Every business needs all four functions", "⚙️", "Make it, market it, fund it, manage it."],
+  [3, 1, "Choose the right form of ownership", "🏛️", "Weigh control, risk, and taxes before you sign."],
+  [4, 1, "Do the right thing", "⚖️", "Trust takes years to build and seconds to lose."],
+  [5, 2, "Think like an entrepreneur", "🚀", "Spot a problem, take a smart risk, and keep going."],
+  [6, 2, "Change creates opportunity", "🌊", "New trends, tech, and needs open new doors."],
+  [7, 2, "Plan your business model", "🧩", "Know who you serve, what you offer, and how you make money."],
+  [8, 2, "Know your strengths and threats", "🔍", "Look inside and outside before you leap."],
+  [9, 3, "Know why customers buy", "🛒", "Needs, wants, and influences drive every purchase."],
+  [10, 3, "Pick your target market", "🎯", "Sell to everyone and you sell to no one."],
+  [11, 3, "Build a brand people feel", "💖", "People buy feelings, not just products."],
+  [12, 3, "Price is psychology", "🏷️", "How a price looks changes how it feels."],
+  [13, 3, "Make the 4 Ps work together", "🎛️", "Product, price, place, and promotion must tell one story."],
+  [14, 4, "Every choice has a cost", "⏳", "Scarcity forces trade-offs. Know what you give up."],
+  [15, 4, "Supply and demand set the price", "📈", "Prices move until buyers and sellers balance."],
+  [16, 4, "Read the economy", "🌡️", "GDP, jobs, inflation, and interest rates shape every business."],
+  [17, 5, "Profit = revenue − expenses", "💵", "Budget ahead: grow sales and control costs."],
+  [18, 5, "Know what you own and what you owe", "📒", "Assets = liabilities + owner's equity. Keep the books honest."]
+];
+const UN = { 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Consumer Behavior and Marketing", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting" };
+// [target #, real decision]
+const S = [
+  [1, "A taco truck parks outside an office park at lunch and sells tacos for more than they cost to make."],
+  [1, "Busy dog owners don't have time for walks, so Nia charges $15 a walk and earns money doing it."],
+  [2, "At Avenue West, Kristen orders the tees, Ava runs the Instagram, someone tracks the cash, and someone schedules workers."],
+  [2, "A bakery makes amazing bread but never advertises or tracks its money, and it closes within a year."],
+  [3, "Kristen adds Ava as a partner so they can share the work, the startup costs, and the decisions."],
+  [3, "Marcus forms an LLC so a lawsuit against his business can't take his car or savings."],
+  [4, "Avenue West refuses to sell knockoff logo hoodies, even though they would make more money."],
+  [4, "A toy company recalls a product the day it finds a safety problem, even though the recall is expensive."],
+  [5, "Jaylen uses his own savings to open Second Thread, a vintage resale shop, knowing it might fail."],
+  [5, "Sofia's first pop-up shop loses money, so she figures out what went wrong and tries again."],
+  [6, "As more customers shop on their phones, Avenue West adds an online store and local pickup."],
+  [6, "Electric cars get popular, so a mechanic trains to repair EV batteries before other shops do."],
+  [7, "Before opening, Kristen and Ava fill in all 9 boxes: customers, value, channels, partners, costs, and revenue streams."],
+  [7, "Leo's app has thousands of users, but he can't explain who pays him or how it will ever make money."],
+  [8, "Ava lists what Avenue West does well, what it lacks, a new stadium being built nearby, and a big-box store moving in."],
+  [8, "Before adding a second location, a gym owner lists strengths, weaknesses, opportunities, and threats."],
+  [9, "Emma buys water because she's thirsty and a concert tee because she wants one."],
+  [9, "Diego needs a winter coat, but he picks the brand his friends wear and his favorite athlete posts about."],
+  [10, "Avenue West aims its ads at students, fans, and alumni within 5 miles of campus instead of the whole city."],
+  [10, "A shoe company designs a line just for teen cross-country runners, not for everyone."],
+  [11, "Fans pay $60 for a hoodie with a famous logo when a plain one costs $20."],
+  [11, "An Avenue West ad shows friends cheering in matching orange and blue tees. No prices, just the feeling."],
+  [12, "Avenue West prices its hoodie at $49.99 instead of $50."],
+  [12, "A sign shows \"Was $80\" crossed out next to the new price of $45."],
+  [13, "For game day, Avenue West picks a hoodie, sets a bundle price, sells it at a booth by the stadium, and posts about it all week."],
+  [13, "A luxury watch flops when the company sells it at a dollar store with coupons."],
+  [14, "Maya takes a Saturday shift instead of going to the game. The game is what she gives up."],
+  [14, "A town has one empty lot. It can build a park or a parking garage, but not both."],
+  [15, "A popular singer announces only three shows, and resale ticket prices skyrocket."],
+  [15, "After a huge apple harvest, stores have more apples than shoppers want, so apple prices fall."],
+  [16, "Interest rates rise, so Kristen waits to borrow money for a second store."],
+  [16, "The news says unemployment is rising and GDP is shrinking, so a store orders less inventory for next season."],
+  [17, "Avenue West sold $8,000 this month and spent $6,500, so it made $1,500."],
+  [17, "Second Thread finds cheaper shipping boxes so it keeps more money from every sale."],
+  [18, "Kristen lists Avenue West's cash, inventory, and equipment, subtracts the loan it owes, and finds what the owners really have."],
+  [18, "A balance sheet shows $20,000 in assets and $12,000 in liabilities, so owner's equity is $8,000."]
+];
+const app = document.getElementById("app"), stat = document.getElementById("stat");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KEY = "ib-target-match-best";
+let best = {}; try { best = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+function saveBest(k, v, lower) { const o = best[k]; if (o == null || (lower ? v < o : v > o)) { best[k] = v; try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} return true; } return false; }
+const menuBtn = () => { const b = document.getElementById("q"); if (b) b.onclick = home; };
+const tCard = (t, nu) => `<div>${nu ? "" : `<span class="u">Unit ${t[1]}</span>`}<b>#${t[0]} ${esc(t[2])}</b>${t[3]} ${esc(t[4])}</div>`;
+
+function home() {
+  stat.innerHTML = "";
+  const bw = ["w12", "w36", "w1", "w2", "w3", "w4", "w5"].some((k) => best[k] != null);
+  app.innerHTML = `<section class="intro"><div class="eyebrow">Intro to Business · Final exam · Learning targets</div>
+  <h2>18 business targets. Know them by heart.</h2>
+  <p style="margin:0;color:var(--muted)">Every target has a life rule: the big take-away you'll use long after this class. Match them from memory, then spot which target a real business decision shows.</p>
+  <div class="modes">
+    <div class="mode"><h3>🃏 Memory Match</h3><p>Flip two cards. Match each target (#1-18) to its life rule.</p>
+      <div class="row"><button class="b go" data-m="6">6 pairs</button><button class="b" data-m="9">9 pairs</button><button class="b" data-m="18">All 18</button></div>
+      <div class="eyebrow">${best.m6 != null || best.m9 != null || best.m18 != null ? `Fewest flips · 6: ${best.m6 ?? "–"} · 9: ${best.m9 ?? "–"} · 18: ${best.m18 ?? "–"}` : "Fewest flips wins"}</div></div>
+    <div class="mode"><h3>🎯 Which Target?</h3><p>Read a real business decision. Pick the target it shows.</p>
+      <div class="row"><button class="b go" data-w="12">12 decisions</button><button class="b" data-w="36">All 36</button></div>
+      <div class="row">${[1, 2, 3, 4, 5].map((u) => `<button class="b" data-u="${u}" title="${esc(UN[u])}">Unit ${u}</button>`).join("")}</div>
+      <div class="eyebrow">${bw ? `Best · 12: ${best.w12 ?? "–"} · 36: ${best.w36 ?? "–"}` : "One try per decision"}</div></div>
+    <div class="mode"><h3>📋 Study List</h3><p>All 18 targets and life rules on one page, by unit. Prints on one page.</p><div class="row"><button class="b" id="study">Open the list</button></div></div>
+  </div></section>`;
+  app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => memory(+b.dataset.m)));
+  app.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => which(+b.dataset.w)));
+  app.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => which(0, +b.dataset.u)));
+  document.getElementById("study").onclick = study;
+}
+
+function study() {
+  stat.innerHTML = `<button id="q">Menu</button>`; menuBtn();
+  let html = "";
+  [1, 2, 3, 4, 5].forEach((u) => { html += `<div class="uh">${esc(UN[u])}</div>` + T.filter((t) => t[1] === u).map((t) => tCard(t, true)).join(""); });
+  app.innerHTML = `<section class="intro"><h2>The Business 18</h2><div class="list">${html}</div>
+  <div class="row noprint"><button class="b" onclick="window.print()">Print</button><button class="b go" id="pm">Play Memory Match</button></div></section>`;
+  document.getElementById("pm").onclick = () => memory(9);
+}
+
+function memory(n) {
+  const pick = shuffle(T).slice(0, n);
+  const cards = shuffle(pick.flatMap((t) => [{ id: t[0], kind: "t", t }, { id: t[0], kind: "r", t }]));
+  let open = [], flips = 0, matched = 0, lock = false;
+  const draw = () => { stat.innerHTML = `<span>Pairs <b>${matched}/${n}</b></span><span>Flips <b>${flips}</b></span><button id="q">Menu</button>`; menuBtn(); };
+  app.innerHTML = `<div class="grid18" id="g"></div>`;
+  const g = document.getElementById("g");
+  cards.forEach((c) => {
+    const b = document.createElement("button"); b.className = "cardx"; b.setAttribute("aria-label", "Face-down card");
+    b.innerHTML = `<div class="inner"><div class="face back"><div><small>BUSINESS 18</small>?</div></div><div class="face front ${c.kind}">${c.kind === "t" ? `<div><span class="num">TARGET #${c.t[0]}</span>${esc(c.t[2])}</div>` : `<div><span class="emoji">${c.t[3]}</span>${esc(c.t[4])}</div>`}</div></div>`;
+    b.onclick = () => {
+      if (lock || b.classList.contains("up") || b.classList.contains("done")) return;
+      b.classList.add("up"); b.setAttribute("aria-label", c.kind === "t" ? `Target ${c.t[0]}: ${c.t[2]}` : c.t[4]); open.push([b, c]);
+      if (open.length === 2) {
+        flips++; const [[b1, c1], [b2, c2]] = open; open = [];
+        if (c1.id === c2.id && c1.kind !== c2.kind) { matched++; b1.classList.add("done"); b2.classList.add("done"); draw(); if (matched === n) setTimeout(() => doneMem(n, flips), 500); }
+        else { lock = true; b1.classList.add("miss"); b2.classList.add("miss"); draw(); setTimeout(() => { [b1, b2].forEach((x) => { x.classList.remove("up", "miss"); x.setAttribute("aria-label", "Face-down card"); }); lock = false; }, 1100); }
+      }
+    };
+    g.appendChild(b);
+  });
+  draw();
+}
+function doneMem(n, flips) {
+  const nb = saveBest("m" + n, flips, true);
+  stat.innerHTML = `<button id="q">Menu</button>`; menuBtn();
+  app.innerHTML = `<section class="intro end"><div class="eyebrow">Memory Match · ${n} pairs</div><div class="big">${flips} flips</div><p>A perfect game is ${n} flips.${nb ? " New best!" : ""}</p>
+  <div class="row"><button class="b go" id="a">Play again</button><button class="b" id="b">Try Which Target?</button><button class="b" id="c">Menu</button></div></section>`;
+  document.getElementById("a").onclick = () => memory(n); document.getElementById("b").onclick = () => which(12); document.getElementById("c").onclick = home;
+}
+
+// n = number of decisions (0 = all in the unit); unit = 1-5 to practice one unit
+function which(n, unit) {
+  let pool = unit ? S.filter((s) => T[s[0] - 1][1] === unit) : S;
+  const qs = shuffle(pool).slice(0, n || pool.length); n = qs.length;
+  const key = unit ? "w" + unit + "u" : "w" + n;
+  let i = 0, score = 0, missed = [];
+  const show = () => {
+    const [tid, txt] = qs[i], right = T[tid - 1];
+    // unit practice: wrong answers come from the same unit first, so the choices are harder
+    const near = shuffle(T.filter((t) => t[0] !== tid && (!unit || t[1] === unit)));
+    const far = shuffle(T.filter((t) => t[0] !== tid && unit && t[1] !== unit));
+    const opts = shuffle([right, ...near.concat(far).slice(0, 3)]);
+    stat.innerHTML = `<span>Decision <b>${i + 1}/${n}</b></span><span>Score <b id="sc">${score}</b></span><button id="q">Menu</button>`; menuBtn();
+    app.innerHTML = `<section class="scen"><div class="pbar"><i style="width:${(i / n) * 100}%"></i></div><div class="eyebrow">${unit ? esc(UN[unit]) + " · " : ""}Which target is this?</div><div class="q">${esc(txt)}</div>
+    <div class="opts">${opts.map((t) => `<button class="opt" data-id="${t[0]}"><small>TARGET #${t[0]}</small>${esc(t[2])}</button>`).join("")}</div><div id="fb"></div></section>`;
+    app.querySelectorAll(".opt").forEach((b) => (b.onclick = () => {
+      if (app.querySelector(".opt.right")) return;
+      const ok = +b.dataset.id === tid;
+      app.querySelectorAll(".opt").forEach((x) => { if (+x.dataset.id === tid) x.classList.add("right"); x.disabled = true; });
+      if (ok) score++; else { b.classList.add("wrong"); missed.push(tid); }
+      document.getElementById("fb").innerHTML = `<div class="fb"><b>${ok ? "Yes!" : "Not quite."}</b> #${right[0]} ${esc(right[2])}: ${right[3]} ${esc(right[4])}</div><div class="row" style="margin-top:12px"><button class="b go" id="nx">${i + 1 < n ? "Next decision" : "See results"}</button></div>`;
+      document.getElementById("sc").textContent = score;
+      const nx = document.getElementById("nx"); nx.focus();
+      nx.onclick = () => { i++; i < n ? show() : doneWhich(n, score, missed, key, unit); };
+    }));
+  };
+  show();
+}
+function doneWhich(n, score, missed, key, unit) {
+  const nb = saveBest(key, score, false), u = [...new Set(missed)].sort((a, b) => a - b);
+  stat.innerHTML = `<button id="q">Menu</button>`; menuBtn();
+  app.innerHTML = `<section class="intro end"><div class="eyebrow">Which Target? · ${unit ? "Unit " + unit + " · " : ""}${n} decisions</div><div class="big">${score}/${n}</div><p>${nb ? "New best! " : ""}${u.length ? "Review these targets:" : "You knew every target."}</p>
+  ${u.length ? `<div class="list">${u.map((id) => tCard(T[id - 1])).join("")}</div>` : ""}
+  <div class="row"><button class="b go" id="a">Play again</button><button class="b" id="b">Memory Match</button><button class="b" id="c">Menu</button></div></section>`;
+  document.getElementById("a").onclick = () => which(unit ? 0 : n, unit); document.getElementById("b").onclick = () => memory(9); document.getElementById("c").onclick = home;
+}
+
+// ?mode=memory or ?unit=3 jump straight into a game (for agenda links)
+const P = new URLSearchParams(location.search);
+if (P.get("unit") && UN[P.get("unit")]) which(0, +P.get("unit"));
+else if (P.get("mode") === "memory") memory(+P.get("n") || 9);
+else if (P.get("mode") === "study") study();
+else home();
+</script>
+</body>
+</html>

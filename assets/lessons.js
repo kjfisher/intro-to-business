@@ -36,6 +36,7 @@
     t: "Welcome! What Is a Business?",
     targets: ["explain what a business is", "tell a thing (good) from an action (service)", "find my way around the class website"],
     plan: ["Warm-up: businesses you used this week", "Syllabus and iPad setup", "Class website tour", "Exit ticket"],
+    play: [["Business 18: Target Match", "/review/target-match.html?mode=study"]],
     warm: { t: "Name 5 businesses you used this week", p: "List 5 businesses you bought from or used this week (food, apps, stores, haircuts, rides, streaming, games). Next to each, write what you got: a THING or a SERVICE?", say: "One business I used is ____. I got a (thing / service)." },
     exit: [
       mc("A business sells goods or services to earn a...", ["profit", "grade", "tax refund"], 0, "Businesses try to earn a profit: more money in than out."),
@@ -130,7 +131,7 @@
     t: "Unit 1 Test",
     targets: ["show what I know about functions, types of businesses, ownership, liability, taxes, trends, and ethics"],
     plan: ["Warm-up: quick-fire review (functions, goods vs. services, the ownership chart, the ethics test)", "Unit 1 test", "When you finish: Who Owns It? or Unit 1 Vocabulary"],
-    play: [["Four Corners", "/games/corners.html?unit=1"], ["Vault Escape", "/games/vault.html?unit=1"], ["Who Owns It?", "/unit-1/who-owns-it.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=1"], ["Vault Escape", "/games/vault.html?unit=1"], ["Target Match", "/review/target-match.html?unit=1"], ["Who Owns It?", "/unit-1/who-owns-it.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("Making the product is which function?", FUNCS, 0),
       mc("Which form of ownership has limited liability AND pass-through taxes?", ["LLC", "Corporation", "Sole proprietorship"], 0),
@@ -225,7 +226,7 @@
     t: "Unit 2 Test",
     targets: ["show what I know about entrepreneurs, ideas, the Business Model Canvas, and SWOT"],
     plan: ["Warm-up: 3 quick review questions", "Unit 2 test", "When you finish: Pitch or Pass?"],
-    play: [["Four Corners", "/games/corners.html?unit=2"], ["Vault Escape", "/games/vault.html?unit=2"], ["Pitch or Pass?", "/unit-2/pitch-or-pass.html"], ["Unit 2 Vocabulary", "/unit-2/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=2"], ["Vault Escape", "/games/vault.html?unit=2"], ["Target Match", "/review/target-match.html?unit=2"], ["Pitch or Pass?", "/unit-2/pitch-or-pass.html"], ["Unit 2 Vocabulary", "/unit-2/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("A rival opens across the street. In SWOT, that's a...", SWOT, 3),
       mc("WHO are our customers? is which canvas block?", BLOCKS, 0),
@@ -318,7 +319,7 @@
     t: "Unit 3 Test",
     targets: ["show what I know about buying behavior, branding, pricing, target markets, and the 4 Ps"],
     plan: ["Warm-up: 3 quick review questions", "Unit 3 test", "When you finish: Buyer Brain"],
-    play: [["Four Corners", "/games/corners.html?unit=3"], ["Vault Escape", "/games/vault.html?unit=3"], ["Buyer Brain", "/unit-3/buyer-brain.html"], ["Unit 3 Vocabulary", "/unit-3/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=3"], ["Vault Escape", "/games/vault.html?unit=3"], ["Target Match", "/review/target-match.html?unit=3"], ["Buyer Brain", "/unit-3/buyer-brain.html"], ["Unit 3 Vocabulary", "/unit-3/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("$19.99 is which pricing strategy?", ["Charm", "Prestige", "Decoy"], 0),
       mc("Friends and influencers are which kind of influence?", ["Social", "Personal", "Economic"], 0),
@@ -420,7 +421,7 @@
     t: "Unit 4 Test",
     targets: ["show what I know about economics, supply, and demand"],
     plan: ["Warm-up: 3 quick review questions", "Unit 4 test", "When you finish: Shift It!"],
-    play: [["Four Corners", "/games/corners.html?unit=4"], ["Vault Escape", "/games/vault.html?unit=4"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Vocabulary", "/economics/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=4"], ["Vault Escape", "/games/vault.html?unit=4"], ["Target Match", "/review/target-match.html?unit=4"], ["Shift It!", "/economics/shift-it.html"], ["Unit 4 Vocabulary", "/economics/vocab.html"]],
     warm: { t: "Quick review", p: "Three questions to warm up before the test.", q: [
       mc("A clothing rack in a boutique is which factor of production?", ["Capital", "Land", "Labor"], 0),
       mc("The price is BELOW equilibrium. Surplus or shortage?", ["Shortage", "Surplus"], 0),
@@ -504,7 +505,7 @@
     t: "Review + Unit 5 Test",
     targets: ["show what I know about the accounting equation, statements, and budgets"],
     plan: ["Warm-up: 4 quick review questions", "Review: everything on one slide", "Unit 5 test"],
-    play: [["Four Corners", "/games/corners.html?unit=5"], ["Vault Escape", "/games/vault.html?unit=5"], ["Balance It!", "/accounting/balance-it.html"], ["Unit 5 Vocabulary", "/accounting/vocab.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=5"], ["Vault Escape", "/games/vault.html?unit=5"], ["Target Match", "/review/target-match.html?unit=5"], ["Balance It!", "/accounting/balance-it.html"], ["Unit 5 Vocabulary", "/accounting/vocab.html"]],
     warm: { t: "Warm-up", p: "Show your math.", q: [
       num("Assets $9,000, liabilities $3,500. Owner's equity?", 5500, { pre: "$" }),
       mc("Revenue $4,200, expenses $4,500. Net income or net loss?", ["Net income", "Net loss"], 1),
@@ -517,7 +518,7 @@
     t: "Final Review: Units 1-3",
     targets: ["review Units 1-3 and make a study plan"],
     plan: ["Warm-up: 3 quick questions", "Business Jeopardy (Units 1-3)", "Practice test + study plan", "Exit ticket"],
-    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Target Match", "/review/target-match.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "Quick review: Units 1-3", p: "Three questions from the first half of the semester.", q: [
       mc("Shareholders own a...", ["corporation", "sole proprietorship", "partnership"], 0),
       mc("In SWOT, a new competitor is a...", SWOT, 3),
@@ -527,7 +528,7 @@
     t: "Final Review: Units 4-5",
     targets: ["review Units 4-5 and make a study plan"],
     plan: ["Warm-up: 3 quick questions", "Business Jeopardy (Units 4-5)", "Practice test + study plan", "Exit ticket"],
-    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Target Match", "/review/target-match.html"], ["Practice Test", "/review/practice-test.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "Quick review: Units 4-5", p: "Three questions from the second half of the semester.", q: [
       mc("The price is above equilibrium. Surplus or shortage?", ["Surplus", "Shortage"], 0),
       num("Assets $50,000, liabilities $20,000. Owner's equity?", 30000, { pre: "$" }),
@@ -537,7 +538,7 @@
     t: "Catch-Up and Makeup Day",
     targets: ["finish missing work and makeups"],
     plan: ["Makeups and missing work", "Review games when you're done"],
-    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Speed Sort", "/review/speed-sort.html"]],
+    play: [["Four Corners", "/games/corners.html?unit=final"], ["Vault Escape", "/games/vault.html?unit=final"], ["Business Jeopardy", "/review/jeopardy.html"], ["Target Match", "/review/target-match.html"], ["Speed Sort", "/review/speed-sort.html"]],
     warm: { t: "What do you need to finish?", p: "List any missing work or makeups. If you're all caught up, pick a review game." },
     exit: [] },
   ];
