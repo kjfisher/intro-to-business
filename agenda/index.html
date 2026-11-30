@@ -48,15 +48,21 @@
   .warm .qrrow .url { font-size: .8rem; }
   .hero { padding: 16px 24px; }
   .exit .qrrow { flex-direction: column; text-align: center; }
-  .strip { margin-top: 18px; background: #fff; border-radius: 14px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-  .strip .row { display: grid; grid-template-columns: repeat(42, 1fr); gap: 3px; }
-  .strip button { padding: 0; height: 26px; min-width: 0; border-radius: 5px; font-size: .7rem; font-weight: 700; color: #fff; opacity: .55; border: 2px solid transparent; }
-  .strip button.past { opacity: .3; }
-  .strip button.cur { opacity: 1; border-color: #1c2333; transform: scaleY(1.25); }
-  .strip button.test { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 4px, transparent 4px 8px); }
-  .strip .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
-  .strip .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
-  @media (max-width: 680px) { .strip .row { grid-template-columns: repeat(14, 1fr); } }
+  .strip { margin-top: 18px; background: #fff; border-radius: 14px; padding: 14px 16px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: grid; gap: 6px; }
+  .strip .label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .strip .band, .strip .row { display: grid; grid-template-columns: repeat(42, minmax(0, 1fr)); gap: 3px; }
+  .strip .band span { font-size: .72rem; font-weight: 700; color: #1c2333; background: color-mix(in srgb, var(--c) 18%, transparent); border-top: 3px solid var(--c); border-radius: 4px 4px 0 0; padding: 3px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+  .strip button { padding: 0; height: 30px; min-width: 0; border-radius: 4px; font-size: .7rem; font-weight: 700; color: #fff; opacity: .8; border: 0; cursor: pointer; }
+  .strip button:hover { opacity: 1; }
+  .strip button.past { opacity: .38; }
+  .strip button.today { box-shadow: inset 0 -4px 0 #1c2333; }
+  .strip button.cur { opacity: 1; outline: 3px solid #1c2333; outline-offset: 1px; transform: scaleY(1.15); }
+  .strip button.test { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.38) 0 4px, transparent 4px 8px); }
+  .strip .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+  .strip .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+  .strip .legend .tk::before { background: repeating-linear-gradient(45deg, var(--muted) 0 2px, transparent 2px 4px); }
+  .strip .foot { font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+  @media (max-width: 680px) { .strip .row { grid-template-columns: repeat(14, 1fr); } .strip .band { display: none; } }
   :fullscreen body, body.fs { background: #eef1f7; }
   body.fs header.site, body.fs footer { display: none; }
 </style>
@@ -87,9 +93,12 @@
     <section class="panel exit" id="exit"></section>
   </div>
 
-  <section class="strip" aria-label="Semester">
+  <section class="strip" aria-label="Semester at a glance">
+    <div class="label">Semester at a glance · <span id="ndays">42</span> class days</div>
+    <div class="band" id="band" aria-hidden="true"></div>
     <div class="row" id="strip"></div>
     <div class="legend" id="legend"></div>
+    <div class="foot">First day Wed Aug 18 · No school Mon Sep 6, Mon-Tue Oct 11-12, Wed-Fri Nov 24-26 · Quarter 1 ends Fri Oct 15 · Finals Dec 20-22. <a href="/calendar/">Full calendar</a></div>
   </section>
 </div>
 <footer>Intro to Business | Daily Agenda · Arrow keys change the lesson · F = full screen</footer>
@@ -103,8 +112,15 @@ let day = store.get("agenda:day", "a"), cur;
 
 // lesson picker + strip
 L.forEach((l) => { const o = document.createElement("option"); o.value = l.n; o.textContent = `${l.n}. ${l.t}`; $("pick").appendChild(o); });
-L.forEach((l) => { const b = document.createElement("button"); b.textContent = l.n; b.style.background = `var(--u${l.u})`; b.dataset.n = l.n; if (l.kind === "test") b.classList.add("test"); b.title = `${l.n}. ${l.t}`; $("strip").appendChild(b); });
-$("legend").innerHTML = Object.entries(UNIT_NAMES).map(([u, nm]) => `<span style="--c:var(--u${u})">${esc(nm)}</span>`).join("") + `<span style="--c:repeating-linear-gradient(45deg,#999 0 3px,#ddd 3px 6px)">Test day</span>`;
+L.forEach((l) => { const b = document.createElement("button"); b.textContent = l.n; b.style.backgroundColor = `var(--u${l.u})`; b.dataset.n = l.n; if (l.kind === "test") b.classList.add("test"); b.title = `${l.n}. ${l.t}`; $("strip").appendChild(b); });
+$("legend").innerHTML = Object.entries(UNIT_NAMES).map(([u, nm]) => `<span style="--c:var(--u${u})">${esc(nm)}</span>`).join("") + `<span class="tk">Test day</span>`;
+$("ndays").textContent = L.length;
+{ // unit band above the day chips
+  const SHORT = { 0: "Start", 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Marketing", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", 6: "Final Review" };
+  let html = "", i = 0;
+  while (i < L.length) { const u = L[i].u; let j = i; while (j < L.length && L[j].u === u) j++; html += `<span style="--c:var(--u${u});grid-column:${i + 1} / ${j + 1}" title="${esc(UNIT_NAMES[u])}">${esc(SHORT[u])}</span>`; i = j; }
+  $("band").innerHTML = html;
+}
 $("strip").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.n); };
 $("pick").onchange = () => show(+$("pick").value);
 $("prev").onclick = () => cur.n > 1 && show(cur.n - 1);
@@ -156,7 +172,7 @@ function show(n, keepNote, note) {
   $("date").textContent = date ? `${fmt(date, true)} · ${day.toUpperCase()}-day` : `${day.toUpperCase()}-days don't meet for this lesson`;
   $("note").hidden = !note; $("note").textContent = note || "";
   const todayIso = Daily.iso(new Date());
-  [...$("strip").children].forEach((b) => { const x = byN(b.dataset.n); b.classList.toggle("cur", x.n === l.n); b.classList.toggle("past", (x[day] || x.a) < todayIso && x.n !== l.n); });
+  [...$("strip").children].forEach((b) => { const x = byN(b.dataset.n), d = x[day] || x.a; b.classList.toggle("cur", x.n === l.n); b.classList.toggle("today", d === todayIso); b.classList.toggle("past", d < todayIso && x.n !== l.n); b.title = `${x.n}. ${x.t}${x[day] ? " · " + fmt(x[day]) : ""}`; });
   document.title = `Lesson ${l.n}: ${l.t} | Daily Agenda`;
 
   $("hero").innerHTML = `<div class="kick">Lesson ${l.n} · ${esc(UNIT_NAMES[l.u])}${l.kind === "test" ? " · Test day" : ""}</div>
