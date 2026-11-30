@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Agenda | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  :root { --u0: #5a6476; --u1: #2a4a9b; --u2: #c8553d; --u3: #9a6b00; --u4: #1f5f99; --u5: #4f7f5a; --u6: #1c2333; }
+  [hidden] { display: none !important; }
+  body { background: #eef1f7; }
+  .board { max-width: 1400px; margin: 0 auto; padding: 18px 20px 40px; }
+  .rail { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .rail .grp { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 2px solid var(--brand); border-radius: 10px; overflow: hidden; }
+  .seg button { border-radius: 0; background: #fff; color: var(--brand); padding: 8px 16px; font-weight: 700; }
+  .seg button.on { background: var(--brand); color: #fff; }
+  .rail select { font: inherit; font-size: 1rem; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px; max-width: 360px; background: #fff; }
+  .rail .ghost { padding: 8px 14px; }
+  .date { font-size: 1.15rem; font-weight: 700; }
+  .note { background: #fff8e1; border-radius: 8px; padding: 6px 12px; font-size: .95rem; }
+  .hero { background: #fff; border-radius: 16px; padding: 20px 26px; border-left: 12px solid var(--uc); box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 16px; }
+  .kick { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--uc); font-size: .95rem; }
+  .hero h1 { font-size: clamp(1.8rem, 3.6vw, 3rem); margin: 4px 0 10px; color: var(--ink); }
+  .targets { display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; }
+  .targets b { color: var(--uc); font-size: 1.1rem; }
+  .targets ul { margin: 0; padding-left: 20px; font-size: clamp(1rem, 1.5vw, 1.3rem); display: grid; gap: 2px; }
+  .cols { display: grid; grid-template-columns: 1.1fr 1.3fr 0.9fr; gap: 16px; align-items: start; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr 1fr; } .cols .exit { grid-column: 1 / -1; } }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .panel h2 { margin: 0 0 8px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--uc); }
+  .wt { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; margin: 0 0 6px; line-height: 1.25; }
+  .wp { font-size: clamp(1rem, 1.5vw, 1.25rem); margin: 0 0 10px; }
+  .say { background: var(--soft); border-radius: 10px; padding: 10px 14px; font-size: 1.05rem; }
+  .qrrow { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+  .qrrow .qr svg { display: block; width: 150px; height: 150px; border-radius: 6px; }
+  .qrrow .url { font-size: .9rem; color: var(--muted); word-break: break-all; }
+  .qrrow .url a { font-weight: 700; font-size: 1rem; }
+  ol.plan { margin: 0 0 12px; padding-left: 24px; font-size: clamp(1rem, 1.5vw, 1.25rem); display: grid; gap: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .links a { text-decoration: none; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: .95rem; }
+  .links a.play { background: #fff; border: 2px solid var(--uc); color: var(--uc); }
+  .sub { font-weight: 700; font-size: .9rem; color: var(--muted); margin-top: 10px; }
+  .exit .qr svg { width: 190px; height: 190px; }
+  .warm .qrrow { float: right; flex-direction: column; text-align: center; gap: 4px; margin: 0 0 8px 14px; }
+  .warm .qrrow .qr svg { width: 130px; height: 130px; }
+  .warm .qrrow .url { font-size: .8rem; }
+  .hero { padding: 16px 24px; }
+  .exit .qrrow { flex-direction: column; text-align: center; }
+  .strip { margin-top: 18px; background: #fff; border-radius: 14px; padding: 14px 16px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: grid; gap: 6px; }
+  .strip .label { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .strip .band, .strip .row { display: grid; grid-template-columns: repeat(42, minmax(0, 1fr)); gap: 3px; }
+  .strip .band span { font-size: .72rem; font-weight: 700; color: #1c2333; background: color-mix(in srgb, var(--c) 18%, transparent); border-top: 3px solid var(--c); border-radius: 4px 4px 0 0; padding: 3px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+  .strip button { padding: 0; height: 30px; min-width: 0; border-radius: 4px; font-size: .7rem; font-weight: 700; color: #fff; opacity: .8; border: 0; cursor: pointer; }
+  .strip button:hover { opacity: 1; }
+  .strip button.past { opacity: .38; }
+  .strip button.today { box-shadow: inset 0 -4px 0 #1c2333; }
+  .strip button.cur { opacity: 1; outline: 3px solid #1c2333; outline-offset: 1px; transform: scaleY(1.15); }
+  .strip button.test { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.38) 0 4px, transparent 4px 8px); }
+  .strip .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+  .strip .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 5px; vertical-align: -1px; }
+  .strip .legend .tk::before { background: repeating-linear-gradient(45deg, var(--muted) 0 2px, transparent 2px 4px); }
+  .strip .foot { font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+  @media (max-width: 680px) { .strip .row { grid-template-columns: repeat(14, 1fr); } .strip .band { display: none; } }
+  :fullscreen body, body.fs { background: #eef1f7; }
+  body.fs header.site, body.fs footer { display: none; }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/" aria-current="page">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<div class="board" id="board">
+  <div class="rail">
+    <div class="grp">
+      <div class="seg" role="group" aria-label="A-day or B-day"><button data-d="a">A-day</button><button data-d="b">B-day</button></div>
+      <button class="ghost" id="prev" aria-label="Previous lesson">◀</button>
+      <select id="pick" aria-label="Pick a lesson"></select>
+      <button class="ghost" id="next" aria-label="Next lesson">▶</button>
+      <button id="todayBtn">Today</button>
+    </div>
+    <div class="grp"><span class="date" id="date"></span><button class="ghost" id="fs" title="Full screen (F)">⛶ Full screen</button></div>
+  </div>
+  <div class="note" id="note" hidden></div>
+
+  <section class="hero" id="hero"></section>
+
+  <div class="cols">
+    <section class="panel warm" id="warm"></section>
+    <section class="panel" id="plan"></section>
+    <section class="panel exit" id="exit"></section>
+  </div>
+
+  <section class="strip" aria-label="Semester at a glance">
+    <div class="label">Semester at a glance · <span id="ndays">42</span> class days</div>
+    <div class="band" id="band" aria-hidden="true"></div>
+    <div class="row" id="strip"></div>
+    <div class="legend" id="legend"></div>
+    <div class="foot">First day Wed Aug 18 · No school Mon Sep 6, Mon-Tue Oct 11-12, Wed-Fri Nov 24-26 · Quarter 1 ends Fri Oct 15 · Finals Dec 20-22. <a href="/calendar/">Full calendar</a></div>
+  </section>
+</div>
+<footer>Intro to Business | Daily Agenda · Arrow keys change the lesson · F = full screen</footer>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/lessons.js"></script>
+<script src="/assets/daily.js"></script>
+<script>
+const { L, esc, store, fmt, byN, today, qr } = Daily;
+const $ = (id) => document.getElementById(id);
+let day = store.get("agenda:day", "a"), cur;
+
+// lesson picker + strip
+L.forEach((l) => { const o = document.createElement("option"); o.value = l.n; o.textContent = `${l.n}. ${l.t}`; $("pick").appendChild(o); });
+L.forEach((l) => { const b = document.createElement("button"); b.textContent = l.n; b.style.backgroundColor = `var(--u${l.u})`; b.dataset.n = l.n; if (l.kind === "test") b.classList.add("test"); b.title = `${l.n}. ${l.t}`; $("strip").appendChild(b); });
+$("legend").innerHTML = Object.entries(UNIT_NAMES).map(([u, nm]) => `<span style="--c:var(--u${u})">${esc(nm)}</span>`).join("") + `<span class="tk">Test day</span>`;
+$("ndays").textContent = L.length;
+{ // unit band above the day chips
+  const SHORT = { 0: "Start", 1: "Unit 1 · Intro to Business", 2: "Unit 2 · Entrepreneurship", 3: "Unit 3 · Marketing", 4: "Unit 4 · Economics", 5: "Unit 5 · Accounting", 6: "Final Review" };
+  let html = "", i = 0;
+  while (i < L.length) { const u = L[i].u; let j = i; while (j < L.length && L[j].u === u) j++; html += `<span style="--c:var(--u${u});grid-column:${i + 1} / ${j + 1}" title="${esc(UNIT_NAMES[u])}">${esc(SHORT[u])}</span>`; i = j; }
+  $("band").innerHTML = html;
+}
+$("strip").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.n); };
+$("pick").onchange = () => show(+$("pick").value);
+$("prev").onclick = () => cur.n > 1 && show(cur.n - 1);
+$("next").onclick = () => cur.n < L.length && show(cur.n + 1);
+$("todayBtn").onclick = goToday;
+document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { day = b.dataset.d; store.set("agenda:day", day); show(cur.n, true); }));
+$("fs").onclick = toggleFs;
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, select, textarea")) return;
+  if (e.key === "ArrowRight") $("next").click();
+  else if (e.key === "ArrowLeft") $("prev").click();
+  else if (e.key === "f" || e.key === "F") toggleFs();
+});
+function toggleFs() {
+  document.body.classList.toggle("fs");
+  if (document.body.classList.contains("fs")) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (document.fullscreenElement) document.exitFullscreen();
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("fs"); });
+
+function goToday() {
+  const t = today(day);
+  day = t.day; store.set("agenda:day", day);
+  show(t.lesson.n, true, t.exact ? "" : t.note);
+}
+
+// day materials come straight from the unit page, so the agenda never goes out of date
+const pageCache = {};
+async function materials(l) {
+  const [page, dayTag] = l.src;
+  if (!dayTag) return [];
+  try {
+    if (!pageCache[page]) pageCache[page] = fetch(page).then((r) => r.text());
+    const doc = new DOMParser().parseFromString(await pageCache[page], "text/html");
+    const card = [...doc.querySelectorAll(".card.day")].find((c) => (c.querySelector(".tag") || {}).textContent === dayTag);
+    if (!card) return [];
+    return [...card.querySelectorAll("ul.files a")].map((a) => [a.textContent.trim(), new URL(a.getAttribute("href"), location.origin + page).pathname]);
+  } catch (e) { return []; }
+}
+
+function show(n, keepNote, note) {
+  cur = byN(n);
+  const l = cur, unitPage = UNIT_PAGES[l.u];
+  document.documentElement.style.setProperty("--uc", `var(--u${l.u})`);
+  location.replace("#l=" + l.n + "&d=" + day);
+  $("pick").value = l.n;
+  document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.d === day));
+  const date = l[day];
+  $("date").textContent = date ? `${fmt(date, true)} · ${day.toUpperCase()}-day` : `${day.toUpperCase()}-days don't meet for this lesson`;
+  $("note").hidden = !note; $("note").textContent = note || "";
+  const todayIso = Daily.iso(new Date());
+  [...$("strip").children].forEach((b) => { const x = byN(b.dataset.n), d = x[day] || x.a; b.classList.toggle("cur", x.n === l.n); b.classList.toggle("today", d === todayIso); b.classList.toggle("past", d < todayIso && x.n !== l.n); b.title = `${x.n}. ${x.t}${x[day] ? " · " + fmt(x[day]) : ""}`; });
+  document.title = `Lesson ${l.n}: ${l.t} | Daily Agenda`;
+
+  $("hero").innerHTML = `<div class="kick">Lesson ${l.n} · ${esc(UNIT_NAMES[l.u])}${l.kind === "test" ? " · Test day" : ""}</div>
+    <h1>${esc(l.t)}</h1>
+    <div class="targets"><b>Today I can...</b><ul>${l.targets.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
+
+  const base = location.origin;
+  const wUrl = `${base}/warm-ups/?l=${l.n}`, eUrl = `${base}/exit-tickets/?l=${l.n}`;
+  $("warm").innerHTML = `<div class="qrrow"><div class="qr" id="wq"></div><div class="url"><a href="${wUrl}">/warm-ups/?l=${l.n}</a></div></div>
+    <h2>Warm-up</h2><p class="wt">${esc(l.warm.t)}</p><p class="wp">${esc(l.warm.p)}</p>
+    ${l.warm.say ? `<div class="say" style="clear:both"><strong>Say it:</strong> ${esc(l.warm.say)}</div>` : ""}
+    ${l.warm.q ? `<p class="small muted" style="margin:8px 0 0;clear:both">${l.warm.q.length} quick questions: scan the code.</p>` : ""}`;
+  qr($("wq"), wUrl);
+
+  $("plan").innerHTML = `<h2>Plan</h2><ol class="plan">${l.plan.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
+    <div class="sub">Today's materials</div><div class="links" id="mats"><span class="small muted">Loading...</span></div>
+    ${l.play && l.play.length ? `<div class="sub">Practice</div><div class="links">${l.play.map(([t, h]) => `<a class="play" href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("")}</div>` : ""}
+    <p class="small" style="margin:10px 0 0"><a href="${unitPage}">Open the unit page</a></p>`;
+  materials(l).then((m) => {
+    if (cur !== l) return;
+    const playing = new Set((l.play || []).map((x) => x[1].split("?")[0]));
+    m = m.filter(([, h]) => !playing.has(h));
+    $("mats").innerHTML = m.length ? m.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("") : `<span class="small muted">See the unit page.</span>`;
+  });
+
+  $("exit").innerHTML = l.exit.length
+    ? `<h2>Exit ticket</h2><p class="wp" style="margin-bottom:0">Scan at the end of class. Show your result screen on the way out.</p>
+       <div class="qrrow"><div class="qr" id="eq"></div><div class="url"><a href="${eUrl}">/exit-tickets/?l=${l.n}</a><br>${l.exit.filter((q) => q.k !== "fig").length} questions</div></div>`
+    : `<h2>Exit ticket</h2><p class="wp">${l.kind === "test" ? "No exit ticket: test day. Good luck!" : "No exit ticket today."}</p>`;
+  if (l.exit.length) qr($("eq"), eUrl);
+}
+
+window.addEventListener("hashchange", () => { const x = new URLSearchParams(location.hash.slice(1)); if (x.get("l") && byN(x.get("l")) && +x.get("l") !== cur.n) { day = x.get("d") === "b" ? "b" : day; show(+x.get("l")); } });
+// start: #l=N&d=a in the address wins, otherwise today
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get("l") && byN(h.get("l"))) { day = h.get("d") === "b" ? "b" : day; show(+h.get("l")); } else goToday();
+</script>
+</body>
+</html>
