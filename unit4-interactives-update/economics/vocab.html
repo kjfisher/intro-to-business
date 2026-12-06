@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary | Intro to Business</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .tabs { display: flex; gap: 8px; margin: 16px 0; }
+  .tabs button { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+  .tabs button.on { background: var(--brand); color: #fff; }
+  .flash { min-height: 230px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    cursor: pointer; border: 2px dashed var(--line); border-radius: 12px; padding: 24px; background: #fff; }
+  .flash .term { font-size: 2rem; font-weight: 800; color: var(--brand); }
+  .flash .es { font-style: italic; color: var(--muted); margin-top: 4px; }
+  .flash .def { font-size: 1.25rem; }
+  .flash .ex { color: var(--muted); margin-top: 10px; }
+  .row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  label.toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site"><div class="in">
+  <a class="brand" href="/">Intro to Business</a>
+  <nav><a href="/">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/" aria-current="page">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
+</div></header>
+<main class="narrow">
+  <span class="tag">Game</span>
+  <h1>Vocabulary</h1>
+  <p class="lead">Study with flashcards, then test yourself with the matching game.</p>
+  <div class="tabs"><button id="tFlash" class="on">Flashcards</button><button id="tMatch">Match game</button></div>
+  <label class="toggle"><input type="checkbox" id="spanish" checked> Show Spanish</label>
+
+  <section id="flashView" class="card" style="margin-top:12px">
+    <div class="flash" id="card" tabindex="0" role="button" aria-label="Flip card"></div>
+    <div class="row">
+      <button class="ghost" id="prev">&larr; Back</button>
+      <span class="muted" id="count"></span>
+      <button class="ghost" id="next">Next &rarr;</button>
+    </div>
+    <p class="small muted" style="text-align:center">Tap the card to flip it.</p>
+  </section>
+
+  <section id="matchView" class="card" style="margin-top:12px" hidden>
+    <div class="scorebar"><span id="mRound"></span><div class="progress"><div id="mBar"></div></div><span id="mScore"></span></div>
+    <p class="muted small" style="margin:0">Which word matches this meaning?</p>
+    <div class="scenario" id="mDef"></div>
+    <div class="choices" id="mChoices"></div>
+    <div id="mFeedback" aria-live="polite"></div>
+    <button id="mNext" style="display:none">Next</button>
+    <div id="mDone" hidden style="text-align:center"><div class="big" id="mFinal"></div><button id="mAgain">Play again</button></div>
+  </section>
+</main>
+<footer>Intro to Business | Economics unit</footer>
+<script>
+const V = [
+  ["Producer", "productor", "A person or business that makes or provides goods and services.", "Avenue West sells clothes."],
+  ["Consumer", "consumidor", "A person who buys and uses goods and services.", "You, buying a hoodie on the weekend."],
+  ["Land", "tierra", "Natural resources used to make things.", "Wheat, water, oil, trees."],
+  ["Labor", "trabajo", "The work people do.", "A cashier ringing up sales."],
+  ["Capital", "capital", "Tools and equipment made to make other things.", "Clothing racks, a delivery van."],
+  ["Entrepreneurship", "emprendimiento", "Bringing land, labor, and capital together and taking the risk.", "Kristen opening Avenue West."],
+  ["Traditional economy", "economía tradicional", "Customs and the past decide what, how, and for whom.", "A fishing village that does what it always has."],
+  ["Command economy", "economía dirigida", "The government decides what, how, and for whom.", "North Korea."],
+  ["Market economy", "economía de mercado", "Buyers and sellers decide through prices.", "No country is a pure market economy."],
+  ["Mixed economy", "economía mixta", "Markets decide most things; the government decides some.", "The United States."],
+  ["Scarcity", "escasez", "Wants are unlimited, but resources (time, money, materials) are limited.", "I want a phone, shoes, and a trip, but I only have $200."],
+  ["Opportunity cost", "costo de oportunidad", "The next best thing you give up when you make a choice.", "I studied instead of working. My opportunity cost was the $50 shift."],
+  ["Trade-off", "compensación", "All the options you give up when you choose.", "Choosing a movie means giving up the game, the shift, and resting."],
+  ["Market", "mercado", "Any place where buyers and sellers trade.", "A farmers market, Amazon, the school store."],
+  ["Demand", "demanda", "How much buyers are willing AND able to buy at each price.", "At $3, students buy 60 stickers a day."],
+  ["Quantity demanded", "cantidad demandada", "The amount buyers will buy at ONE price.", "At $4, the quantity demanded is 40 stickers."],
+  ["Law of demand", "ley de la demanda", "Price goes up, quantity demanded goes down (and the opposite).", "Stickers go from $2 to $4, so people buy fewer stickers."],
+  ["Elastic demand", "demanda elástica", "Buyers react a LOT to a price change: sales change by a bigger % than the price. Usually wants with many substitutes.", "A pizza place raises prices 10% and orders fall 35%."],
+  ["Inelastic demand", "demanda inelástica", "Buyers barely react to a price change: sales change by a smaller % than the price. Usually needs with few substitutes.", "Gas prices rise 20%, but people buy only 3% less gas."],
+  ["Supply", "oferta", "How much sellers are willing AND able to sell at each price.", "At $3, Avenue West will sell 60 stickers a day."],
+  ["Quantity supplied", "cantidad ofrecida", "The amount sellers will sell at ONE price.", "At $4, the quantity supplied is 80 stickers."],
+  ["Law of supply", "ley de la oferta", "Price goes up, quantity supplied goes up (and the opposite).", "Stickers sell for more, so the shop stocks more."],
+  ["Equilibrium", "equilibrio", "The price where quantity demanded equals quantity supplied. The curves cross.", "$3 and 60 stickers."],
+  ["Surplus", "excedente", "Extra product. The price is too HIGH, so quantity supplied is bigger than quantity demanded.", "Winter coats on sale in April."],
+  ["Shortage", "faltante", "Not enough product. The price is too LOW, so quantity demanded is bigger than quantity supplied.", "Limited sneakers sell out in 5 minutes."],
+  ["Shift", "desplazamiento", "The whole curve moves. Right = increase. Left = decrease.", "A viral video makes demand for stickers shift right."],
+  ["Substitute", "sustituto", "A product used INSTEAD of another.", "Uber and Lyft. Coke and Pepsi."],
+  ["Complement", "complemento", "A product used TOGETHER with another.", "Hot dogs and buns. Consoles and games."],
+  ["Input cost", "costo de insumos", "What it costs a seller to make the product (materials, workers, rent).", "Vinyl is an input for stickers."],
+  ["Subsidy", "subsidio", "Money the government gives producers to help them make more.", "A subsidy for electric car makers."],
+  ["Economic indicator", "indicador económico", "A number that shows how the whole economy is doing.", "GDP, unemployment, inflation, interest rates."], ["GDP", "PIB (producto interno bruto)", "The total value of everything a country makes in a year.", "Growing GDP means the economy is expanding."], ["Inflation", "inflación", "A rise in prices across the whole economy over time.", "Prices rose 3.7% from Sept. 2025 to Sept. 2026."], ["Consumer Price Index (CPI)", "índice de precios al consumidor", "Tracks the prices of a basket of things people buy; used to measure inflation.", "Reported every month by the BLS."], ["Unemployment rate", "tasa de desempleo", "The percent of people looking for work who do not have a job.", "It usually rises in a recession."], ["Interest rate", "tasa de interés", "The cost of borrowing money.", "Higher rates make a loan for a second store cost more."], ["Recession", "recesión", "A long, deep drop in economic activity.", "Spending falls and layoffs rise."]];
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const es = () => $("spanish").checked;
+// flashcards
+let f = 0, flipped = false;
+function renderCard() {
+  const [t, s, d, ex] = V[f];
+  $("card").innerHTML = flipped
+    ? `<div class="def">${d}</div><div class="ex">Example: ${ex}</div>`
+    : `<div class="term">${t}</div>${es() ? `<div class="es">${s}</div>` : ""}`;
+  $("count").textContent = `${f + 1} / ${V.length}`;
+}
+$("card").onclick = () => { flipped = !flipped; renderCard(); };
+$("card").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipped = !flipped; renderCard(); } };
+$("next").onclick = () => { f = (f + 1) % V.length; flipped = false; renderCard(); };
+$("prev").onclick = () => { f = (f - 1 + V.length) % V.length; flipped = false; renderCard(); };
+$("spanish").onchange = () => { renderCard(); if (!$("matchView").hidden && !answered) renderMatch(); };
+// match game
+const R = 10; let order = [], m = 0, ms = 0, answered = false;
+function startMatch() { order = shuffle(V.map((_, k) => k)).slice(0, R); m = 0; ms = 0; $("mDone").hidden = true; renderMatch(); }
+function renderMatch() {
+  answered = false;
+  const right = order[m];
+  if (!renderMatch.opts || renderMatch.for !== m) {
+    renderMatch.opts = shuffle([right, ...shuffle(V.map((_, k) => k).filter((k) => k !== right)).slice(0, 3)]); renderMatch.for = m;
+  }
+  $("mRound").textContent = `Question ${m + 1} of ${R}`; $("mScore").textContent = `Score: ${ms}`;
+  $("mBar").style.width = (m / R) * 100 + "%";
+  $("mDef").textContent = V[right][2];
+  $("mFeedback").innerHTML = ""; $("mNext").style.display = "none"; $("mChoices").innerHTML = "";
+  renderMatch.opts.forEach((k) => {
+    const b = document.createElement("button");
+    b.innerHTML = V[k][0] + (es() ? `<br><span style="font-size:.85em;opacity:.75"><i>${V[k][1]}</i></span>` : "");
+    b.onclick = () => {
+      if (answered) return; answered = true;
+      const ok = k === right; if (ok) ms++;
+      $("mChoices").querySelectorAll("button").forEach((x, xi) => { x.disabled = true; const kk = renderMatch.opts[xi]; if (kk === right) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      $("mFeedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${V[right][0]}: ${V[right][3]}</div>`;
+      $("mScore").textContent = `Score: ${ms}`;
+      $("mNext").style.display = ""; $("mNext").textContent = m + 1 < R ? "Next" : "See my score"; $("mNext").focus();
+    };
+    $("mChoices").appendChild(b);
+  });
+}
+$("mNext").onclick = () => {
+  m++;
+  if (m < R) return renderMatch();
+  $("mBar").style.width = "100%"; $("mChoices").innerHTML = ""; $("mDef").textContent = ""; $("mFeedback").innerHTML = ""; $("mNext").style.display = "none";
+  $("mDone").hidden = false; $("mFinal").textContent = `${ms} / ${R}`;
+};
+$("mAgain").onclick = startMatch;
+$("tFlash").onclick = () => { $("tFlash").classList.add("on"); $("tMatch").classList.remove("on"); $("flashView").hidden = false; $("matchView").hidden = true; };
+$("tMatch").onclick = () => { $("tMatch").classList.add("on"); $("tFlash").classList.remove("on"); $("flashView").hidden = true; $("matchView").hidden = false; startMatch(); };
+renderCard();
+</script>
+</body>
+</html>
