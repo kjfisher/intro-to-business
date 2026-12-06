@@ -88,6 +88,8 @@ const SCEN = [
   {m:"Food delivery", t:"Gas gets much cheaper for delivery drivers.", c:"S", d:"R", p:"down", q:"up", why:"Lower input costs for sellers, so supply increases."},
   {m:"E-bikes", t:"A new law requires costly safety tests for every e-bike.", c:"S", d:"L", p:"up", q:"down", why:"Government rules raise sellers' costs, so supply decreases."},
   {m:"Movie tickets", t:"The theater lowers its ticket price from $12 to $9.", c:"none", up:false, why:"Only the price of the tickets changed. That is a movement ALONG the demand curve. Quantity demanded rises."},
+  {m:"Pizza", t:"A pizza place raises its prices 10%, and orders fall 35%.", c:"none", up:true, el:true, why:"Only pizza's own price changed, so nothing shifts: it's a movement ALONG the demand curve. Elasticity check: orders fell MORE than the price rose (35% > 10%), so demand is ELASTIC. Lots of other places sell pizza."},
+  {m:"Gasoline", t:"Gas prices rise 20%, but drivers buy only 3% less gas.", c:"none", up:true, el:true, why:"Only gas's own price changed, so nothing shifts: it's a movement ALONG the demand curve. Elasticity check: sales fell LESS than the price rose (3% < 20%), so demand is INELASTIC. People still need to drive."},
 ];
 const ROUNDS = 10;
 let deck = [], i = 0, score = 0, pick = {};
@@ -158,9 +160,10 @@ function addArrowDef() {
 function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 function start() {
   // always include at least one "no shift" question
-  const none = shuffle(SCEN.filter((s) => s.c === "none")).slice(0, 1);
-  const rest = shuffle(SCEN.filter((s) => s.c !== "none")).slice(0, ROUNDS - 1);
-  deck = shuffle(none.concat(rest)); i = 0; score = 0;
+  const none = shuffle(SCEN.filter((s) => s.c === "none" && !s.el)).slice(0, 1);
+  const elas = shuffle(SCEN.filter((s) => s.el)).slice(0, 1); // one elasticity check every game
+  const rest = shuffle(SCEN.filter((s) => s.c !== "none")).slice(0, ROUNDS - 2);
+  deck = shuffle(none.concat(elas, rest)); i = 0; score = 0;
   $("game").hidden = false; $("done").hidden = true; show();
 }
 function show() {
