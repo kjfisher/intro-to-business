@@ -278,5 +278,6 @@ $("again").onclick = () => { ["end"].forEach((x) => ($(x).hidden = true)); $("st
 function showBest() { const b = store.get("aw-best"); $("bestLine").textContent = b !== null ? `Your best month on this device: ${paren(+b)}.` : ""; }
 showBest();
 </script>
+<script src="/translate.js" defer></script>
 </body>
 </html>

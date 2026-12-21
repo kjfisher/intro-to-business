@@ -210,5 +210,6 @@ window.addEventListener("hashchange", () => { const x = new URLSearchParams(loca
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get("l") && byN(h.get("l"))) { day = h.get("d") === "b" ? "b" : day; show(+h.get("l")); } else goToday();
 </script>
+<script src="/translate.js" defer></script>
 </body>
 </html>

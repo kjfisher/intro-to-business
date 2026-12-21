@@ -99,12 +99,12 @@ function show() {
   const [u, q, c, wrong] = deck[i];
   $("round").textContent = `Question ${i + 1} of ${deck.length}`; $("score").textContent = `Score: ${score}`; $("bar").style.width = (i / deck.length) * 100 + "%";
   $("unit").textContent = `Unit ${u}: ${UNITS[u]}`; $("q").textContent = q; $("feedback").innerHTML = ""; $("next").style.display = "none"; $("choices").innerHTML = "";
-  shuffle([c, ...wrong]).forEach((o) => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => answer(b, o); $("choices").appendChild(b); });
+  shuffle([c, ...wrong]).forEach((o) => { const b = document.createElement("button"); b.textContent = o; b.dataset.v = o; b.onclick = () => answer(b, o); $("choices").appendChild(b); });
 }
 function answer(b, o) {
   const [u, , c, , why] = deck[i]; const ok = o === c;
   tally[u] = tally[u] || [0, 0]; tally[u][1]++; if (ok) { score++; tally[u][0]++; }
-  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === c) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.dataset.v === c) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
   $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${why}</div>`;
   $("score").textContent = `Score: ${score}`; $("next").style.display = ""; $("next").textContent = i + 1 < deck.length ? "Next" : "See my score"; $("next").focus();
 }
@@ -115,5 +115,6 @@ $("next").onclick = () => {
 };
 $("again").onclick = () => { $("done").hidden = true; $("setup").hidden = false; };
 </script>
+<script src="/translate.js" defer></script>
 </body>
 </html>

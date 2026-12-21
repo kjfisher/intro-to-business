@@ -41,11 +41,11 @@
       $("qzFeedback").innerHTML = ""; $("qzNext").style.display = "none"; $("qzChoices").innerHTML = "";
       const choices = q.choices ? (q.keepOrder ? q.choices.slice() : shuffle(q.choices.slice())) : shuffle([q.ans, ...q.wrong]);
       if (choices.some((c) => c.length > 28)) $("qzChoices").style.flexDirection = "column"; else $("qzChoices").style.flexDirection = "";
-      choices.forEach((c) => { const b = document.createElement("button"); b.textContent = c; b.style.textAlign = "left"; b.onclick = () => answer(b, c); $("qzChoices").appendChild(b); });
+      choices.forEach((c) => { const b = document.createElement("button"); b.textContent = c; b.dataset.v = c; b.style.textAlign = "left"; b.onclick = () => answer(b, c); $("qzChoices").appendChild(b); });
     }
     function answer(b, c) {
       const q = deck[i], ok = c === q.ans; if (ok) score++;
-      $("qzChoices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === q.ans) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+      $("qzChoices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.dataset.v === q.ans) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
       $("qzFeedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${ok ? "" : "The answer is: " + q.ans + ". "}${q.why || ""}</div>`;
       $("qzScore").textContent = `Score: ${score}`; $("qzHint").style.display = "none";
       $("qzNext").style.display = ""; $("qzNext").textContent = i + 1 < deck.length ? "Next" : "See my score"; $("qzNext").focus();

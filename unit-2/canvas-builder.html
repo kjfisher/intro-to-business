@@ -150,5 +150,6 @@ $("pitchBtn").onclick = () => {
 };
 $("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText($("pitch").textContent); $("copied").textContent = "Copied!"; } catch (e) { $("copied").textContent = "Select the text and copy it."; } };
 </script>
+<script src="/translate.js" defer></script>
 </body>
 </html>

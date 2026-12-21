@@ -115,11 +115,11 @@ function show() {
   $("kind").textContent = cur.kind; $("q").textContent = cur.q; $("extra").innerHTML = cur.extra || "";
   $("hint").hidden = true; $("hint").textContent = cur.hint; $("feedback").innerHTML = "";
   $("hintBtn").style.display = ""; $("next").style.display = "none"; $("choices").innerHTML = "";
-  cur.choices.forEach((c) => { const b = document.createElement("button"); b.textContent = c; b.onclick = () => answer(b, c); $("choices").appendChild(b); });
+  cur.choices.forEach((c) => { const b = document.createElement("button"); b.textContent = c; b.dataset.v = c; b.onclick = () => answer(b, c); $("choices").appendChild(b); });
 }
 function answer(b, c) {
   const ok = c === cur.ans; if (ok) score++;
-  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === cur.ans) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+  $("choices").querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.dataset.v === cur.ans) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
   $("feedback").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong> ${ok ? "" : "The answer is " + cur.ans + ". "}${cur.why}</div>`;
   $("score").textContent = `Score: ${score}`; $("hintBtn").style.display = "none";
   $("next").style.display = ""; $("next").textContent = i < 9 ? "Next" : "See my score"; $("next").focus();
@@ -133,5 +133,6 @@ $("next").onclick = () => {
 $("again").onclick = start;
 start();
 </script>
+<script src="/translate.js" defer></script>
 </body>
 </html>
