@@ -6,21 +6,91 @@
 <title>Intro to Business</title>
 <link rel="stylesheet" href="/assets/style.css">
 <style>
-  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px 32px 28px; margin: 0 0 32px; }
-  .hero .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -.02em; margin: 0 0 10px; color: var(--ink); }
-  .hero h1 span { color: var(--brand); }
-  .hero .lead { font-size: 1.15rem; margin: 0 0 20px; max-width: 34ch; }
-  .hero .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-  .path { list-style: none; margin: 0; padding: 0; position: relative; }
-  .path::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
-  .path li { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 0; }
-  .path a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); border-radius: 10px; padding: 2px 8px 2px 0; }
-  .path a:hover .t { color: var(--brand); text-decoration: underline; }
-  .path .n { flex: 0 0 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--brand); position: relative; z-index: 1; }
-  .path li:nth-child(2) .n { background: #c8553d; } .path li:nth-child(3) .n { background: #b07d10; } .path li:nth-child(4) .n { background: #1f5f99; } .path li:nth-child(5) .n { background: #4f7f5a; }
-  .path .t { font-weight: 700; line-height: 1.2; } .path .s { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 24px 20px; } }
+  :root { --navy: #131c2b; --navy2: #1b2a45; --gold: #f2c14e; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --u0: #5a6476; --u1: #2a4a9b; --u2: #c8553d; --u3: #9a6b00; --u4: #16737a; --u5: #4f7f5a; --u6: #1c2333; }
+  main.home { max-width: 1120px; padding-top: 0; }
+  .eyebrow { font: 600 .74rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+
+  /* hero */
+  .hero { background: radial-gradient(ellipse at 85% 0%, #24396a 0%, transparent 55%), linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: #e7ecf3; position: relative; overflow: hidden; }
+  .hero .in { max-width: 1120px; margin: 0 auto; padding: 34px 16px 0; position: relative; }
+  .hero .eyebrow { color: var(--gold); margin: 0 0 6px; }
+  .hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 0 0 14px; }
+  .hero h1 span { color: var(--gold); }
+  .hero .lead { color: #c9d2e0; max-width: 58ch; font-size: 1.1rem; margin: 0 0 20px; }
+  .sign { position: absolute; right: 18px; top: 34px; width: 210px; opacity: .95; pointer-events: none; }
+  @media (max-width: 900px) { .sign { display: none; } }
+  .tiles { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px; }
+  .tile { display: flex; gap: 10px; align-items: center; text-decoration: none; color: #e7ecf3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px 14px; min-height: 64px; }
+  .tile:hover { background: rgba(255,255,255,.12); }
+  .tile .ic { font-size: 1.25rem; flex: 0 0 auto; }
+  .tile b { display: block; font-size: .95rem; color: #fff; }
+  .tile small { display: block; color: #aab6c8; font-size: .8rem; line-height: 1.25; }
+  .tile.today { grid-row: span 2; background: var(--gold); border-color: var(--gold); color: #1c2333; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .tile.today:hover { background: #f5cd6a; }
+  .tile.today .eyebrow { color: #5b4507; }
+  .tile.today b { color: #1c2333; font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+  .tile.today small { color: #3d3210; font-size: .9rem; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, 1fr); } .tile.today { grid-column: 1 / -1; grid-row: auto; } }
+  .ticker { margin-top: 22px; border-top: 1px solid rgba(255,255,255,.14); padding: 12px 0 14px; display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; font: 500 .82rem var(--mono); color: #aab6c8; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, #000 92%, transparent); mask-image: linear-gradient(to right, #000 92%, transparent); }
+  .ticker::-webkit-scrollbar { display: none; }
+  .ticker b { color: var(--gold); font-weight: 600; }
+
+  /* today card */
+  .todaycard { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.08); border-left: 6px solid var(--uc, var(--u1)); padding: 18px 22px; margin: 22px 0 8px; display: grid; gap: 6px; }
+  .todaycard .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .todaycard .eyebrow { color: var(--muted); }
+  .todaycard h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.01em; }
+  .todaycard .tg { margin: 0; }
+  .todaycard .note { font-size: .88rem; color: var(--muted); margin: 0; }
+  .ab { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 3px; }
+  .ab button { background: transparent; color: var(--ink); border: 0; border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 700; }
+  .ab button.on { background: var(--navy); color: #fff; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .acts a { text-decoration: none; font-weight: 700; font-size: .95rem; border-radius: 10px; padding: 9px 14px; background: var(--soft); color: var(--ink); }
+  .acts a.pri { background: var(--navy); color: #fff; }
+  .acts a.game { background: #1e7a46; color: #fff; }
+
+  /* section heads */
+  .sh { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin: 38px 0 14px; }
+  .sh h2 { margin: 0; font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: -.02em; color: var(--ink); }
+  .sh p { margin: 0; color: var(--muted); max-width: 52ch; font-size: .95rem; }
+
+  /* unit + game cards share the arcade look */
+  .units { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  @media (max-width: 1000px) { .units { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); } }
+  @media (max-width: 520px) { .units { grid-template-columns: 1fr 1fr; } .units .gc .sym { font-size: 1.5rem; } .units .vocab { display: none; } }
+  .gc { display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-decoration: none; color: var(--ink); border: 1px solid var(--line); }
+  .gc:hover { box-shadow: 0 6px 18px rgba(0,0,0,.14); transform: translateY(-1px); }
+  .gc .hd { background: var(--c); color: #fff; padding: 10px 14px 12px; }
+  .gc .hd .eyebrow { opacity: .85; font-size: .68rem; }
+  .gc .sym { font-weight: 800; font-size: 1.9rem; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gc .bd { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .gc h3 { margin: 0; font-size: 1.05rem; }
+  .gc p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; }
+  .gc .go { align-self: flex-start; margin-top: 8px; background: var(--c); color: #fff; font-weight: 700; font-size: .88rem; border-radius: 8px; padding: 6px 12px; }
+  .gc .vocab { font-size: .82rem; color: var(--muted); }
+  .chipsrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .chipsrow button { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 600; }
+  .chipsrow button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+
+  /* more + study */
+  .more { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 900px) { .more { grid-template-columns: 1fr 1fr; } .more .wide { grid-column: 1 / -1; } }
+  .mc { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 4px; border-top: 5px solid var(--c, var(--u1)); }
+  .mc:hover { box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+  .mc .eyebrow { color: var(--muted); }
+  .mc h3 { margin: 0; font-size: 1.15rem; }
+  .mc p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+  .mc .lnk { font-weight: 700; color: var(--c, var(--u1)); margin-top: 6px; }
+  .mc.wide { background: linear-gradient(135deg, #fff 0%, #fff6e6 100%); }
+  .study { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .study { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .study { grid-template-columns: 1fr; } }
+  .study div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+  .study .eyebrow { color: var(--u1); display: block; margin-bottom: 4px; }
+  footer.home { max-width: 1120px; margin: 0 auto; text-align: left; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -28,91 +98,160 @@
   <a class="brand" href="/">Intro to Business</a>
   <nav><a href="/" aria-current="page">Home</a><a href="/agenda/">Agenda</a><a href="/calendar/">Calendar</a><a href="/unit-1/">Unit 1</a><a href="/unit-2/">Unit 2</a><a href="/unit-3/">Unit 3</a><a href="/economics/">Unit 4</a><a href="/accounting/">Unit 5</a><a href="/review/">Final Review</a><a href="/careers/">Careers</a><a href="/tracker/">My Progress</a></nav>
 </div></header>
-<main>
-  <section class="hero" aria-labelledby="heroTitle">
-    <div>
-      <p class="eyebrow">Semester 1 &middot; Business Education</p>
-      <h1 id="heroTitle">Intro to <span>Business</span></h1>
-      <p class="lead">Start a business, win customers, read the market, and follow the money. Here's everything for class: slides, notes, games, and a boutique to run.</p>
-      <div class="ctas">
-        <a class="btn" href="/agenda/">What are we doing today?</a>
-        <a class="btn ghost" href="/start/">Start here</a>
-        <a class="btn ghost" href="/tracker/">My Progress</a>
-      </div>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="in">
+    <!-- Avenue West street sign (decoration) -->
+    <svg class="sign" viewBox="0 0 220 170" aria-hidden="true">
+      <rect x="104" y="40" width="10" height="130" rx="2" fill="#5b6b86"/>
+      <path d="M30 22h170v40H30L10 42z" fill="#e8823a"/>
+      <text x="112" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="21" fill="#fff" letter-spacing="1">AVENUE WEST</text>
+      <rect x="38" y="76" width="150" height="34" rx="4" fill="#2a4a9b"/>
+      <text x="113" y="99" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">Your style, your campus.</text>
+    </svg>
+    <p class="eyebrow">Business Education · D214 · Semester 1</p>
+    <h1 id="heroTitle">Intro to <span>Business</span></h1>
+    <p class="lead">Start a business, win customers, read the market, and follow the money, all through Avenue West, a boutique near campus. Check today's plan, then practice on your iPad.</p>
+    <div class="tiles">
+      <a class="tile today" href="/agenda/"><span class="eyebrow">Today in class</span><b>Daily Agenda</b><small>Target, plan, games &amp; exit ticket →</small></a>
+      <a class="tile" href="/start/"><span class="ic">🧭</span><span><b>Start Here</b><small>New? Read this first</small></span></a>
+      <a class="tile" href="/calendar/"><span class="ic">📅</span><span><b>Calendar</b><small>Every class, A &amp; B days</small></span></a>
+      <a class="tile" href="/tracker/"><span class="ic">📈</span><span><b>My Progress</b><small>Rate your I-can goals</small></span></a>
+      <a class="tile" href="/review/target-match.html"><span class="ic">🎯</span><span><b>Target Match</b><small>The Business 18</small></span></a>
+      <a class="tile" href="/warm-ups/"><span class="ic">☀️</span><span><b>Warm-Ups</b><small>Start of class</small></span></a>
+      <a class="tile" href="/exit-tickets/"><span class="ic">🎟️</span><span><b>Exit Tickets</b><small>End of class</small></span></a>
+      <a class="tile" href="/run-avenue-west/"><span class="ic">🛍️</span><span><b>Run Avenue West</b><small>The simulation</small></span></a>
+      <a class="tile" href="/review/"><span class="ic">📝</span><span><b>Final Review</b><small>Study guide &amp; games</small></span></a>
     </div>
-    <nav aria-label="Units">
-      <ol class="path">
-        <li><a href="/unit-1/"><span class="n">1</span><span class="t">Intro to Business<span class="s">What makes a business a business?</span></span></a></li>
-        <li><a href="/unit-2/"><span class="n">2</span><span class="t">Entrepreneurship<span class="s">Turn an idea into a business</span></span></a></li>
-        <li><a href="/unit-3/"><span class="n">3</span><span class="t">Consumer Behavior and Marketing<span class="s">Why people buy, and how businesses sell</span></span></a></li>
-        <li><a href="/economics/"><span class="n">4</span><span class="t">Economics<span class="s">Who decides what things cost?</span></span></a></li>
-        <li><a href="/accounting/"><span class="n">5</span><span class="t">Accounting<span class="s">Follow the money</span></span></a></li>
-      </ol>
-    </nav>
+    <div class="ticker" aria-label="Key ideas">
+      <span>Profit <b>= revenue − expenses</b></span>
+      <span>Assets <b>= liabilities + owner's equity</b></span>
+      <span>4 Ps <b>product · price · place · promotion</b></span>
+      <span>4 functions <b>make · market · fund · manage</b></span>
+      <span>Shortage <b>→ price ↑</b></span>
+      <span>Surplus <b>→ price ↓</b></span>
+      <span>LLC <b>= limited liability</b></span>
+      <span>CPI <b>tracks inflation</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="home">
+  <section class="todaycard" id="today" aria-live="polite">
+    <div class="top"><span class="eyebrow" id="tEye">Today</span>
+      <div class="ab" role="group" aria-label="A-day or B-day"><button data-d="a">A-day</button><button data-d="b">B-day</button></div></div>
+    <h2 id="tTitle">What are we doing today?</h2>
+    <p class="tg" id="tTarget"></p>
+    <p class="note" id="tNote" hidden></p>
+    <div class="acts" id="tActs"><a class="pri" href="/agenda/">Open the Daily Agenda →</a></div>
   </section>
 
-  <h2>Featured: run a business</h2>
-  <a class="card" href="/run-avenue-west/" style="text-decoration:none;color:inherit;display:block;border-left:6px solid var(--brand);margin-bottom:24px">
-    <span class="tag">Simulation</span>
-    <h3 style="margin:6px 0">Run Avenue West</h3>
-    <p class="muted" style="margin:0 0 10px">You're in charge of the boutique for a month. Set prices, schedule workers, buy ads, and react to the news. Get a real income statement and balance sheet at the end. Uses Units 2-5.</p>
-    <span class="btn">Play the simulation</span>
-  </a>
-  <h2>Units</h2>
-  <p class="muted" style="margin-top:-6px">See what we're doing each day on the <a href="/calendar/">Semester 1 Calendar</a>.</p>
-  <div class="grid">
-    <a class="card" href="/unit-1/" style="text-decoration:none;color:inherit">
-      <span class="tag">Unit 1</span>
-      <h3>An Introduction to Business</h3>
-      <p class="muted">Functions of business, goods and services, forms of ownership, liability, taxes, trends, and business ethics. Slides, notes, practice, and the Who Owns It? game.</p>
-      <span class="btn">Open the unit</span>
-    </a>
-    <a class="card" href="/unit-2/" style="text-decoration:none;color:inherit">
-      <span class="tag">Unit 2</span>
-      <h3>Entrepreneurship</h3>
-      <p class="muted">Why do people take the risk? Business ideas, the Business Model Canvas, SWOT analysis, and the Pitch or Pass? game.</p>
-      <span class="btn">Open the unit</span>
-    </a>
-    <a class="card" href="/unit-3/" style="text-decoration:none;color:inherit">
-      <span class="tag">Unit 3</span>
-      <h3>Consumer Behavior and Marketing</h3>
-      <p class="muted">Why do people buy, and how do businesses sell? Influences, branding, pricing, target markets, the 4 Ps, and the Buyer Brain game.</p>
-      <span class="btn">Open the unit</span>
-    </a>
-    <a class="card" href="/economics/" style="text-decoration:none;color:inherit">
-      <span class="tag">Unit 4</span>
-      <h3>Economics</h3>
-      <p class="muted">Factors of production, economic systems, supply and demand, and shifts. Slides, notes, practice, and 8 games.</p>
-      <span class="btn">Open the unit</span>
-    </a>
-    <a class="card" href="/accounting/" style="text-decoration:none;color:inherit">
-      <span class="tag">Unit 5</span>
-      <h3>Accounting</h3>
-      <p class="muted">Assets, liabilities, revenue, expenses, and profit. Slides, notes, practice, and the Balance It! game.</p>
-      <span class="btn">Open the unit</span>
-    </a>
-    <a class="card" href="/review/" style="text-decoration:none;color:inherit">
-      <span class="tag">Semester 1</span>
-      <h3>Final Exam Review</h3>
-      <p class="muted">Study guide, practice tests, Business Jeopardy, and Speed Sort for all five units.</p>
-      <span class="btn">Start reviewing</span>
-    </a>
-    <a class="card" href="/careers/" style="text-decoration:none;color:inherit">
-      <span class="tag">Careers</span>
-      <h3>Career Spotlight</h3>
-      <p class="muted">10 business careers: what they do, what they earn, and how to get there.</p>
-      <span class="btn">Explore careers</span>
-    </a>
-    <a class="card" href="/mba-lab/" style="text-decoration:none;color:inherit;border-top:5px solid #f0b429">
-      <span class="tag">Enrichment</span>
-      <h3>MBA Lab</h3>
-      <p class="muted">Want more? Learn 10 frameworks used in top business schools and consulting firms, earn badges, and take on the Avenue West Case Competition.</p>
-      <span class="btn">Enter MBA Lab</span>
-    </a>
+  <div class="sh"><h2>Units</h2><p>Every unit page has the slides, notes, practice, vocab, and games for each class.</p></div>
+  <div class="units" id="units"></div>
+
+  <div class="sh"><h2>The Business Arcade</h2><p id="arcadeNote">Practice games, cases, and simulations for every unit. Pick a unit or play them all.</p></div>
+  <div class="chipsrow" id="filters" role="group" aria-label="Show games for"></div>
+  <div class="games" id="games"></div>
+
+  <div class="sh"><h2>More to explore</h2></div>
+  <div class="more">
+    <a class="mc wide" href="/run-avenue-west/" style="--c:#c8553d"><span class="eyebrow">Simulation · Units 2-5</span><h3>🛍️ Run Avenue West</h3><p>You're in charge of the boutique for a month. Set prices, schedule workers, buy ads, and react to the news. Get a real income statement and balance sheet at the end.</p><span class="lnk">Play the simulation →</span></a>
+    <a class="mc" href="/mba-lab/" style="--c:#b07d10"><span class="eyebrow">Enrichment</span><h3>🎓 MBA Lab</h3><p>Want more? 10 frameworks from top business schools, badges, and a case competition.</p><span class="lnk">Enter MBA Lab →</span></a>
+    <a class="mc" href="/careers/" style="--c:#2a4a9b"><span class="eyebrow">Careers</span><h3>💼 Career Spotlight</h3><p>10 business careers: what they do, what they earn, and how to get there.</p><span class="lnk">Explore careers →</span></a>
+    <a class="mc" href="/review/" style="--c:#1c2333"><span class="eyebrow">Semester 1</span><h3>📝 Final Exam Review</h3><p>Study guide, practice tests, Jeopardy, Speed Sort, and Target Match.</p><span class="lnk">Start reviewing →</span></a>
   </div>
 
+  <div class="sh"><h2>How to study with these games</h2></div>
+  <div class="study">
+    <div><span class="eyebrow">Before</span>Open your guided notes. Find the I-can goal you feel least sure about and pick the game for that class.</div>
+    <div><span class="eyebrow">During</span>When you miss one, read the explanation and write the right answer in your notes.</div>
+    <div><span class="eyebrow">After</span>Play again tomorrow and try to beat your score. Then rate yourself on <a href="/tracker/">My Progress</a>.</div>
+    <div><span class="eyebrow">Before a test</span>Play the unit's Target Match round and the unit vocab game, then try the <a href="/review/practice-test.html">Practice Test</a>.</div>
+  </div>
 </main>
-<footer>Intro to Business</footer>
+<footer class="home">Intro to Business · Business Education, D214. Avenue West, Second Thread, and the people in the games are made up.</footer>
+
+<script src="/assets/lessons.js"></script>
+<script src="/assets/daily.js"></script>
+<script>
+const { L, esc, store, fmt, today } = Daily;
+const $ = (id) => document.getElementById(id);
+const C = { 0: "var(--u0)", 1: "var(--u1)", 2: "var(--u2)", 3: "var(--u3)", 4: "var(--u4)", 5: "var(--u5)", 6: "var(--u6)" };
+const UNITS = [
+  [1, "Intro to Business", "LLC", "What makes a business a business?", "/unit-1/"],
+  [2, "Entrepreneurship", "SWOT", "Turn an idea into a business.", "/unit-2/"],
+  [3, "Consumer Behavior and Marketing", "4 Ps", "Why people buy, and how businesses sell.", "/unit-3/"],
+  [4, "Economics", "S = D", "Who decides what things cost?", "/economics/"],
+  [5, "Accounting", "A = L + E", "Follow the money.", "/accounting/"],
+];
+// [unit, class #, big symbol, name, what it practices, link]  (unit 6 = final review)
+const GAMES = [
+  [1, 2, "LLC?", "Who Owns It?", "Four functions, goods vs. services, and forms of ownership", "/unit-1/who-owns-it.html"],
+  [1, 7, "Go Digital", "Avenue West Goes Digital", "Case study: business trends and the kiosk numbers", "/unit-1/case-study.html"],
+  [2, 10, "Pitch?", "Pitch or Pass?", "Spot a strong business idea", "/unit-2/pitch-or-pass.html"],
+  [2, 13, "9 Boxes", "Canvas Builder", "Build a Business Model Canvas", "/unit-2/canvas-builder.html"],
+  [2, 15, "S·W·O·T", "Case: Second Thread", "SWOT analysis of a vintage resale shop", "/unit-2/case-study.html"],
+  [3, 18, "Why buy?", "Buyer Brain", "Needs, wants, and influences on buying", "/unit-3/buyer-brain.html"],
+  [3, 21, "Ad!", "Ad Maker", "Branding and emotional advertising", "/unit-3/ad-maker.html"],
+  [3, 22, "$19.99", "Find the Best Price", "Psychological pricing and unit prices", "/economics/best-price.html"],
+  [3, 23, "New Crowd", "Case: Avenue West's New Crowd", "Target marketing case", "/unit-3/case-study.html"],
+  [4, 26, "Land·Labor", "Stock the Shop", "Factors of production", "/economics/factors.html"],
+  [4, 27, "Who decides?", "Who Decides?", "Economic systems", "/economics/who-decides.html"],
+  [4, 28, "Trade-off", "Tough Choices", "Scarcity and opportunity cost", "/economics/tough-choices.html"],
+  [4, 28, "D ↘", "Build the Curve", "Demand and supply schedules to curves", "/economics/build-the-curve.html"],
+  [4, 29, "Eq $3", "Read the Graph", "Equilibrium, shortage, and surplus", "/economics/read-the-graph.html"],
+  [4, 30, "D → D₂", "Shift It!", "Shifts in supply and demand", "/economics/shift-it.html"],
+  [4, 31, "+3.7%", "My Inflation Rate", "Build your own personal CPI", "/economics/my-cpi.html"],
+  [4, 31, "Why $?", "Price Detective", "Solve why a market price changed", "/economics/price-detective.html"],
+  [5, 34, "A = L + E", "Balance It!", "Assets, liabilities, and owner's equity", "/accounting/balance-it.html"],
+  [5, 35, "Run it", "Run Avenue West", "A month at the boutique, with real statements", "/run-avenue-west/"],
+  [5, 37, "Budget", "Budget Check", "Budgets and using statements", "/accounting/budget-check.html"],
+  [5, 38, "Books", "Keep the Books", "Accounting case: Second Thread", "/accounting/keep-the-books.html"],
+  [6, 40, "18", "Business 18: Target Match", "Match the 18 big targets and life rules", "/review/target-match.html"],
+  [6, 40, "$400", "Business Jeopardy", "Team game for the projector", "/review/jeopardy.html"],
+  [6, 40, "60s", "Speed Sort", "12 fast sorting games across all units", "/review/speed-sort.html"],
+  [6, 40, "A B C D", "Practice Test", "10-40 questions with a study plan", "/review/practice-test.html"],
+  [6, 40, "4 Corners", "Class Games", "Four Corners, Vault Escape, and Desk Duel", "/games/?unit=final"],
+];
+const VOCAB = { 1: "/unit-1/vocab.html", 2: "/unit-2/vocab.html", 3: "/unit-3/vocab.html", 4: "/economics/vocab.html", 5: "/accounting/vocab.html" };
+const range = (u) => { const ns = L.filter((l) => l.u === u).map((l) => l.n); return ns.length ? `Classes ${Math.min(...ns)}-${Math.max(...ns)}` : ""; };
+
+// units
+$("units").innerHTML = UNITS.map(([u, t, sym, q, h]) => `<a class="gc" href="${h}" style="--c:${C[u]}"><div class="hd"><div class="eyebrow">Unit ${u} · ${range(u)}</div><div class="sym">${esc(sym)}</div></div>
+  <div class="bd"><h3>${esc(t)}</h3><p>${esc(q)}</p><span class="vocab">${GAMES.filter((g) => g[0] === u).length} games · vocab · slides · notes</span><span class="go">Open Unit ${u} →</span></div></a>`).join("");
+
+// arcade
+const FILT = [["all", "All games"], ...UNITS.map(([u, t]) => [u, `Unit ${u}: ${t.replace("Consumer Behavior and ", "")}`]), [6, "Final Review"]];
+let filt = store.get("home:filter", "all");
+function drawGames() {
+  $("filters").innerHTML = FILT.map(([k, t]) => `<button data-f="${k}" class="${String(k) === String(filt) ? "on" : ""}">${esc(t)}</button>`).join("");
+  const list = GAMES.filter((g) => filt === "all" || g[0] === +filt);
+  $("games").innerHTML = list.map(([u, n, sym, t, d, h]) => `<a class="gc" href="${h}" style="--c:${C[u]}"><div class="hd"><div class="eyebrow">${u === 6 ? "Final review" : "Unit " + u + " · Class " + n}</div><div class="sym">${esc(sym)}</div></div>
+    <div class="bd"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Play →</span></div></a>`).join("")
+    + (filt !== "all" && VOCAB[filt] ? `<a class="gc" href="${VOCAB[filt]}" style="--c:${C[filt]}"><div class="hd"><div class="eyebrow">Unit ${filt}</div><div class="sym">Aa</div></div><div class="bd"><h3>Unit ${filt} Vocabulary</h3><p>Flashcards and matching, with a Spanish toggle</p><span class="go">Play →</span></div></a>` : "");
+  $("filters").querySelectorAll("button").forEach((b) => (b.onclick = () => { filt = b.dataset.f === "all" ? "all" : +b.dataset.f; store.set("home:filter", filt); drawGames(); }));
+}
+drawGames();
+
+// today
+let day = store.get("agenda:day", "a");
+function drawToday() {
+  const t = today(day), l = t.lesson;
+  document.querySelectorAll(".ab button").forEach((b) => b.classList.toggle("on", b.dataset.d === day));
+  $("today").style.setProperty("--uc", C[l.u]);
+  const date = l[t.day];
+  $("tEye").textContent = `${t.exact ? "Today" : "Next class"} · ${date ? fmt(date) : ""} · Class ${l.n} of ${L.length} · ${UNIT_NAMES[l.u]}`;
+  $("tTitle").textContent = l.t;
+  $("tTarget").innerHTML = l.targets && l.targets.length ? `<b>Target:</b> I can ${esc(l.targets[0])}.` : "";
+  $("tNote").hidden = t.exact; $("tNote").textContent = t.exact ? "" : t.note;
+  const play = (l.play || [])[0];
+  $("tActs").innerHTML = `<a class="pri" href="/agenda/#l=${l.n}&d=${t.day}">Today's agenda, slides &amp; notes →</a>`
+    + (play ? `<a class="game" href="${play[1]}"${/^https?:/.test(play[1]) ? ' target="_blank" rel="noopener"' : ""}>🎮 ${esc(play[0])}</a>` : "")
+    + `<a href="${UNIT_PAGES[l.u]}">${l.u === 0 ? "Unit 1" : l.u === 6 ? "Final Review" : "Unit " + l.u} page</a>`;
+}
+document.querySelectorAll(".ab button").forEach((b) => (b.onclick = () => { day = b.dataset.d; store.set("agenda:day", day); drawToday(); }));
+drawToday();
+</script>
 <script src="/translate.js" defer></script>
 </body>
 </html>
