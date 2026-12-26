@@ -18,7 +18,7 @@
   .hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin: 0 0 14px; }
   .hero h1 span { color: var(--gold); }
   .hero .lead { color: #c9d2e0; max-width: 58ch; font-size: 1.1rem; margin: 0 0 20px; }
-  .sign { position: absolute; right: 18px; top: 34px; width: 210px; opacity: .95; pointer-events: none; }
+  .sign { position: absolute; right: 18px; top: 30px; width: 210px; height: auto; border-radius: 14px; box-shadow: 0 6px 22px rgba(0,0,0,.35); pointer-events: none; }
   @media (max-width: 900px) { .sign { display: none; } }
   .tiles { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px; }
   .tile { display: flex; gap: 10px; align-items: center; text-decoration: none; color: #e7ecf3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 12px 14px; min-height: 64px; }
@@ -101,17 +101,11 @@
 
 <section class="hero" aria-labelledby="heroTitle">
   <div class="in">
-    <!-- Avenue West street sign (decoration) -->
-    <svg class="sign" viewBox="0 0 220 170" aria-hidden="true">
-      <rect x="104" y="40" width="10" height="130" rx="2" fill="#5b6b86"/>
-      <path d="M30 22h170v40H30L10 42z" fill="#e8823a"/>
-      <text x="112" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="21" fill="#fff" letter-spacing="1">AVENUE WEST</text>
-      <rect x="38" y="76" width="150" height="34" rx="4" fill="#2a4a9b"/>
-      <text x="113" y="99" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">Your style, your campus.</text>
-    </svg>
+    <!-- Glow Up Events logo (our class business) -->
+    <img class="sign" src="/assets/glowup/glowup-logo-on-purple.svg" alt="" width="210" height="122">
     <p class="eyebrow">Business Education · D214 · Semester 1</p>
     <h1 id="heroTitle">Intro to <span>Business</span></h1>
-    <p class="lead">Start a business, win customers, read the market, and follow the money, all through Avenue West, a boutique near campus. Check today's plan, then practice on your iPad.</p>
+    <p class="lead">Start a business, win customers, read the market, and follow the money, all through Glow Up Events, a prom and party company near school. Check today's plan, then practice on your iPad.</p>
     <div class="tiles">
       <a class="tile today" href="/agenda/"><span class="eyebrow">Today in class</span><b>Daily Agenda</b><small>Target, plan, games &amp; exit ticket →</small></a>
       <a class="tile" href="/start/"><span class="ic">🧭</span><span><b>Start Here</b><small>New? Read this first</small></span></a>
@@ -120,7 +114,7 @@
       <a class="tile" href="/review/target-match.html"><span class="ic">🎯</span><span><b>Target Match</b><small>The Business 18</small></span></a>
       <a class="tile" href="/warm-ups/"><span class="ic">☀️</span><span><b>Warm-Ups</b><small>Start of class</small></span></a>
       <a class="tile" href="/exit-tickets/"><span class="ic">🎟️</span><span><b>Exit Tickets</b><small>End of class</small></span></a>
-      <a class="tile" href="/run-avenue-west/"><span class="ic">🛍️</span><span><b>Run Avenue West</b><small>The simulation</small></span></a>
+      <a class="tile" href="/games/run-glow-up/"><span class="ic">✨</span><span><b>Run Glow Up Events</b><small>The simulation</small></span></a>
       <a class="tile" href="/review/"><span class="ic">📝</span><span><b>Final Review</b><small>Study guide &amp; games</small></span></a>
     </div>
     <div class="ticker" aria-label="Key ideas">
@@ -155,7 +149,7 @@
 
   <div class="sh"><h2>More to explore</h2></div>
   <div class="more">
-    <a class="mc wide" href="/run-avenue-west/" style="--c:#c8553d"><span class="eyebrow">Simulation · Units 2-5</span><h3>🛍️ Run Avenue West</h3><p>You're in charge of the boutique for a month. Set prices, schedule workers, buy ads, and react to the news. Get a real income statement and balance sheet at the end.</p><span class="lnk">Play the simulation →</span></a>
+    <a class="mc wide" href="/games/run-glow-up/" style="--c:#c8553d"><span class="eyebrow">Simulation · Units 2-5</span><h3>✨ Run Glow Up Events</h3><p>You're in charge of the glam studio for a month. Set prices, schedule nail techs, buy ads, and react to the news. Get a real income statement and balance sheet at the end.</p><span class="lnk">Play the simulation →</span></a>
     <a class="mc" href="/mba-lab/" style="--c:#b07d10"><span class="eyebrow">Enrichment</span><h3>🎓 MBA Lab</h3><p>Want more? 10 frameworks from top business schools, badges, and a case competition.</p><span class="lnk">Enter MBA Lab →</span></a>
     <a class="mc" href="/careers/" style="--c:#2a4a9b"><span class="eyebrow">Careers</span><h3>💼 Career Spotlight</h3><p>10 business careers: what they do, what they earn, and how to get there.</p><span class="lnk">Explore careers →</span></a>
     <a class="mc" href="/review/" style="--c:#1c2333"><span class="eyebrow">Semester 1</span><h3>📝 Final Exam Review</h3><p>Study guide, practice tests, Jeopardy, Speed Sort, and Target Match.</p><span class="lnk">Start reviewing →</span></a>
@@ -169,7 +163,7 @@
     <div><span class="eyebrow">Before a test</span>Play the unit's Target Match round and the unit vocab game, then try the <a href="/review/practice-test.html">Practice Test</a>.</div>
   </div>
 </main>
-<footer class="home">Intro to Business · Business Education, D214. Avenue West, Second Thread, and the people in the games are made up.</footer>
+<footer class="home">Intro to Business · Business Education, D214. Glow Up Events, Sienna's Party Box, and the people in the games are made up.</footer>
 
 <script src="/assets/lessons.js"></script>
 <script src="/assets/daily.js"></script>
@@ -187,14 +181,14 @@ const UNITS = [
 // [unit, class #, big symbol, name, what it practices, link]  (unit 6 = final review)
 const GAMES = [
   [1, 2, "LLC?", "Who Owns It?", "Four functions, goods vs. services, and forms of ownership", "/unit-1/who-owns-it.html"],
-  [1, 7, "Go Digital", "Avenue West Goes Digital", "Case study: business trends and the kiosk numbers", "/unit-1/case-study.html"],
+  [1, 7, "Go Digital", "Glow Up Goes Digital", "Case study: business trends and the booking-app numbers", "/unit-1/case-study.html"],
   [2, 10, "Pitch?", "Pitch or Pass?", "Spot a strong business idea", "/unit-2/pitch-or-pass.html"],
   [2, 13, "9 Boxes", "Canvas Builder", "Build a Business Model Canvas", "/unit-2/canvas-builder.html"],
-  [2, 15, "S·W·O·T", "Case: Second Thread", "SWOT analysis of a vintage resale shop", "/unit-2/case-study.html"],
+  [2, 15, "S·W·O·T", "Case: Sienna's Party Box", "SWOT analysis of an online party decor shop", "/unit-2/case-study.html"],
   [3, 18, "Why buy?", "Buyer Brain", "Needs, wants, and influences on buying", "/unit-3/buyer-brain.html"],
   [3, 21, "Ad!", "Ad Maker", "Branding and emotional advertising", "/unit-3/ad-maker.html"],
   [3, 22, "$19.99", "Find the Best Price", "Psychological pricing and unit prices", "/economics/best-price.html"],
-  [3, 23, "New Crowd", "Case: Avenue West's New Crowd", "Target marketing case", "/unit-3/case-study.html"],
+  [3, 23, "New Crowd", "Case: Glow Up's New Crowd", "Target marketing case: bridal parties", "/unit-3/case-study.html"],
   [4, 26, "Land·Labor", "Stock the Shop", "Factors of production", "/economics/factors.html"],
   [4, 27, "Who decides?", "Who Decides?", "Economic systems", "/economics/who-decides.html"],
   [4, 28, "Trade-off", "Tough Choices", "Scarcity and opportunity cost", "/economics/tough-choices.html"],
@@ -204,9 +198,9 @@ const GAMES = [
   [4, 31, "+3.7%", "My Inflation Rate", "Build your own personal CPI", "/economics/my-cpi.html"],
   [4, 31, "Why $?", "Price Detective", "Solve why a market price changed", "/economics/price-detective.html"],
   [5, 34, "A = L + E", "Balance It!", "Assets, liabilities, and owner's equity", "/accounting/balance-it.html"],
-  [5, 35, "Run it", "Run Avenue West", "A month at the boutique, with real statements", "/run-avenue-west/"],
+  [5, 35, "Run it", "Run Glow Up Events", "A month at the glam studio, with real statements", "/games/run-glow-up/"],
   [5, 37, "Budget", "Budget Check", "Budgets and using statements", "/accounting/budget-check.html"],
-  [5, 38, "Books", "Keep the Books", "Accounting case: Second Thread", "/accounting/keep-the-books.html"],
+  [5, 38, "Books", "Keep the Books", "Accounting case: Sienna's Party Box", "/accounting/keep-the-books.html"],
   [6, 40, "18", "Business 18: Target Match", "Match the 18 big targets and life rules", "/review/target-match.html"],
   [6, 40, "$400", "Business Jeopardy", "Team game for the projector", "/review/jeopardy.html"],
   [6, 40, "60s", "Speed Sort", "12 fast sorting games across all units", "/review/speed-sort.html"],

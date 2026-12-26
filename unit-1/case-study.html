@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avenue West Goes Digital | Intro to Business</title>
+<title>Glow Up Goes Digital | Intro to Business</title>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/case-study.css">
 <style>
@@ -22,8 +22,8 @@
 </div></header>
 <main>
   <span class="tag">Case study · Day 6</span>
-  <h1>Avenue West Goes Digital</h1>
-  <p class="lead">Sales are down 15%. Which trends are hitting Avenue West, and what should Kristen and Ava do first?</p>
+  <h1>Glow Up Goes Digital</h1>
+  <p class="lead">Bookings are down 15%. Which trends are hitting Glow Up Events, and what should Nico and Aaliyah do first?</p>
   <div id="cs"></div>
 </main>
 <footer>Intro to Business | Unit 1</footer>
@@ -33,21 +33,21 @@ const has = CaseStudy.has;
 const money = (n) => "$" + n.toLocaleString();
 
 CaseStudy.run({
-  id: "u1-avenue-west-digital",
-  title: "Case Study: Avenue West Goes Digital",
+  id: "u1-glow-up-digital",
+  title: "Case Study: Glow Up Goes Digital",
   kicker: "Unit 1 · Day 6 · Business trends",
   story: {
-    title: "Avenue West Goes Digital",
+    title: "Glow Up Goes Digital",
     paras: [
-      ["Kristen and Ava opened Avenue West LLC three years ago.", ["sales", "Business was good, but this year sales dropped 15%."], ["phones", "They noticed that most students near campus shop for clothes on their phones."], ["chain", "A fast-fashion chain at the mall has its own app, a points program, and free two-day shipping."]],
-      [["dev", "Ava wants to sell on two big online marketplaces."], ["fee", "They would bring new customers, but each one keeps 15% of every sale."], ["nina", "Kristen wants to build a simple online store instead and post new arrivals on TikTok every day."]],
-      [["green", "Customers have also asked Avenue West to stop using plastic bags and to carry more eco-friendly clothes."], ["paper", "Paper bags cost about 10 cents more per order."]],
-      [["kiosk", "Finally, a company is offering Avenue West an AI chatbot and a self-checkout kiosk."], ["kiosk2", "It costs $3,000 but could let one cashier spend more time helping shoppers on the sales floor."]],
+      ["Nico and Aaliyah formed Glow Up Events LLC two years ago.", ["sales", "Business was good, but this year bookings dropped 15%."], ["phones", "They noticed that most customers now book nails, lashes and DJs on their phones."], ["chain", "A salon chain at the mall has its own app with online booking, a points program, and text reminders."]],
+      [["dev", "Aaliyah wants to list Glow Up on two big booking apps."], ["fee", "They would bring new customers, but each one keeps 15% of every booking."], ["nina", "Nico wants to build a simple booking website instead and post nail art and DJ clips on TikTok every day."]],
+      [["green", "Customers have also asked Glow Up to switch to non-toxic polish and stop using so many single-use plastic tools."], ["paper", "The eco-friendly supplies cost about 50 cents more per appointment."]],
+      [["kiosk", "Finally, a company is offering Glow Up an AI booking chatbot and a self check-in tablet."], ["kiosk2", "It costs $3,000 but could let the front-desk worker spend more time doing lash fills for customers."]],
     ],
   },
   steps: [
     { type: "sort", cols: 2, kicker: "Question 1 · Trends",
-      q: "Which business trends affect Avenue West? Sort each fact from the case into its trend.",
+      q: "Which business trends affect Glow Up Events? Sort each fact from the case into its trend.",
       help: "Five trends: e-commerce, social media marketing, automation and AI, remote and flexible work (the gig economy), and sustainability.",
       bins: [
         { id: "ecom", label: "E-commerce", def: "Buying and selling online and in apps" },
@@ -56,99 +56,99 @@ CaseStudy.run({
         { id: "green", label: "Sustainability", def: "Less waste, eco-friendly products" },
       ],
       items: [
-        { t: "Most students shop for clothes on their phones", bin: "ecom", why: "Shopping online is e-commerce." },
-        { t: "The chain has its own app and free shipping", bin: "ecom", why: "Selling through an app is e-commerce." },
-        { t: "Kristen wants a simple online store", bin: "ecom", why: "Selling online is e-commerce." },
-        { t: "Kristen wants to post new arrivals on TikTok", bin: "social", why: "TikTok posts reach customers through social media." },
-        { t: "Ava wants to sell on two online marketplaces", bin: "ecom", why: "Selling on online marketplaces is e-commerce." },
-        { t: "Customers want no plastic bags and more eco-friendly clothes", bin: "green", why: "Customers asking for less waste is sustainability." },
-        { t: "Paper bags cost 10 cents more per order", bin: "green", why: "This is the cost of going green." },
-        { t: "An AI chatbot and self-checkout kiosk could do some cashier work", bin: "auto", why: "AI and a kiosk doing a cashier's job is automation." },
+        { t: "Most customers book on their phones", bin: "ecom", why: "Booking and buying online is e-commerce." },
+        { t: "The salon chain has its own booking app", bin: "ecom", why: "Selling through an app is e-commerce." },
+        { t: "Nico wants a simple booking website", bin: "ecom", why: "Booking online is e-commerce." },
+        { t: "Nico wants to post nail art and DJ clips on TikTok", bin: "social", why: "TikTok posts reach customers through social media." },
+        { t: "Aaliyah wants to list on two booking apps", bin: "ecom", why: "Selling through online booking apps is e-commerce." },
+        { t: "Customers want non-toxic polish and less single-use plastic", bin: "green", why: "Customers asking for less waste is sustainability." },
+        { t: "Eco-friendly supplies cost 50 cents more per appointment", bin: "green", why: "This is the cost of going green." },
+        { t: "An AI chatbot and check-in tablet could do some front-desk work", bin: "auto", why: "AI and a tablet doing a front-desk job is automation." },
       ],
-      done: "Avenue West is hit by four big trends at once!" },
+      done: "Glow Up Events is hit by four big trends at once!" },
 
     { type: "mc", kicker: "Question 2 · Business functions",
-      q: "Which business function is <strong>most</strong> involved in Ava's online-marketplace idea?",
+      q: "Which business function is <strong>most</strong> involved in Aaliyah's booking-app idea?",
       help: "Production = MAKE it. Marketing = SELL it. Finance = MONEY. Management = PEOPLE and PLANS.",
       options: [
-        { t: "Production", fb: "Production (operations) is about getting the clothes ready to sell. The marketplaces don't change that." },
-        { t: "Marketing", ok: true, fb: "The marketplaces are a new way to reach customers and get clothes to them. That is marketing." },
-        { t: "Finance", fb: "Finance is part of it (the marketplaces keep 15%), but the main goal is reaching new customers. That is marketing." },
-        { t: "Management", fb: "Management is about people and plans. The marketplaces are mainly about selling." },
+        { t: "Production", fb: "Production (operations) is about doing the nails, lashes and DJ sets. The booking apps don't change that." },
+        { t: "Marketing", ok: true, fb: "The booking apps are a new way to reach customers and get them in the door. That is marketing." },
+        { t: "Finance", fb: "Finance is part of it (the apps keep 15%), but the main goal is reaching new customers. That is marketing." },
+        { t: "Management", fb: "Management is about people and plans. The booking apps are mainly about selling." },
       ],
-      explain: { q: "Explain your answer.", frame: "<strong>Say it:</strong> Ava's idea is mostly ____ because ____.", starter: "Ava's idea is mostly marketing because ", min: 12 } },
+      explain: { q: "Explain your answer.", frame: "<strong>Say it:</strong> Aaliyah's idea is mostly ____ because ____.", starter: "Aaliyah's idea is mostly marketing because ", min: 12 } },
 
     { type: "mc", kicker: "Question 3 · Opportunity or threat?",
-      q: "Is the mall chain's app an opportunity or a threat for Avenue West?",
+      q: "Is the salon chain's app an opportunity or a threat for Glow Up Events?",
       options: [
         { t: "Opportunity", fb: "An opportunity is something outside the business that helps it. The chain's app pulls customers away." },
-        { t: "Threat", ok: true, fb: "The chain is outside Avenue West's control, and its app, points, and free shipping can steal students who shop on their phones." },
+        { t: "Threat", ok: true, fb: "The chain is outside Glow Up's control, and its app, points, and reminders can steal customers who book on their phones." },
       ],
-      explain: { q: "Why? Use evidence from the case.", frame: "<strong>Say it:</strong> The chain's app is a ____ because ____.", starter: "The chain's app is a threat because ", min: 12, checks: [{ label: "Uses evidence (a fact or quote from the case)", test: (t) => has.quote(t) || has.any(["app", "points", "shipping", "phone", "15%"])(t) }] } },
+      explain: { q: "Why? Use evidence from the case.", frame: "<strong>Say it:</strong> The chain's app is a ____ because ____.", starter: "The chain's app is a threat because ", min: 12, checks: [{ label: "Uses evidence (a fact or quote from the case)", test: (t) => has.quote(t) || has.any(["app", "points", "reminder", "phone", "15%"])(t) }] } },
 
-    { type: "sort", cols: 2, kicker: "Question 4 · Paper packaging",
-      q: "Sort the effects of switching to paper packaging: advantage or disadvantage?",
+    { type: "sort", cols: 2, kicker: "Question 4 · Eco-friendly supplies",
+      q: "Sort the effects of switching to eco-friendly supplies: advantage or disadvantage?",
       bins: [
-        { id: "adv", label: "Advantage", def: "Good for Avenue West" },
-        { id: "dis", label: "Disadvantage", def: "Bad for Avenue West" },
+        { id: "adv", label: "Advantage", def: "Good for Glow Up Events" },
+        { id: "dis", label: "Disadvantage", def: "Bad for Glow Up Events" },
       ],
       items: [
         { t: "Customers asked for it", bin: "adv", why: "Giving customers what they ask for builds loyalty." },
-        { t: "Less plastic waste", bin: "adv", why: "That is the sustainability goal." },
+        { t: "Less plastic waste and safer polish", bin: "adv", why: "That is the sustainability goal." },
         { t: "Could win eco-minded customers", bin: "adv", why: "Some buyers choose green businesses." },
-        { t: "Costs about 10 cents more per order", bin: "dis", why: "Higher costs mean less profit." },
-        { t: "Lower profit unless prices go up", bin: "dis", why: "Someone has to pay the extra 10 cents." },
-        { t: "Raising prices could upset price-conscious students", bin: "dis", why: "If Avenue West passes on the cost, some students may shop elsewhere." },
+        { t: "Costs about 50 cents more per appointment", bin: "dis", why: "Higher costs mean less profit." },
+        { t: "Lower profit unless prices go up", bin: "dis", why: "Someone has to pay the extra 50 cents." },
+        { t: "Raising prices could upset price-conscious customers", bin: "dis", why: "If Glow Up passes on the cost, some customers may book elsewhere." },
       ] },
 
-    { type: "num", kicker: "Run the numbers · Online marketplaces",
-      q: "Ava's plan: the marketplaces keep 15% of every sale. Try the calculator, then answer.",
+    { type: "num", kicker: "Run the numbers · Booking apps",
+      q: "Aaliyah's plan: the booking apps keep 15% of every booking. Try the calculator, then answer.",
       pre(el) {
-        el.innerHTML = `<div class="calc"><h3>Marketplace calculator</h3>
-          <label class="small">Marketplace orders per week: <strong id="o">40</strong></label><input type="range" id="or" min="0" max="150" step="5" value="40">
-          <label class="small">Average order: <strong id="a">$50</strong></label><input type="range" id="ar" min="20" max="100" step="5" value="50">
-          <div class="out"><div>Marketplace sales<strong id="s"></strong></div><div>Marketplace keeps 15%<strong id="f"></strong></div><div>Avenue West keeps<strong id="k"></strong></div></div></div>`;
+        el.innerHTML = `<div class="calc"><h3>Booking app calculator</h3>
+          <label class="small">App bookings per week: <strong id="o">40</strong></label><input type="range" id="or" min="0" max="150" step="5" value="40">
+          <label class="small">Average booking: <strong id="a">$50</strong></label><input type="range" id="ar" min="20" max="100" step="5" value="50">
+          <div class="out"><div>App booking sales<strong id="s"></strong></div><div>Apps keep 15%<strong id="f"></strong></div><div>Glow Up keeps<strong id="k"></strong></div></div></div>`;
         const u = () => { const o = +el.querySelector("#or").value, a = +el.querySelector("#ar").value, s = o * a;
           el.querySelector("#o").textContent = o; el.querySelector("#a").textContent = money(a);
           el.querySelector("#s").textContent = money(s); el.querySelector("#f").textContent = money(s * 0.15); el.querySelector("#k").textContent = money(s * 0.85); };
         el.querySelectorAll("input").forEach((i) => (i.oninput = u)); u();
       },
       parts: [
-        { q: "Avenue West gets <strong>60</strong> marketplace orders a week at <strong>$50</strong> each. How much do the marketplaces keep each week?", answer: 450, prefix: "$", why: "60 × $50 = $3,000 in sales. 15% of $3,000 = $450 for the marketplaces." },
-        { q: "How much would the marketplaces keep in a year (52 weeks)?", answer: 23400, prefix: "$", why: "$450 × 52 weeks = $23,400 a year." },
+        { q: "Glow Up gets <strong>60</strong> app bookings a week at <strong>$50</strong> each. How much do the booking apps keep each week?", answer: 450, prefix: "$", why: "60 × $50 = $3,000 in sales. 15% of $3,000 = $450 for the apps." },
+        { q: "How much would the booking apps keep in a year (52 weeks)?", answer: 23400, prefix: "$", why: "$450 × 52 weeks = $23,400 a year." },
       ] },
 
-    { type: "num", kicker: "Run the numbers · The kiosk",
-      q: "The AI kiosk costs $3,000. Suppose moving the cashier to the sales floor means Avenue West doesn't have to hire a floor helper who would cost $250 a week.",
+    { type: "num", kicker: "Run the numbers · The check-in tablet",
+      q: "The AI chatbot and tablet cost $3,000. Suppose moving the front-desk worker to lash fills means Glow Up doesn't have to hire another lash tech who would cost $250 a week.",
       parts: [
-        { q: "How many weeks until the kiosk pays for itself?", answer: 12, suffix: "weeks", why: "$3,000 ÷ $250 a week = 12 weeks." },
+        { q: "How many weeks until the tablet pays for itself?", answer: 12, suffix: "weeks", why: "$3,000 ÷ $250 a week = 12 weeks." },
       ] },
 
-    { type: "write", kicker: "Question 5 · The kiosk",
-      q: "Should Avenue West buy the AI kiosk? Think about the cost and what happens to the cashier.",
-      frame: "<strong>Say it:</strong> Avenue West (should / should not) buy the AI kiosk because ____. The cashier would ____. One risk is ____.",
-      starter: "Avenue West should ",
+    { type: "write", kicker: "Question 5 · The check-in tablet",
+      q: "Should Glow Up buy the AI chatbot and check-in tablet? Think about the cost and what happens to the front-desk worker.",
+      frame: "<strong>Say it:</strong> Glow Up (should / should not) buy the AI chatbot and tablet because ____. The front-desk worker would ____. One risk is ____.",
+      starter: "Glow Up should ",
       min: 25,
       checks: [
         { label: "Talks about the cost (use a number)", test: has.number },
-        { label: "Talks about the cashier", test: has.any(["cashier", "worker", "employee", "floor", "staff"]) },
+        { label: "Talks about the front-desk worker", test: has.any(["front", "desk", "worker", "employee", "lash", "staff"]) },
       ] },
 
     { type: "mc", opinion: true, kicker: "Question 6 · Your recommendation",
-      q: "What <strong>one</strong> change should Avenue West make first?",
+      q: "What <strong>one</strong> change should Glow Up Events make first?",
       options: [
-        { t: "Sell on the two online marketplaces (Ava's plan)", fb: "New customers fast, but the marketplaces keep 15% of every sale." },
-        { t: "Build an online store and post new arrivals on TikTok (Kristen's plan)", fb: "Avenue West keeps all the money, but it takes work to get people to use it." },
-        { t: "Switch to paper bags and eco-friendly clothes", fb: "Customers asked for it, but paper bags cost about 10 cents more per order." },
-        { t: "Buy the $3,000 AI chatbot and kiosk", fb: "It frees up a worker, but it's a big cost when sales are down." },
+        { t: "List on the two booking apps (Aaliyah's plan)", fb: "New customers fast, but the apps keep 15% of every booking." },
+        { t: "Build a booking website and post clips on TikTok (Nico's plan)", fb: "Glow Up keeps all the money, but it takes work to get people to use it." },
+        { t: "Switch to eco-friendly polish and tools", fb: "Customers asked for it, but it costs about 50 cents more per appointment." },
+        { t: "Buy the $3,000 AI chatbot and check-in tablet", fb: "It frees up a worker, but it's a big cost when bookings are down." },
       ],
       explain: { q: "Defend your choice with a claim, evidence, and reasoning.",
-        frame: "<strong>Claim:</strong> Avenue West should first ____.<br><strong>Evidence:</strong> The case says \"____.\"<br><strong>Reasoning:</strong> This will help because ____. It is better than ____ because ____.",
-        starter: 'Claim: Avenue West should first . Evidence: The case says "". Reasoning: ',
+        frame: "<strong>Claim:</strong> Glow Up should first ____.<br><strong>Evidence:</strong> The case says \"____.\"<br><strong>Reasoning:</strong> This will help because ____. It is better than ____ because ____.",
+        starter: 'Claim: Glow Up should first . Evidence: The case says "". Reasoning: ',
         min: 40,
         checks: [
           { label: "Quotes evidence from the case", test: has.quote },
-          { label: "Uses a number (15%, $3,000, 10 cents...)", test: has.number },
+          { label: "Uses a number (15%, $3,000, 50 cents...)", test: has.number },
           { label: "Compares it to another option", test: has.any(["better than", "instead of", "rather than", "than"]) },
         ] } },
   ],

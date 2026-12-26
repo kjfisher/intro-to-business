@@ -128,9 +128,9 @@
     root.innerHTML = `
       <p class="small noprint"><a href="/mba-lab/">← MBA Lab</a></p>
       <div class="fw-head"><div><span class="tag">${f.essential ? "Core 5 · " : ""}${esc(M.UNITS[f.unit])}</span></div><h1>${esc(f.name)}</h1><p class="lead" style="margin:0">${esc(f.tag)}</p><div class="who">From: ${esc(f.who)}</div></div>
-      <nav class="stepnav noprint" aria-label="Sections"><a href="#s1">1 Big idea</a><a href="#s2">2 Avenue West</a><a href="#s3">3 Real world</a><a href="#s4">4 Try it</a><a href="#s5">5 Consultant Challenge</a><a href="#s6">6 Talk like an MBA</a></nav>
+      <nav class="stepnav noprint" aria-label="Sections"><a href="#s1">1 Big idea</a><a href="#s2">2 Glow Up Events</a><a href="#s3">3 Real world</a><a href="#s4">4 Try it</a><a href="#s5">5 Consultant Challenge</a><a href="#s6">6 Talk like an MBA</a></nav>
       <section class="block" id="s1"><h2><span class="num">1</span>The big idea</h2><p class="bigidea">${esc(f.big)}</p>${diagram(f)}</section>
-      <section class="block ex" id="s2"><h2><span class="num">2</span>At Avenue West</h2>${f.aw.map((p) => `<p>${p}</p>`).join("")}</section>
+      <section class="block ex" id="s2"><h2><span class="num">2</span>At Glow Up Events</h2>${f.aw.map((p) => `<p>${p}</p>`).join("")}</section>
       <section class="block" id="s3"><h2><span class="num">3</span>In the real world: ${esc(f.real.title)}</h2><p class="real">${esc(f.real.text)}</p></section>
       <section class="block" id="s4"><h2><span class="num">4</span>Try it</h2><div id="try"></div></section>
       <section class="block chal" id="s5"><h2><span class="num">5</span>Consultant Challenge</h2>
